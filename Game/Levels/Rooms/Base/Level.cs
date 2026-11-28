@@ -41,13 +41,13 @@ public partial class Level : Node2D
     {
         {RoomType.Normal,   new PackedSceneArray() },
         {RoomType.Treasure, new PackedSceneArray() },
-        {RoomType.Start,    new PackedSceneArray() },
+        {RoomType.Start,    new PackedSceneArray() }, //get rid of this line?
         {RoomType.Exit,     new PackedSceneArray() },
         {RoomType.Shop,     new PackedSceneArray() },
         {RoomType.Side,     new PackedSceneArray() }
     };
 
-    public List<Room> allUsedRooms = new List<Room>();
+    public List<Room> allUsedRooms = new List<Room>(); //make export so we can just set the startroom from the gate 
 
     public int enemyScore { get; set; }
     public int lootScore { get; set; }
@@ -67,12 +67,12 @@ public partial class Level : Node2D
         //DeleteConnection(room5, room4); 
         //
         //var room1 = GetNode<Room>("Room1");
-		//room1.comingFrom = Room.ConnectDirection.Left;
-		//room1.goingTo = Room.ConnectDirection.Right;
+        //room1.comingFrom = Room.ConnectDirection.Left;
+        //room1.goingTo = Room.ConnectDirection.Right;
         //
         //DeleteConnection(room4, room1); 
         //
-		//var room2 = GetNode<Room>("Room2");
+        //var room2 = GetNode<Room>("Room2");
         //room2.comingFrom = Room.ConnectDirection.Left;
         //room2.goingTo = Room.ConnectDirection.Down;
         //
@@ -84,7 +84,10 @@ public partial class Level : Node2D
         //
         //DeleteConnection(room2, room3);
 
-
+        var room1 = GetNode<Room>("Room1");
+        room1.goingTo = Room.ConnectDirection.Right;
+        allUsedRooms.Add(room1);
+        Generate();
         
     }
 
@@ -135,7 +138,11 @@ public partial class Level : Node2D
                         {
                             // choose random room 
                             var roomArray = AvailableRooms[room];
-                            var chosenRoom = roomArray.ElementAt((int)GD.Randi() % roomArray.Count);
+
+                            int randomNumber = GD.RandRange(0, roomArray.Count - 1); ;
+                            //GD.Print(randomNumber); //for testing if the randomValue is in range
+
+                            var chosenRoom = roomArray.ElementAt(randomNumber);
 
                             Room createdRoom = chosenRoom.Instantiate<Room>();
                             AddChild(createdRoom);
@@ -161,14 +168,14 @@ public partial class Level : Node2D
                             newRoomConnections.Shuffle();
                             foreach (var connection in newRoomConnections)
                             {
-                                if (AttemptConnectRooms(allUsedRooms.ElementAt(allUsedRooms.Count - 2), oldRoomConnection, createdRoom, connection))
+                                if (AttemptConnectRooms(oldRoom, oldRoomConnection, createdRoom, connection))
                                 {
                                     roomChosenSuccesfully = true;
                                     break;
                                 }
                             }
 
-                            if (!roomChosenSuccesfully)
+                            if (!roomChosenSuccesfully) //move to AttemptConnectRooms?
                             {
                                 allUsedRooms.Remove(createdRoom);
                                 createdRoom.QueueFree();
@@ -180,7 +187,8 @@ public partial class Level : Node2D
                 }
 
                 if (roomChosenSuccesfully) 
-                { 
+                {
+                    GD.Print($"Room created");
                     break;
                 }
                 else
@@ -257,6 +265,18 @@ public partial class Level : Node2D
         return returnList;
     }
 
+    // return true if the room has been placed and is not colliding with other rooms, false if no
+    private bool AttemptConnectRooms(Room oldRoom, Connection oldRoomConnection, Room newRoom, Connection newRoomConnection)
+    {
+        newRoom.GlobalPosition = new Vector2(
+            oldRoomConnection.coordinatesWorld.X + newRoomConnection.coordinatesWorld.X, 
+            oldRoomConnection.coordinatesWorld.Y + newRoomConnection.coordinatesWorld.Y);
+        GD.Print(newRoom.GlobalPosition);
+
+
+        return true;
+    }
+
     // shuffles the List of connection lists with more weight for horizontal stuff
     public void ShuffleRoomListWithHorizontalWeight(ref List<List<Connection>> connectionList)
     {
@@ -288,11 +308,6 @@ public partial class Level : Node2D
 
     }
 
-    // return true if the room has been placed and is not colliding with other rooms, false if no
-    private bool AttemptConnectRooms(Room oldRoom, Connection oldRoomConnection, Room newRoom, Connection newRoomConnection)
-    {
-        return false;
-    }
 
     //depreciated method
     private void DeleteConnection(Room comingFromRoom, Room goingToRoom) 
@@ -342,6 +357,9 @@ public partial class Level : Node2D
     }
 
     // TODO: finish this
+    /// <summary>
+    /// This deletes all 'open' Connections in 'allUsedRooms'.
+    /// </summary>
     private void DeleteAllOpenConnections()
     {
         foreach(var room in allUsedRooms)

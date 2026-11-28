@@ -1,13 +1,16 @@
-[gd_scene format=4 uid="uid://cuxghuk5ns5q2"]
+[gd_scene format=3 uid="uid://cuxghuk5ns5q2"]
 
 [ext_resource type="Script" uid="uid://b70dkekjumkmc" path="res://Game/Levels/Rooms/Base/Level.cs" id="1_dnph4"]
 [ext_resource type="PackedScene" uid="uid://bpac6lop2smpl" path="res://Game/Levels/Rooms/TestingRooms/TestRoom1.tscn" id="2_1rdcc"]
 [ext_resource type="PackedScene" uid="uid://baojxacg276wf" path="res://Game/Entities/Player/player.tscn" id="3_gnqda"]
+[ext_resource type="PackedScene" uid="uid://crxiopac17plc" path="res://Game/Levels/Rooms/TestingRooms/TestRoom2.tscn" id="3_xvwo4"]
+[ext_resource type="PackedScene" uid="uid://cfhkbshutwp6j" path="res://Game/Levels/Rooms/TestingRooms/TestRoom3.tscn" id="4_5hn1i"]
 
 [node name="Level" type="Node2D" unique_id=1729542830]
 script = ExtResource("1_dnph4")
+roomOrder = Array[int]([0, 0, 0, 0, 0])
 AvailableRooms = Dictionary[int, Array]({
-0: Array[PackedScene]([ExtResource("2_1rdcc")]),
+0: Array[PackedScene]([ExtResource("2_1rdcc"), ExtResource("3_xvwo4"), ExtResource("4_5hn1i")]),
 1: Array[PackedScene]([]),
 2: Array[PackedScene]([]),
 3: Array[PackedScene]([]),
@@ -18,27 +21,5 @@ AvailableRooms = Dictionary[int, Array]({
 [node name="Room1" parent="." unique_id=604999735 instance=ExtResource("2_1rdcc")]
 position = Vector2(67, 54)
 
-[node name="Room2" parent="." unique_id=233853824 instance=ExtResource("2_1rdcc")]
-position = Vector2(419, 54)
-
-[node name="Room3" parent="." unique_id=1918671511 instance=ExtResource("2_1rdcc")]
-position = Vector2(419, 342)
-
-[node name="Room4" parent="." unique_id=295802680 instance=ExtResource("2_1rdcc")]
-position = Vector2(-285, 54)
-metadata/_edit_group_ = true
-
-[node name="TileMapLayer" parent="Room4" index="0" unique_id=1219841189]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAHAAYAAAAAAAAAAAAFAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAADAAMAAAAAAAAAAAACAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAA=")
-
-[node name="Room5" parent="." unique_id=1396742019 instance=ExtResource("2_1rdcc")]
-position = Vector2(-285, -234)
-
-[node name="TileMapLayer" parent="Room5" index="0" unique_id=1219841189]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAA=")
-
 [node name="Player" parent="." unique_id=1282068283 instance=ExtResource("3_gnqda")]
 position = Vector2(229, 290)
-
-[editable path="Room4"]
-[editable path="Room5"]
