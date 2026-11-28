@@ -19,7 +19,6 @@ public partial class BullRushAction : Action
         base._Ready();
         explosion = GetNode<Explosion>("Explosion");
         collideDetect = GetNode<Area2D>("CollideDetect");
-        collideDetect.BodyEntered += (body) => Collide(body);
         explosion.SetDamage(ExplosionDamage);
     }
     public override void _PhysicsProcess(double delta)
@@ -37,6 +36,7 @@ public partial class BullRushAction : Action
                 }
                 else if (charging)
                 {
+                    collideDetect.Monitoring = true;
                     playerOwner.CanMove = true;
                     playerOwner.IsDashing = true;
                     if (playerOwner.FacingRight)
@@ -47,23 +47,29 @@ public partial class BullRushAction : Action
                     {
                         collideDetect.Position = new Vector2(-13, 2);
                     }
+                    foreach(Node2D body in collideDetect.GetOverlappingBodies())
+                    {
+                        if(!(body is Player))
+                        {
+                            Collide();
+                        }
+                    }
                 }
             }
         }
     }
 
-    private async Task Collide(Node2D body)
+    private async Task Collide()
     {
-        if(!(body is Player))
-        {
-            charging = false;
-            explosion.Explode();
-            playerOwner.CanMove = false;
-            playerOwner.IsDashing = false;
-            await DelaysCS.Wait(0.5f);
-            playerOwner.CanMove = true;
-            Despawn();
-        }
+
+        charging = false;
+        explosion.Explode();
+        playerOwner.CanMove = false;
+        playerOwner.IsDashing = false;
+        await DelaysCS.Wait(0.5f);
+        playerOwner.CanMove = true;
+        Despawn();
+
     }
 
     protected override void ChargeUpFinish()

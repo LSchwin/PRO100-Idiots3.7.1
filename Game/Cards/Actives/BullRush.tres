@@ -8,4 +8,5 @@ script = ExtResource("1_5i4xh")
 Action = ExtResource("1_nw061")
 Name = "Bull Rush"
 Description = "Player charges forwards with explosive force, and detonates on impact, dealing AoE damage."
+BaseCooldown = 3.0
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"

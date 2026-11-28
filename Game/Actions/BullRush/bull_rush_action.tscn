@@ -20,6 +20,7 @@ ExplosionSize = 75.0
 position = Vector2(13, 2)
 collision_layer = 7
 collision_mask = 7
+monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CollideDetect" index="0" unique_id=694497393]
 shape = SubResource("RectangleShape2D_7jdsn")
