@@ -19,9 +19,7 @@ tile_set = ExtResource("3_fkynn")
 [node name="Enemies" type="Node2D" parent="." unique_id=1070813491]
 
 [node name="CharlieTest" parent="Enemies" unique_id=1282068283 instance=ExtResource("4_r0dqm")]
-position = Vector2(40, 112)
-collision_layer = 1
-collision_mask = 1
+position = Vector2(48, 112)
 
 [node name="Loot" type="Node2D" parent="." unique_id=1124457309]
 

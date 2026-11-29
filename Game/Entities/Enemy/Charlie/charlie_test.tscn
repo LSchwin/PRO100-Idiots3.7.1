@@ -18,6 +18,7 @@ animations = [{
 size = Vector2(15, 16)
 
 [node name="CharlieTest" unique_id=1282068283 instance=ExtResource("1_qbpfk")]
+collision_mask = 6
 Team = 2
 Health = 8
 

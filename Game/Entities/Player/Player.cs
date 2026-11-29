@@ -334,8 +334,8 @@ public partial class Player : Character
 	{
         canAttack = false;
         KnifeSwing SwingInst = knifeSwingScene.Instantiate<KnifeSwing>();
-		SwingInst.Team = ETeam.Player;
 		AddChild(SwingInst);
+		SwingInst.Team = ETeam.Player;
         SwingInst.Attack(direction);
 
         await DelaysCS.Wait(GameCS.Instance.AtkCooldown);

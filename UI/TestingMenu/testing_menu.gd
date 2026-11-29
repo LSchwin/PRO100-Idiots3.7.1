@@ -19,3 +19,7 @@ func _on_btn_movement_test_room_pressed() -> void:
 
 func _on_btn_level_test_pressed() -> void:
 	Scenes.swap("Base Level")
+
+
+func _on_btn_enemy_test_pressed() -> void:
+	Scenes.swap("Enemy Test")
