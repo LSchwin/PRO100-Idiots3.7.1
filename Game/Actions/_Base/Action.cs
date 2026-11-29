@@ -30,7 +30,10 @@ public partial class Action : Node2D
 
     public override void _Ready()
     {
-        
+        if (GetNode<DamageArea>("DamageArea") != null)
+        {
+            GetNode<DamageArea>("DamageArea").Team = this.Team;
+        }
         if(Lifespan > 0.0f)
         {
             lifespan = GetNode<Timer>("Lifespan");
