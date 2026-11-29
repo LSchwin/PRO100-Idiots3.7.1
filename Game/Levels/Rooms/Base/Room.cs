@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.InteropServices;
+using static Room;
 
 public partial class Room : Node2D
 {
@@ -61,9 +62,11 @@ public partial class Room : Node2D
 	[Export]
     public AvailableConnectionDirection connectionDirection;
 
-    public ConnectDirection comingFrom;
+	[Export]
     public ConnectDirection goingTo;
-	public Vector2I size;
+
+    public ConnectDirection comingFrom;
+	public Rect2I size;
 	public TileMapLayer connectionLayer;
 	public TileMapLayer decorLayer;
 
@@ -80,7 +83,9 @@ public partial class Room : Node2D
 	{
 		connectionLayer = GetNode<TileMapLayer>("ConnectionTileMapLayer");
 		decorLayer = GetNode<TileMapLayer>("TileMapLayer");
-        size = connectionLayer.GetUsedRect().Size;
+
+        size = connectionLayer.GetUsedRect();
+
 		SetConnections();
 	}
 
@@ -126,12 +131,12 @@ public partial class Room : Node2D
 		AddConnections(ref connectionsLeft, connectTileStartLeft, ConnectDirection.Left);
 		AddConnections(ref connectionsRight, connectTileStartRight, ConnectDirection.Right);
 		AddConnections(ref connectionsUp, connectTileStartUp, ConnectDirection.Up);
-		AddConnections(ref connectionsDown, connectTileStartDown, ConnectDirection.Right);
+		AddConnections(ref connectionsDown, connectTileStartDown, ConnectDirection.Down);
 
 		allConnections.Add(connectionsLeft);
 		allConnections.Add(connectionsRight);
-		allConnections.Add(connectionsUp);
 		allConnections.Add(connectionsDown);
+		allConnections.Add(connectionsUp);
     }
 
     private void AddConnections(ref List<Connection> connections, Vector2I id, ConnectDirection direction)
@@ -141,14 +146,18 @@ public partial class Room : Node2D
         {
             Connection connection = new Connection();
             connection.coordinatesLocal = coordinate;
-			connection.coordinatesWorld = connectionLayer.ToGlobal(coordinate);
+			connection.coordinatesWorld = coordinate * 32;
+            //GD.Print("global " + connection.coordinatesWorld);
 			connection.direction = direction;
 
-            connection.open = true; // TODO: Remove this line after room generation
+            connection.open = false;
 
             connections.Add(connection);
         }
+        //GD.Print(connectionCoordinates);
     }
+
+
 
 	public List<Connection> GetAvailableConnections()
 	{
@@ -158,7 +167,7 @@ public partial class Room : Node2D
 		{
 			foreach(var connection in list)
 			{
-				if (connection.open) avaiableConnections.Add(connection);
+				if (!connection.open) avaiableConnections.Add(connection);
             }
 		}
 
@@ -171,7 +180,7 @@ public partial class Room : Node2D
 
         foreach (var connection in connections)
         {
-            if (connection.open) avaiableConnections.Add(connection);
+            if (!connection.open) avaiableConnections.Add(connection);
         }
 
         return avaiableConnections;

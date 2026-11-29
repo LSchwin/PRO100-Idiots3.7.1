@@ -8,7 +8,7 @@
 
 [node name="Level" type="Node2D" unique_id=1729542830]
 script = ExtResource("1_dnph4")
-roomOrder = Array[int]([0, 0, 0, 0, 0])
+roomOrder = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 AvailableRooms = Dictionary[int, Array]({
 0: Array[PackedScene]([ExtResource("2_1rdcc"), ExtResource("3_xvwo4"), ExtResource("4_5hn1i")]),
 1: Array[PackedScene]([]),
@@ -18,8 +18,8 @@ AvailableRooms = Dictionary[int, Array]({
 5: Array[PackedScene]([])
 })
 
-[node name="Room1" parent="." unique_id=604999735 instance=ExtResource("2_1rdcc")]
-position = Vector2(67, 54)
-
 [node name="Player" parent="." unique_id=1282068283 instance=ExtResource("3_gnqda")]
-position = Vector2(229, 290)
+position = Vector2(225, 286)
+
+[node name="Room1" parent="." unique_id=604999735 instance=ExtResource("2_1rdcc")]
+position = Vector2(50, 50)

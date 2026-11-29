@@ -3,6 +3,7 @@ using Godot.Collections;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using static Room;
 using BranchRoomTypeArray = Godot.Collections.Array<Godot.Collections.Array<Room.RoomType>>;
 using Connection = Room.Connection;
@@ -111,30 +112,40 @@ public partial class Level : Node2D
                 Room oldRoom = allUsedRooms.ElementAt(allUsedRooms.Count - 1);
                 var prevRoomConnectionList = GetPreviousRoomConnections(oldRoom);
 
+                GD.Print();
+                GD.Print($"old room: {oldRoom.SceneFilePath}");
+
+                GD.Print($"list size: {prevRoomConnectionList.Count}");
+
                 ShuffleRoomListWithHorizontalWeight(ref prevRoomConnectionList);
                 foreach (var list in prevRoomConnectionList)
                 {
-                    var test = list.First().direction;
+                    var direction = list.First().direction;
                     // set oldRoom.goingTo with a switch
-                    switch (test)
+                    switch (direction)
                     {
                         case ConnectDirection.Left:
-                            oldRoom.goingTo = ConnectDirection.Right;
-                            break;
-                        case ConnectDirection.Right:
                             oldRoom.goingTo = ConnectDirection.Left;
                             break;
+                        case ConnectDirection.Right:
+                            oldRoom.goingTo = ConnectDirection.Right;
+                            break;
                         case ConnectDirection.Up:
-                            oldRoom.goingTo = ConnectDirection.Down;
+                            oldRoom.goingTo = ConnectDirection.Up;
                             break;
                         case ConnectDirection.Down:
-                            oldRoom.goingTo = ConnectDirection.Up;
+                            oldRoom.goingTo = ConnectDirection.Down;
                             break;
                     }
 
+
+                    //oldRoom.goingTo = ConnectDirection.Right; //TESTING
+                    GD.Print($"attempting to go: {oldRoom.goingTo}");
+                    //GD.Print($"attempting to go: {oldRoom.connectionsRight.First().coordinatesWorld}");
+
                     foreach (var oldRoomConnection in list)
                     {
-                        if (oldRoomConnection.open)
+                        if (!oldRoomConnection.open)
                         {
                             // choose random room 
                             var roomArray = AvailableRooms[room];
@@ -148,24 +159,38 @@ public partial class Level : Node2D
                             AddChild(createdRoom);
                             allUsedRooms.Add(createdRoom);
 
+                            GD.Print($"created room attempt: {createdRoom.SceneFilePath}");
+
                             List<Connection> newRoomConnections = default;
                             switch (oldRoom.goingTo)
                             {
                                 case ConnectDirection.Left:
-                                    newRoomConnections = createdRoom.GetAvailableConnections(createdRoom.connectionsLeft);
-                                    break;
-                                case ConnectDirection.Right:
                                     newRoomConnections = createdRoom.GetAvailableConnections(createdRoom.connectionsRight);
                                     break;
+                                case ConnectDirection.Right:
+                                    newRoomConnections = createdRoom.GetAvailableConnections(createdRoom.connectionsLeft);
+                                    break;
                                 case ConnectDirection.Up:
-                                    newRoomConnections = createdRoom.GetAvailableConnections(createdRoom.connectionsUp);
+                                    newRoomConnections = createdRoom.GetAvailableConnections(createdRoom.connectionsDown);
                                     break;
                                 case ConnectDirection.Down:
-                                    newRoomConnections = createdRoom.GetAvailableConnections(createdRoom.connectionsDown);
+                                    newRoomConnections = createdRoom.GetAvailableConnections(createdRoom.connectionsUp);
                                     break;
                             }
 
-                            newRoomConnections.Shuffle();
+                            //GD.Print();
+                            //GD.Print(newRoomConnections.First().coordinatesWorld);
+                            //GD.Print();
+
+                            //newRoomConnections.Shuffle();
+
+                            GD.Print("START");
+                            foreach (var connection in newRoomConnections)
+                            {
+                                GD.Print(connection.coordinatesWorld);
+                            }
+                            GD.Print("END");
+
                             foreach (var connection in newRoomConnections)
                             {
                                 if (AttemptConnectRooms(oldRoom, oldRoomConnection, createdRoom, connection))
@@ -188,7 +213,8 @@ public partial class Level : Node2D
 
                 if (roomChosenSuccesfully) 
                 {
-                    GD.Print($"Room created");
+                    GD.Print("Room created");
+                    GD.Print();
                     break;
                 }
                 else
@@ -268,11 +294,40 @@ public partial class Level : Node2D
     // return true if the room has been placed and is not colliding with other rooms, false if no
     private bool AttemptConnectRooms(Room oldRoom, Connection oldRoomConnection, Room newRoom, Connection newRoomConnection)
     {
-        newRoom.GlobalPosition = new Vector2(
-            oldRoomConnection.coordinatesWorld.X + newRoomConnection.coordinatesWorld.X, 
-            oldRoomConnection.coordinatesWorld.Y + newRoomConnection.coordinatesWorld.Y);
-        GD.Print(newRoom.GlobalPosition);
+        int offset = 0;
+        switch (oldRoomConnection.direction)
+        {
+            case ConnectDirection.Left:
+                break;
+            case ConnectDirection.Right:
+                break;
+            case ConnectDirection.Up:
+                break;
+            case ConnectDirection.Down:
+                break;
+            default:
+                break;
+        }
 
+        GD.Print("old room connection direction" + oldRoomConnection.direction);
+        GD.Print("old room connection coordinatesWorld" + oldRoomConnection.coordinatesWorld);
+        GD.Print("old room position" + oldRoom.Position);
+
+        newRoom.Position += oldRoomConnection.coordinatesWorld + oldRoom.Position - newRoomConnection.coordinatesWorld;
+
+        //ColorRect cr = new ColorRect();
+        //oldRoom.AddChild(cr);
+        //cr.Position = oldRoomConnection.coordinatesWorld;
+
+
+        GD.Print();
+        foreach (var list in oldRoom.allConnections)
+        {
+            foreach(var connection in list)
+            {
+                GD.Print(connection.direction + " " + connection.coordinatesWorld);
+            }
+        }
 
         return true;
     }
@@ -283,7 +338,10 @@ public partial class Level : Node2D
         for(int i = 0; i < 2; ++i)
         {
             connectionList.Shuffle();
-            if ((connectionList.First().First().direction == Room.ConnectDirection.Left) || 
+                
+            GD.Print($"shuffle result: {connectionList.First().First().direction}");
+
+            if ((connectionList.First().First().direction == Room.ConnectDirection.Left) ||
                 (connectionList.First().First().direction == Room.ConnectDirection.Right)) { break; }
         }
     }
