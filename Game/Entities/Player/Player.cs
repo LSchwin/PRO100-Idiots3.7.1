@@ -334,7 +334,8 @@ public partial class Player : Character
 	{
         canAttack = false;
         KnifeSwing SwingInst = knifeSwingScene.Instantiate<KnifeSwing>();
-        AddChild(SwingInst);
+		SwingInst.Team = ETeam.Player;
+		AddChild(SwingInst);
         SwingInst.Attack(direction);
 
         await DelaysCS.Wait(GameCS.Instance.AtkCooldown);
@@ -348,7 +349,6 @@ public partial class Player : Character
 		throwingCardInst.Team = ETeam.Player;
         AddChild(throwingCardInst);
         throwingCardInst.Attack(direction);
-		GD.Print("Card thrown");
 
         await DelaysCS.Wait(GameCS.Instance.AtkCooldown);
         canThrow = true;    
