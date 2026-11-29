@@ -27,7 +27,7 @@ public partial class Room : Node2D
 		Side
     }
 
-	public enum AvailableConnectionDirection //may actually not be able to use this
+	public enum AvailableConnectionDirection 
 	{
 		HorizontalOnly,
 		VerticalOnly,
@@ -42,7 +42,7 @@ public partial class Room : Node2D
 		NoDown,
 	}
 
-    public struct Connection
+    public class Connection
 	{
 		public Connection() {}
 		public ConnectDirection direction;
@@ -66,7 +66,7 @@ public partial class Room : Node2D
     public ConnectDirection goingTo;
 
     public ConnectDirection comingFrom;
-	public Rect2I size;
+	public Rect2I rect;
 	public TileMapLayer connectionLayer;
 	public TileMapLayer decorLayer;
 
@@ -84,7 +84,8 @@ public partial class Room : Node2D
 		connectionLayer = GetNode<TileMapLayer>("ConnectionTileMapLayer");
 		decorLayer = GetNode<TileMapLayer>("TileMapLayer");
 
-        size = connectionLayer.GetUsedRect();
+        rect = decorLayer.GetUsedRect();
+		rect.Size *= 32;
 
 		SetConnections();
 	}
@@ -147,14 +148,11 @@ public partial class Room : Node2D
             Connection connection = new Connection();
             connection.coordinatesLocal = coordinate;
 			connection.coordinatesWorld = coordinate * 32;
-            //GD.Print("global " + connection.coordinatesWorld);
 			connection.direction = direction;
-
             connection.open = false;
 
             connections.Add(connection);
         }
-        //GD.Print(connectionCoordinates);
     }
 
 
