@@ -7,6 +7,8 @@ public partial class Explosion : Node2D
     public float Lifespan = 1.0f;
     [Export]
     public float ExplosionSize = 1.0f;
+    [Export]
+    public ETeam team;
     public int ExplosionDamage;
     private Timer lifespan;
     private DamageArea damage;
@@ -30,6 +32,7 @@ public partial class Explosion : Node2D
 
     public void Explode()
     {
+        damage.Team = team;
         // Start the explosion
         lifespan.Start();
         collisionShape.SetDeferred("disabled", false);

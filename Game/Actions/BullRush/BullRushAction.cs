@@ -18,6 +18,7 @@ public partial class BullRushAction : Action
     {
         base._Ready();
         explosion = GetNode<Explosion>("Explosion");
+        explosion.team = ETeam.Player;
         collideDetect = GetNode<Area2D>("CollideDetect");
         explosion.SetDamage(ExplosionDamage);
     }

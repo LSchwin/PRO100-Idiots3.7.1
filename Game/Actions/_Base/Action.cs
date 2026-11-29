@@ -30,7 +30,7 @@ public partial class Action : Node2D
 
     public override void _Ready()
     {
-        if (GetNode<DamageArea>("DamageArea") != null)
+        if (FindChild("DamageArea") != null)
         {
             GetNode<DamageArea>("DamageArea").Team = this.Team;
         }
