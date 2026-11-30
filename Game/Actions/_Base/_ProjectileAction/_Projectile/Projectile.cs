@@ -30,6 +30,11 @@ public partial class Projectile : CharacterBody2D
             lifespan.Timeout += () => QueueFree();
             lifespan.Start();
         }
+        if (FindChild("Explosion") != null)
+        {
+            GetNode<Explosion>("Explosion").team = this.Team;
+        }
+        GD.Print(Team);
     }
 
     public override void _PhysicsProcess(double delta)
