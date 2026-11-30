@@ -17,6 +17,7 @@ public partial class Player : Character
 	private AnimatedSprite2D sprite;
 	private Area2D hurtbox;
 	private RichTextLabel stateText;
+	private RichTextLabel hpText;
 	private Timer dashGhostTimer;
 	private Timer jumpBufferTimer;
 	private Timer coyoteTimeTimer;
@@ -54,6 +55,7 @@ public partial class Player : Character
 		sprite = GetNode<AnimatedSprite2D>("Model/AnimatedSprite");
 		hurtbox = GetNode<Area2D>("Hurtbox");
 		stateText = GetNode<RichTextLabel>("StateText");
+		hpText = GetNode<RichTextLabel>("HPText");
 		dashGhostTimer = GetNode<Timer>("DashGhostTimer");
 		jumpBufferTimer = GetNode<Timer>("JumpTimers/JumpBuffer");
 		coyoteTimeTimer = GetNode<Timer>("JumpTimers/CoyoteTime");
@@ -168,6 +170,7 @@ public partial class Player : Character
 		}
 
 		stateText.Text = "State: " + CurrState;
+		hpText.Text = "HP: " + GameCS.Instance.Health;
 
 
 		NewVelocity = ProcessJump(delta, NewVelocity);
