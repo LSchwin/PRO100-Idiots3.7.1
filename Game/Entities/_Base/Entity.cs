@@ -25,7 +25,7 @@ public partial class Entity : CharacterBody2D
 	Godot.Collections.Array<PackedScene> drops = [];
 
 	/// <returns>True if the entity dies due to taking damage, false otherwise</returns>
-	public bool TakeDamage(int damage)
+	public virtual bool TakeDamage(int damage)
 	{
 		Health -= damage;
 		GD.Print($"I need healing!!!!!!!! ({Health})");

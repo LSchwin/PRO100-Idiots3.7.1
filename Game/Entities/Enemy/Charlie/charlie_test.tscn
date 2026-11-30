@@ -18,7 +18,6 @@ animations = [{
 size = Vector2(15, 16)
 
 [node name="CharlieTest" unique_id=1282068283 instance=ExtResource("1_qbpfk")]
-collision_mask = 6
 Team = 2
 Health = 8
 
@@ -26,5 +25,12 @@ Health = 8
 sprite_frames = SubResource("SpriteFrames_cfsxp")
 
 [node name="Collision" parent="." index="1" unique_id=1544639454]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_dfvev")
+
+[node name="DamageArea" parent="." index="5" unique_id=1713322864]
+Damage = 1
+
+[node name="Collision" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=855685460]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_dfvev")

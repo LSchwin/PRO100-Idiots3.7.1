@@ -403,4 +403,11 @@ public partial class Player : Character
             return Direction.Right;
         }
     }
+
+    public override bool TakeDamage(int damage)
+    {
+        GameCS.Instance.Health -= damage;
+        GD.Print($"I need healing!!!!!!!! ({GameCS.Instance.Health})");
+        return GameCS.Instance.Health == 0;
+    }
 }

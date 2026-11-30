@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cl3by3qcv81ir" path="res://Game/Entities/_Character/character.tscn" id="1_tnwx4"]
 [ext_resource type="Script" uid="uid://cwjw7404pa3oo" path="res://Game/Entities/Enemy/_Base/Enemy.cs" id="2_g4m3r"]
+[ext_resource type="PackedScene" uid="uid://csp1t48um74k3" path="res://Game/DamageArea/damage_area.tscn" id="3_sglpg"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5l82k"]
 
@@ -21,3 +22,7 @@ sprite_frames = SubResource("SpriteFrames_5l82k")
 target_position = Vector2(0, 0)
 
 [node name="NavigationAgent" type="NavigationAgent2D" parent="." index="4" unique_id=1550192202]
+
+[node name="DamageArea" parent="." index="5" unique_id=1713322864 instance=ExtResource("3_sglpg")]
+Team = 2
+NumPierces = -1
