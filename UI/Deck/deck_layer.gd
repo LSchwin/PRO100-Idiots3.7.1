@@ -13,20 +13,6 @@ func _ready() -> void:
 		if child is Node2D or Control:
 			$CanvasGroup.self_modulate.a = 0.0
 	
-	
-	# TESTING Remove later.
-	await Delays.wait(0.5)
-	const TEST_CARD_0 := preload("uid://cibfkthvglfax")
-	const TEST_CARD_1 := preload("uid://d1hdj7c0phhqv")
-	for i in range(10):
-		if randi_range(0, 1) == 1: GameCS.AddToDeck(TEST_CARD_0)
-		else:                      GameCS.AddToDeck(TEST_CARD_1)
-		i += 1
-	GameCS.MoveToHand(preload("uid://kxen5jasll2d"))
-	GameCS.AddToDeck(preload("uid://csw812i0ufjnr"))
-	GameCS.AddToDeck(preload("uid://daks7s8x1sfyv"))
-	# TESTING Ends here.
-	
 	open()
 
 func _process(delta: float) -> void:
