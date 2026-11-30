@@ -36,7 +36,7 @@ public partial class DamageArea : Area2D
     public override void _PhysicsProcess(double delta)
     {
         Node2DArray bodies = GetOverlappingBodies();
-        
+
         foreach(Node2D body in bodies)
         {
             if (body is TileMapLayer)
@@ -45,13 +45,12 @@ public partial class DamageArea : Area2D
                 EmitSignal(SignalName.Collide);
             }
             Entity entity = body as Entity;
-            if (entity is null) return;
+            if (entity is null) continue;
             if (Team == ETeam.None || Team != entity.Team)
             {
                 // Damage colliding entity if not on same team
                 EmitSignal(SignalName.Hit);
                 NumPierces = (NumPierces <= 0) ? NumPierces : NumPierces - 1;
-                GD.Print($"Num Pierces : {NumPierces}");
                 if (entity.TakeDamage(Damage))
                 {
                     entity.Die();
