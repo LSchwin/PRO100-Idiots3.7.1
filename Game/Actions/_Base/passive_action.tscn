@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c3gn3gvhm3m1m"]
+
+[ext_resource type="Script" uid="uid://bjbdidmv3ibak" path="res://Game/Actions/_Base/PassiveAction.cs" id="1_vopcf"]
+
+[node name="PassiveAction" type="Node2D" unique_id=1376775862]
+script = ExtResource("1_vopcf")
