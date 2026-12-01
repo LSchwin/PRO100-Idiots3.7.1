@@ -8,11 +8,7 @@ public partial class WorldCameraCS : Node
     {
         Instance = this;
     }
-    private Node Global()
-    { return GetNode("/root/WorldCamera"); }
+    private Node Global() => GetNode("/root/WorldCamera");
 
-    public static void SetTarget(Node target = null, float time = 1.0f)
-    {
-        Instance.Global().Call("set_target", target, time);
-    }
+    public static void SetTarget(Node target = null, float time = 1.0f) => Instance.Global().Call("set_target", target, time);
 }

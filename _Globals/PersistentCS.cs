@@ -8,8 +8,7 @@ public partial class PersistentCS : Node
     {
         Instance = this;
     }
-    private Node Global() // The reference to the GDScript global
-    { return GetNode("/root/Persistent"); }
+    private Node Global() => GetNode("/root/Persistent");
 
     public static void SaveSettings()
     {

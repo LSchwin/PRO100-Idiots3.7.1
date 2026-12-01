@@ -9,8 +9,7 @@ public partial class DelaysCS : Node
 	{
 		Instance = this;
 	}
-	private Node Global() // The reference to the GDScript global
-    { return GetNode("/root/Delays"); }
+    private Node Global() => GetNode("/root/Delays"); // The reference to the GDScript global
 
 
     /// <summary>

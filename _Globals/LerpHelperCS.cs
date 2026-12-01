@@ -4,7 +4,7 @@ using System;
 public static class LerpHelperCS
 {
     // The reference to the GDScript script
-    private static Script GDScriptClass() { return GD.Load<GDScript>("uid://pimd4ejjuy4s"); }
+    private static Script GDScriptClass() => GD.Load<GDScript>("uid://pimd4ejjuy4s");
 
     /// <summary>
     /// Linearly interpolates between two floats, accounting for delta time.

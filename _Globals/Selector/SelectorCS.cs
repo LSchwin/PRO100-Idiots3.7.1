@@ -8,8 +8,7 @@ public partial class SelectorCS : Node
 	{
 		Instance = this;
 	}
-    private Node Global()
-    { return GetNode("/root/Selector"); }
+    private Node Global() => GetNode("/root/Selector");
 
 
     public static void SetButtons(Array buttons, bool vertical = true)

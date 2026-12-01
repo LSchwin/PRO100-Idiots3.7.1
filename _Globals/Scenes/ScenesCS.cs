@@ -8,8 +8,7 @@ public partial class ScenesCS : Node
 	{
 		Instance = this;
 	}
-    private Node Global()
-    { return GetNode("/root/Scenes"); }
+    private Node Global() => GetNode("/root/Scenes");
 
 
 	public static void Swap(string scene, float fadeIn = 0.25f, float fadeOut = 0.25f)

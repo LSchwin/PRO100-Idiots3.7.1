@@ -10,15 +10,10 @@ public partial class MainMenu : Control
 	}
 
 
-    public void OnBtnStartPressed()
-	{
-		ScenesCS.Swap("Testing Menu");
-	}
+    public void OnBtnStartPressed() => ScenesCS.Swap("Testing Menu");
 
-    public void OnBtnSettingsPressed()
-	{
-		ScenesCS.Swap("Settings");
-	}
+    public void OnBtnSettingsPressed() => ScenesCS.Swap("Settings");
+	
 
     public void OnBtnQuitPressed()
 	{

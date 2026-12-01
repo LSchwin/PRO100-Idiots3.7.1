@@ -8,8 +8,7 @@ public partial class MusicCS : Node
     {
         Instance = this;
     }
-    private Node Global() // The reference to the GDScript global
-    { return GetNode("/root/Music"); }
+    private Node Global() => GetNode("/root/Music");
 
 
     public static void Play(string track, float trackFadeIn = 1.0f, float previousTrackFadeOut = 1.0f)
