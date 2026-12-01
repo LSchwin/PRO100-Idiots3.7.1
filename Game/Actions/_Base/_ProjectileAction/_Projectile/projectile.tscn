@@ -8,7 +8,7 @@
 [node name="Projectile" type="CharacterBody2D" unique_id=1603718596]
 top_level = true
 collision_layer = 0
-collision_mask = 2
+collision_mask = 0
 script = ExtResource("1_u1w2o")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1250045358]
