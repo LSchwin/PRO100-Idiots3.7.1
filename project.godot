@@ -52,7 +52,12 @@ project/assembly_name="CallingCard"
 folder_colors={
 "res://Assets/": "gray",
 "res://Game/": "purple",
+"res://Game/Actions/": "pink",
 "res://Game/Cards/": "red",
+"res://Game/DamageArea/": "teal",
+"res://Game/Entities/": "green",
+"res://Game/Enums/": "gray",
+"res://Game/Levels/": "blue",
 "res://UI/": "yellow",
 "res://_Globals/": "gray"
 }
