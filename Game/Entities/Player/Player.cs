@@ -68,6 +68,7 @@ public partial class Player : Character
         InstanceBaseAttacks();
 		WorldCameraCS.SetTarget(this);
 		GameCS.Instance.Player = this;
+		base._Ready();
     }
 
     public override void _Process(double delta)
@@ -407,8 +408,17 @@ public partial class Player : Character
 
     public override bool TakeDamage(int damage)
     {
-        GameCS.Instance.Health -= damage;
-        GD.Print($"I need healing!!!!!!!! ({GameCS.Instance.Health})");
+        if (canDamage)
+        {
+            if (ITime > 0.05)
+            {
+                iTimer.Start();
+                canDamage = false;
+                GD.Print("now invincible");
+            }
+            GameCS.Instance.Health -= damage;
+            GD.Print($"ow ({GameCS.Instance.Health})");
+        }
         return GameCS.Instance.Health == 0;
     }
 

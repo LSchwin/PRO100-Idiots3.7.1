@@ -45,6 +45,7 @@ public partial class Enemy : Character
         SightArea.BodyEntered += (body) => SightAreaBodyEntered(body);
         SightArea.BodyExited += (body) => SightAreaBodyExited(body);
         IdleTimer.Timeout += IdleTimerTimedOut;
+        base._Ready();
     }
 
     public override void _PhysicsProcess(double delta)

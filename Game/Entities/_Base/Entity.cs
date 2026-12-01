@@ -22,14 +22,44 @@ public partial class Entity : CharacterBody2D
 		} 
 	}
 
+	[Export]
+	public float ITime
+	{
+		get;
+		set { field = (value < 0.0f) ? 0.0f : value; }
+	}
+	public bool canDamage = true;
+
 	Godot.Collections.Array<PackedScene> drops = [];
+	public Timer iTimer;
+
+	public override void _Ready()
+	{
+		iTimer = GetNode<Timer>("ITimer");
+		iTimer.WaitTime = ITime;
+		iTimer.Timeout += () => MakeNotInvincible();
+	}
 
 	/// <returns>True if the entity dies due to taking damage, false otherwise</returns>
 	public virtual bool TakeDamage(int damage)
 	{
-		Health -= damage;
-		GD.Print($"I need healing!!!!!!!! ({Health})");
+        if (canDamage)
+		{
+			if (ITime > 0.05) { 
+				iTimer.Start(); 
+				canDamage = false;
+				GD.Print("now invincible");
+			}
+			Health -= damage;
+			GD.Print($"I need healing!!!!!!!! ({Health})");
+		}
 		return Health == 0;
+	}
+
+	public virtual void MakeNotInvincible()
+	{
+		canDamage = true;
+		GD.Print("i-frames ran out");
 	}
 
 	public virtual void Die()

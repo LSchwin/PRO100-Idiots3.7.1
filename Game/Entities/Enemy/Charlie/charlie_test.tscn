@@ -31,6 +31,7 @@ chaseSpeed = 75
 wanderSpeed = 25
 Actions = Array[PackedScene]([ExtResource("3_kktkq")])
 Health = 8
+ITime = 0.25
 
 [node name="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
 scale = Vector2(3, 3)

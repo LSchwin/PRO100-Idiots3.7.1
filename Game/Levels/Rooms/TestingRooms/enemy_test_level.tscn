@@ -18,10 +18,10 @@ tile_set = ExtResource("3_fkynn")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1070813491]
 
-[node name="CharlieTest" parent="Enemies" unique_id=1282068283 instance=ExtResource("4_r0dqm")]
-position = Vector2(64, 96)
-
 [node name="Loot" type="Node2D" parent="." unique_id=1124457309]
 
-[node name="Player" parent="." unique_id=72022920 instance=ExtResource("4_bycn3")]
-position = Vector2(360, 109)
+[node name="CharlieTest" parent="." unique_id=1282068283 instance=ExtResource("4_r0dqm")]
+position = Vector2(-1, 90)
+
+[node name="Player" parent="." unique_id=1993630905 instance=ExtResource("4_bycn3")]
+position = Vector2(356, 134)
