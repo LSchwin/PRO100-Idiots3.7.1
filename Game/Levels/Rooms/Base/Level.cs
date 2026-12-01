@@ -20,7 +20,7 @@ public partial class Level : Node2D
     /// This is the order the rooms appear on the main branch.
     /// </summary>
     [Export]
-    public RoomTypeArray roomOrder = new RoomTypeArray();
+    public RoomTypeArray mainBranchRoomOrder = new RoomTypeArray();
 
     /// <summary>
     /// This is the order the rooms appear on the main branch.
@@ -48,6 +48,9 @@ public partial class Level : Node2D
         {RoomType.Side,     new PackedSceneArray() }
     };
 
+    [Export]
+    int numBranches = 0;
+
     public List<Room> allUsedRooms = new List<Room>(); //make export so we can just set the startroom from the gate 
 
     public int enemyScore { get; set; }
@@ -70,23 +73,24 @@ public partial class Level : Node2D
 	public void Generate()
 	{
         GenerateMainBranch();
+        //GenerateSideBranches();
         DeleteAllOpenConnections();
     }
 
-    public void GenerateMainBranch()
+    public bool GenerateBranch(Room startingRoom, RoomTypeArray orderOfRooms)
     {
-        foreach (var room in roomOrder)
+        int iteration = 0;
+        foreach (var roomType in orderOfRooms)
         {
+            GD.PrintRich($"[color=PINK] RoomType:{roomType}");
             bool roomChosenSuccesfully = false;
             do
             {
-                Room oldRoom = allUsedRooms.ElementAt(allUsedRooms.Count - 1);
-                var prevRoomConnectionList = GetPreviousRoomConnections(oldRoom);
+                Room oldRoom = default;
+                if (iteration == 0) oldRoom = startingRoom;
+                else oldRoom = allUsedRooms.ElementAt(allUsedRooms.Count - 1);
 
-                //GD.Print();
-                //GD.Print($"old room: {oldRoom.SceneFilePath}");
-                //
-                //GD.Print($"list size: {prevRoomConnectionList.Count}");
+                var prevRoomConnectionList = GetPreviousRoomConnections(oldRoom);
 
                 ShuffleRoomListWithHorizontalWeight(ref prevRoomConnectionList);
                 foreach (var list in prevRoomConnectionList)
@@ -97,32 +101,24 @@ public partial class Level : Node2D
                         direction = list.First().direction;
                     }
                     else { continue; }
-                    
-                    // set oldRoom.goingTo with a switch
-
                     oldRoom.goingTo = direction;
                     
-                    //oldRoom.goingTo = ConnectDirection.Right; //TESTING
-                    //GD.Print($"attempting to go: {oldRoom.goingTo}");
-                    //GD.Print($"attempting to go: {oldRoom.connectionsRight.First().coordinatesWorld}");
 
                     foreach (var oldRoomConnection in list)
                     {
                         if (!oldRoomConnection.open)
                         {
                             // choose random room 
-                            var roomArray = AvailableRooms[room];
-
-                            int randomNumber = GD.RandRange(0, roomArray.Count - 1); ;
-                            //GD.Print(randomNumber); //for testing if the randomValue is in range
-
+                            var roomArray = AvailableRooms[roomType];
+                            int randomNumber = GD.RandRange(0, roomArray.Count - 1);
                             var chosenRoom = roomArray.ElementAt(randomNumber);
+
 
                             Room createdRoom = chosenRoom.Instantiate<Room>();
                             AddChild(createdRoom);
                             allUsedRooms.Add(createdRoom);
-
                             GD.Print($"created room attempt: {createdRoom.SceneFilePath}");
+
 
                             List<Connection> newRoomConnections = default;
                             switch (oldRoom.goingTo)
@@ -146,7 +142,21 @@ public partial class Level : Node2D
                             {
                                 if (AttemptConnectRooms(oldRoom, oldRoomConnection, createdRoom, connection))
                                 {
+                                    oldRoomConnection.connectedRoom = createdRoom;
+                                    connection.connectedRoom = oldRoom;
                                     roomChosenSuccesfully = true;
+                                    GD.PrintRich($"[color=PINK]Postion:{createdRoom.Position}");
+                                    GD.Print($"CreatedRoomID{createdRoom.GetInstanceId()}");
+
+
+                                    ColorRect cr = new ColorRect();
+                                    AddChild(cr);
+                                    cr.Size = createdRoom.rect.Size;
+                                    cr.GlobalPosition = createdRoom.GlobalPosition;
+                                    var color = new Color(1, 0, 0, 0.25f);
+                                    color.H += allUsedRooms.Count * 0.01f;
+                                    cr.Color = color;
+
                                     break;
                                 }
                             }
@@ -164,18 +174,25 @@ public partial class Level : Node2D
 
                 if (roomChosenSuccesfully) 
                 {
-                    GD.Print("Room created");
+                    GD.Print($"Room created");
                     GD.Print();
                     break;
                 }
                 else
                 {
                     var previousRoom = allUsedRooms.Last();
-                    allUsedRooms.Remove(previousRoom);
-                    previousRoom.QueueFree();
+                    if (previousRoom != startingRoom)
+                    {
+                        allUsedRooms.Remove(previousRoom);
+                        GD.Print($"PrevRoomID:{previousRoom.GetInstanceId()}");
+                        previousRoom.QueueFree();
+                    }
+                    else { return false; }
                 }
             } while (roomChosenSuccesfully == false);
+            iteration++;
         }
+        return true;
     }
 
     public List<List<Connection>> GetPreviousRoomConnections(Room oldRoom)
@@ -264,10 +281,6 @@ public partial class Level : Node2D
                 break;
         }
 
-        //GD.Print("old room connection direction" + oldRoomConnection.direction);
-        //GD.Print("old room connection coordinatesWorld" + oldRoomConnection.coordinatesWorld);
-        //GD.Print("old room position" + oldRoom.Position);
-
         newRoom.Position += oldRoomConnection.coordinatesWorld + oldRoom.Position - newRoomConnection.coordinatesWorld + offset;
         newRoom.rect.Position = (Vector2I)newRoom.Position;
 
@@ -315,9 +328,40 @@ public partial class Level : Node2D
         }
     }
 
-    public void GenerateSideBranches()
+    private void GenerateMainBranch()
     {
+        GenerateBranch(allUsedRooms.First(), mainBranchRoomOrder);
+    }
 
+    private void GenerateSideBranches()
+    {
+        GD.PrintRich("[color=BLUE]BRANCH CREATED");
+        var copyBranchRoomOrders = branchRoomOrders;
+        for (int i = 0; i < numBranches; i++)
+        {
+            bool iterating = true;
+            do
+            {
+                int randomNumber = GD.RandRange(0, allUsedRooms.Count - 1);
+                var chosenRoom = allUsedRooms.ElementAt(randomNumber);
+                var randomBranchOrderNumber = GD.RandRange(0, copyBranchRoomOrders.Count - 1);
+                GD.PrintRich($"[color=PURPLE] randomBranchOrderNumber: {randomBranchOrderNumber}   size:{copyBranchRoomOrders.Count}");
+                var branchOrder = copyBranchRoomOrders.ElementAt(randomBranchOrderNumber);
+                GD.PrintRich($"[color=YELLOW]{branchOrder}");
+
+                if (GenerateBranch(chosenRoom, branchOrder))
+                {
+                    GD.PrintRich("[color=GREEN]BRANCH CREATED");
+                    copyBranchRoomOrders.Remove(branchOrder);
+                    break;
+                }
+                else 
+                {
+                    GD.PrintRich("[color=RED]GENERATED LEFT");
+                    continue; 
+                }
+            } while(iterating);
+        }
     }
 
     public void Populate()
@@ -337,27 +381,35 @@ public partial class Level : Node2D
 
     private void EraseConnection(Room room, Connection connection, Vector2I tileCoordinates)
     {
-        GD.Print("HEREEEREERERE" + room.decorLayer.GetCellTileData(connection.coordinatesLocal));
+        //GD.Print("HEREEEREERERE" + room.decorLayer.GetCellTileData(connection.coordinatesLocal));
         room.decorLayer.EraseCell(connection.coordinatesLocal - tileCoordinates);
         room.decorLayer.EraseCell(connection.coordinatesLocal + tileCoordinates);
         room.decorLayer.EraseCell(connection.coordinatesLocal);
         room.connectionLayer.EraseCell(connection.coordinatesLocal);
     }
 
-    // TODO: finish this
     /// <summary>
     /// This deletes all 'open' Connections in 'allUsedRooms'.
     /// </summary>
     private void DeleteAllOpenConnections()
     {
+        //GD.PrintRich("[color=GREEN]im so big and round");
         foreach(var room in allUsedRooms)
         {
             foreach (var list in room.allConnections)
             {
                 foreach (var connection in list)
                 {
-                    //if (connection.open) //delete connection method that figures out which connection it is
-                    GD.Print(connection.open);
+                    if (connection.connectedRoom == null)
+                    {
+                        connection.open = false;
+                        //GD.Print($"RoomPosition:{room.Position}  ConnectionCoords:{connection.coordinatesLocal}");
+                    }
+                    else
+                    {
+                        //GD.Print("connectedRoom DOES HAS STUFF");
+                    }
+
                     if (connection.open)
                     {
                         switch (connection.direction)

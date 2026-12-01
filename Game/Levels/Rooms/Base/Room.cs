@@ -20,11 +20,11 @@ public partial class Room : Node2D
     public enum RoomType
     {
         Normal = 0,
-		Treasure,
-		Start,
-		Exit,
-		Shop,
-		Side
+		Treasure = 1,
+		Start = 2,
+		Exit = 3,
+		Shop = 4,
+		Side = 5
     }
 
 	public enum AvailableConnectionDirection 
@@ -49,6 +49,7 @@ public partial class Room : Node2D
         public Vector2I coordinatesLocal;
         public Godot.Vector2 coordinatesWorld;
 		public bool open = false;
+		public Room connectedRoom;
 	}
 
 	public static Vector2I connectTileStartLeft = new Vector2I(0, 0);
@@ -88,6 +89,7 @@ public partial class Room : Node2D
 		rect.Size *= 32;
 
 		SetConnections();
+
 	}
 
 
