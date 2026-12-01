@@ -6,6 +6,7 @@ using System;
 public partial class CardResource : Resource
 {
 	[Export] public PackedScene Action = null;
+	[Export] public PackedScene PassiveAction = null;
 	[Export] public Dictionary Passive = new Dictionary();
 	[Export] public string Name { get; set; }
 	[Export] public string Description { get; set; }
