@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://kjgmkdk472an" path="res://Game/Entities/Enemy/_Base/enemy.tscn" id="1_qbpfk"]
 [ext_resource type="Texture2D" uid="uid://jqp4ke8tn3mh" path="res://Game/Entities/Enemy/Charlie/tiny_charlie.png" id="2_cfsxp"]
+[ext_resource type="Script" uid="uid://cjlsa7m5rxlp" path="res://Game/Entities/Enemy/Charlie/CharlieTest.cs" id="2_o2amy"]
+[ext_resource type="PackedScene" uid="uid://mksol6otni8d" path="res://Game/Actions/KnifeSwing/knife_swing.tscn" id="3_kktkq"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cfsxp"]
 animations = [{
@@ -15,22 +17,52 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dfvev"]
-size = Vector2(15, 16)
+size = Vector2(45, 48)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2vy1j"]
+radius = 200.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sglpg"]
+size = Vector2(51, 48)
 
 [node name="CharlieTest" unique_id=1282068283 instance=ExtResource("1_qbpfk")]
-Team = 2
+script = ExtResource("2_o2amy")
+chaseSpeed = 75
+wanderSpeed = 25
+Actions = Array[PackedScene]([ExtResource("3_kktkq")])
 Health = 8
 
 [node name="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_cfsxp")
 
 [node name="Collision" parent="." index="1" unique_id=1544639454]
-position = Vector2(-0.5, 0)
+position = Vector2(-1.5, 0)
 shape = SubResource("RectangleShape2D_dfvev")
 
+[node name="CollisionShape2D" parent="SightArea" parent_id_path=PackedInt32Array(1801473118) index="0" unique_id=850450221]
+shape = SubResource("CircleShape2D_2vy1j")
+
+[node name="SightCast" parent="." index="3" unique_id=372114767]
+target_position = Vector2(100, 0)
+
 [node name="DamageArea" parent="." index="5" unique_id=1713322864]
+visible = false
 Damage = 1
 
 [node name="Collision" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=855685460]
-position = Vector2(-0.5, 0)
+position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_dfvev")
+
+[node name="AttackTimer" parent="." index="6" unique_id=1444643560]
+wait_time = 3.0
+
+[node name="IdleTimer" parent="." index="7" unique_id=1865020035]
+wait_time = 2.5
+
+[node name="WallBumpArea" parent="." index="8" unique_id=1062300991]
+visible = false
+
+[node name="CollisionShape2D" parent="WallBumpArea" index="0" unique_id=1378477117]
+position = Vector2(-1.5, 0)
+shape = SubResource("RectangleShape2D_sglpg")

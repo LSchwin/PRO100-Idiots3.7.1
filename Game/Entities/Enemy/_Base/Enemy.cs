@@ -4,56 +4,132 @@ using System.Threading.Tasks;
 
 public partial class Enemy : Character
 {
-    Area2D SightArea;
-    Godot.Collections.Array<PackedScene> Actions = [];
-    public int EnemyScore { get; set; }
+    protected Area2D SightArea;
+    protected CollisionShape2D SightAreaShape;
+    protected RayCast2D SightCast;
 
-    public EEnemyState State{ get; set; }
-    
+    protected Area2D WallBumpArea;
+
+    private RichTextLabel stateText;
+    private RichTextLabel hpText;
+
+    protected Timer IdleTimer;
+
+    protected Timer AttackTimer;
+
+    [Export]
+    protected Godot.Collections.Array<PackedScene> Actions = [];
+
+    [Export]
+    protected Node2D target = null;
+    public int EnemyScore { get; set; }
+    [Export]
+
+    public EEnemyState State { get; set; } = EEnemyState.Idle;
+
 
     public override void _Ready()
     {
+        stateText = GetNode<RichTextLabel>("StateText");
+        hpText = GetNode<RichTextLabel>("HPText");
         SightArea = GetNode<Area2D>("SightArea");
-        SightArea.AreaEntered += (body) => SightAreaBodyEntered(body);
-        SightArea.AreaExited += (body) => SightAreaBodyExited(body);
+        SightAreaShape = SightArea.GetNode<CollisionShape2D>("CollisionShape2D");
+        SightCast = GetNode<RayCast2D>("SightCast");
+        if (SightAreaShape is not null)
+        {
+            SightCast.TargetPosition = new Vector2(((CircleShape2D)SightAreaShape.Shape).Radius, 0);
+        }
+        WallBumpArea = GetNode<Area2D>("WallBumpArea");
+        IdleTimer = GetNode<Timer>("IdleTimer");
+        AttackTimer = GetNode<Timer>("AttackTimer");
+        SightArea.BodyEntered += (body) => SightAreaBodyEntered(body);
+        SightArea.BodyExited += (body) => SightAreaBodyExited(body);
+        IdleTimer.Timeout += IdleTimerTimedOut;
     }
 
-    public override void _Process(double delta)
+    public override void _PhysicsProcess(double delta)
     {
+        stateText.Text = "State: " + State;
+        hpText.Text = "HP: " + Health;
         ProcessMovement();
         ProcessAtk();
         ProcessAnims();
+        ProcessSight();
     }
-    private void ProcessMovement()
+
+    private void ProcessSight()
+    {
+        foreach (Node2D body in SightArea.GetOverlappingBodies())
+        {
+            if (body is Player)
+            {
+                SightCast.LookAt(body.GlobalPosition);
+                if (SightCast.IsColliding() && SightCast.GetCollider() is Player)
+                {
+                    target = body;
+                    TransitionToState(EEnemyState.Chase);
+                    return;
+                }
+                else
+                {
+                    if (State == EEnemyState.Chase)
+                    {
+                        TransitionToState(EEnemyState.Wander);
+                        IdleTimer.Start();
+                    }
+                }
+            }
+        }
+        target = null;
+    }
+
+    protected virtual void ProcessMovement()
+    {
+        switch (State)
+        {
+            case EEnemyState.Idle:
+                break;
+            case EEnemyState.Wander:
+                break;
+            case EEnemyState.Chase:
+                break;
+            case EEnemyState.Attack:
+                break;
+            case EEnemyState.Death:
+                break;
+        }
+    }
+
+    protected virtual void ProcessAtk()
     {
 
     }
 
-    private void ProcessAtk()
-    {
-
-    }
-
-    private void ProcessAnims()
+    protected virtual void ProcessAnims()
     {
 
     }
 
 
-    private void SightAreaBodyEntered(Node2D body)
+    protected virtual void SightAreaBodyEntered(Node2D body)
     {
 
     }
 
-    private void SightAreaBodyExited(Node2D body)
+    protected virtual void SightAreaBodyExited(Node2D body)
     {
 
     }
-    
-    private async Task TransitionToState(EEnemyState state, float delay = 0.0f)
+
+    protected virtual void IdleTimerTimedOut()
+    {
+        TransitionToState(EEnemyState.Idle);
+    }
+
+    protected void TransitionToState(EEnemyState state)
     {
         if (state == State) return;
-        if (delay > 0.0) await DelaysCS.Wait(delay);
+        GD.Print($"{Name} successfully transitioned to state {state}!");
         State = state;
     }
 
