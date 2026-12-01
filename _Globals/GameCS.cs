@@ -150,17 +150,9 @@ public partial class GameCS : Node
         Instance.passiveActions.Clear();
         foreach (CardResource card in Instance.deck)
         {
-            var dict = card.GetPassives();
-            if (dict.ContainsKey("passiveActions"))
+            if (card.PassiveAction != null)
             {
-                // cast to an array of passive actions
-                var passives = (Godot.Collections.Array<PassiveAction>) dict["passiveActions"];
-                if (passives == null && !passives.Any()) 
-                    continue;
-                foreach (var action in passives)
-                {
-                    Instance.passiveActions.Add(action);
-                }
+                Instance.passiveActions.Add(card.PassiveAction);
             }
         }
 
