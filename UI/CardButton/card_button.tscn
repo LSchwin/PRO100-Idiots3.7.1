@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://dps3y1we7nxv6" path="res://UI/UIButton/ui_button.tscn" id="1_glmle"]
 [ext_resource type="FontFile" uid="uid://8vlqsmtheggr" path="res://Assets/Fonts/OldeTome.ttf" id="2_7e6tl"]
 [ext_resource type="Script" uid="uid://udapqljg46vh" path="res://UI/CardButton/card_button.gd" id="2_pnog0"]
+[ext_resource type="Shader" uid="uid://54xjt1ngi5pp" path="res://Assets/Shaders/card.gdshader" id="3_pnog0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ulv0d"]
+shader = ExtResource("3_pnog0")
 
 [node name="CardButton" unique_id=1432803026 instance=ExtResource("1_glmle")]
 custom_minimum_size = Vector2(128, 184)
@@ -12,8 +16,8 @@ offset_transform_enabled = true
 offset_transform_pivot = Vector2(0.5, 0.5)
 script = ExtResource("2_pnog0")
 card = null
-color_default = Color(0.25490198, 0.25490198, 0.1882353, 1)
-color_hover = Color(0.46625698, 0.39532363, 0.18113205, 1)
+color_default = Color(0.25490198, 0.24511676, 0.1882353, 1)
+color_hover = Color(0.46625698, 0.35347342, 0.18113205, 1)
 
 [node name="Border" type="ColorRect" parent="." index="0" unique_id=2133128435]
 show_behind_parent = true
@@ -23,8 +27,9 @@ offset_bottom = 184.0
 color = Color(0.7373294, 0.735357, 0.7373294, 1)
 
 [node name="Background" parent="." index="1" unique_id=428066948]
+material = SubResource("ShaderMaterial_ulv0d")
 offset_bottom = 184.0
-color = Color(0.25490198, 0.25490198, 0.1882353, 1)
+color = Color(0.25490198, 0.24511676, 0.1882353, 1)
 
 [node name="Label" parent="." index="2" unique_id=1229452719]
 visible = false

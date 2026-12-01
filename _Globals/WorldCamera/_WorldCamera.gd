@@ -26,7 +26,7 @@ func _process_camera_shake(delta: float) -> void:
 	if shake <= 0.001:
 		shake = 0.0
 	
-	shake = LerpHelper.lf(shake, 0.0, 12.0, delta)
+	shake = LerpHelper.lf(shake, 0.0, 8.0, delta)
 	_shake.x = noise_x.get_noise_1d(shake * mult_inner) * mult_outer
 	_shake.y = noise_y.get_noise_1d(shake * mult_inner) * mult_outer
 	offset.x = _shake.x + looking.x
@@ -69,23 +69,23 @@ func reset() -> void:
 
 #region Looking 👀
 var looking := Vector2.ZERO
-const LOOK_MAX := Vector2(24, 48)
+const LOOK_MAX := Vector2(18, 48)
 func _process_looking(delta: float) -> void:
 	var player: CharacterBody2D = GameCS.Player
 	if not player: return
 	
 	if not player.IsMoving():
-		looking.x = LerpHelper.lf(looking.x, 0.0, 5.0, delta)
+		looking.x = LerpHelper.lf(looking.x, 0.0, 2.0, delta)
 		if Input.is_action_pressed("up"):
-			looking.y = LerpHelper.lf(looking.y, -LOOK_MAX.y, 12.0, delta)
+			looking.y = LerpHelper.lf(looking.y, -LOOK_MAX.y, 8.0, delta)
 		elif Input.is_action_pressed("down"):
-			looking.y = LerpHelper.lf(looking.y,  LOOK_MAX.y, 12.0, delta)
+			looking.y = LerpHelper.lf(looking.y,  LOOK_MAX.y, 8.0, delta)
 		else:
-			looking.y = LerpHelper.lf(looking.y,  0.0, 12.0, delta)
+			looking.y = LerpHelper.lf(looking.y,  0.0, 8.0, delta)
 	else:
-		looking.y = LerpHelper.lf(looking.y,  0.0, 12.0, delta)
+		looking.y = LerpHelper.lf(looking.y,  0.0, 8.0, delta)
 		if player.velocity.x > 0:
-			looking.x = LerpHelper.lf(looking.x,  LOOK_MAX.x, 5.0, delta)
+			looking.x = LerpHelper.lf(looking.x,  LOOK_MAX.x, 2.0, delta)
 		elif player.velocity.x < 0:
-			looking.x = LerpHelper.lf(looking.x, -LOOK_MAX.x, 5.0, delta)
+			looking.x = LerpHelper.lf(looking.x, -LOOK_MAX.x, 2.0, delta)
 #endregion looking

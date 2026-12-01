@@ -120,6 +120,7 @@ var hand_buttons: Array
 var selected_card: CardButton
 
 func select_row(row := current_row) -> void:
+	if deck_buttons.size() <= 0 or deck_buttons[0].size() <= 0: return
 	current_row = row
 	if deck_buttons[current_row].size() <= 0:
 		deck_buttons.remove_at(current_row)

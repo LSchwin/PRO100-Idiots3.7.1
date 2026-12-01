@@ -43,8 +43,20 @@ func refresh() -> void:
 	description_label.text = card.Description
 	background.size -= Vector2(2,2)
 	background.position += Vector2(1,1)
-	if card.Action == null: $Border.color = Color.BLACK
-	else:                   $Border.color = Color.WHITE
+	if card.Action == null: 
+		$Border.color = Color.BLACK
+	else:                   
+		$Border.color = Color.WHITE
+	refresh_action()
+
+func refresh_action() -> void:
+	if card.Action != null:
+		if is_hovered:
+			background.set_instance_shader_parameter("alpha_mult", 1.0)
+		else:
+			background.set_instance_shader_parameter("alpha_mult", 0.2)
+	else:
+		background.set_instance_shader_parameter("alpha_mult", 0.0)
 
 signal pressed_card(card: CardButton)
 func press() -> void:
@@ -55,6 +67,7 @@ var scale_tween: Tween
 func hover() -> void:
 	super.hover()
 	z_index = 1
+	refresh_action()
 	if scale_tween: scale_tween.kill()
 	scale_tween = create_tween()
 	scale_tween.tween_property(self, "scale", Vector2(DeckLayer.CARDS_HOVERED_SCALE,DeckLayer.CARDS_HOVERED_SCALE), 0.2)
@@ -62,6 +75,7 @@ func hover() -> void:
 func unhover() -> void:
 	super.unhover()
 	z_index = 0
+	refresh_action()
 	if scale_tween: scale_tween.kill()
 	scale_tween = create_tween()
 	scale_tween.tween_property(self, "scale", Vector2(DeckLayer.CARDS_UNHOVERED_SCALE,DeckLayer.CARDS_UNHOVERED_SCALE), 0.2)
