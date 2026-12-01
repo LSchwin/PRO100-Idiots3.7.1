@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using GDArray = Godot.Collections.Array;
 
 public partial class GameCS : Node
@@ -10,6 +11,7 @@ public partial class GameCS : Node
     public Player Player;
     public GDArray deck = new GDArray();
     public GDArray hand = new GDArray();
+    public GDArray passiveActions = new GDArray();
     public float Notoriety { get; set { field = (value < 0.0f) ? 0.0f : value; } }
     public int Money { get; set { field = (value < 0) ? 0 : value; } }
     public int BaseHealth { get; set { field = (value < 0) ? 0 : value; } } = 50;
@@ -92,6 +94,7 @@ public partial class GameCS : Node
 
         Instance.hand.Add(card);
         bool success = Instance.deck.Remove(card);
+        CalculateCardBonuses();
         GD.Print($"Added {card.Name} to hand from deck");
         return success;
     }
@@ -108,6 +111,7 @@ public partial class GameCS : Node
 
         Instance.deck.Add(card);
         bool success = Instance.hand.Remove(card);
+        CalculateCardBonuses();
         GD.Print(success ? $"Removed {card.Name} from hand" : $"{card.Name} does not exist in hand");
         return success;
     }
@@ -124,19 +128,40 @@ public partial class GameCS : Node
         // "reset" values
         int health = Instance.BaseHealth;
         int atk = Instance.BaseAtk;
+        float cooldown = Instance.BaseAtkCooldown;
 
-        // flat bonuses first, then multipliers
+        // flat bonuses first
         foreach (CardResource card in Instance.deck)
         {
             var dict = card.GetPassives();
             if (dict.ContainsKey("attack")) atk += (int)dict["attack"];
             if (dict.ContainsKey("health")) health += (int)dict["health"];
+            if (dict.ContainsKey("atkCooldown")) cooldown += (float)dict["cooldown"];
         }
+        // then multipliers
         foreach (CardResource card in Instance.deck)
         {
             var dict = card.GetPassives();
             if (dict.ContainsKey("attackMult")) atk = (int)(atk * (float)dict["attackMult"]);
             if (dict.ContainsKey("healthMult")) health = (int)(health * (float)dict["healthMult"]);
+        }
+
+        // then special passive actions (e.g. briars)
+        Instance.passiveActions.Clear();
+        foreach (CardResource card in Instance.deck)
+        {
+            var dict = card.GetPassives();
+            if (dict.ContainsKey("passiveActions"))
+            {
+                // cast to an array of passive actions
+                var passives = (Godot.Collections.Array<PassiveAction>) dict["passiveActions"];
+                if (passives == null && !passives.Any()) 
+                    continue;
+                foreach (var action in passives)
+                {
+                    Instance.passiveActions.Add(action);
+                }
+            }
         }
 
         if (health > Instance.MaxHealth)
@@ -154,6 +179,7 @@ public partial class GameCS : Node
             Instance.Health = current;
         }
         Instance.Atk = atk;
+        Instance.AtkCooldown = cooldown;
 
         GD.Print($"attack:{Instance.Atk}\nhealth:{Instance.Health}/{Instance.MaxHealth}");
     }
