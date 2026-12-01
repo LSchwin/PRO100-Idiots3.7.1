@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://bjesmn1iqrlxx"]
-
-[ext_resource type="PackedScene" uid="uid://c3gn3gvhm3m1m" path="res://Game/Actions/_Base/passive_action.tscn" id="1_v5k7a"]
-
-[node name="PassiveAction" unique_id=1376775862 instance=ExtResource("1_v5k7a")]

@@ -27,7 +27,10 @@ public partial class Explosion : Node2D
         explosionCollision.Radius = ExplosionSize;
         collisionShape.SetDeferred("disabled", true);
         lifespan.WaitTime = Lifespan;
-        lifespan.Timeout += Despawn;
+        if(Lifespan > 0)
+        {
+            lifespan.Timeout += Despawn;
+        }
     }
 
     public void Explode()
@@ -36,6 +39,11 @@ public partial class Explosion : Node2D
         // Start the explosion
         lifespan.Start();
         collisionShape.SetDeferred("disabled", false);
+    }
+
+    public void UnExplode()
+    {
+        collisionShape.SetDeferred("disabled", true);
     }
 
     private void Despawn()

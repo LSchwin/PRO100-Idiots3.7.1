@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b04j225iwqjpm" path="res://Game/Entities/Player/Player.cs" id="2_1du5w"]
 [ext_resource type="Texture2D" uid="uid://0yfybq1abodu" path="res://Game/Entities/Player/idle.png" id="3_ulv0d"]
 [ext_resource type="Texture2D" uid="uid://b3axqsggdfkp3" path="res://Game/Entities/Player/walk.png" id="4_5028t"]
+[ext_resource type="PackedScene" uid="uid://bjesmn1iqrlxx" path="res://Game/Actions/Briars/briars_action.tscn" id="5_5028t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_70t3k"]
 atlas = ExtResource("3_ulv0d")
@@ -179,3 +180,7 @@ one_shot = true
 [node name="JumpCooldown" type="Timer" parent="JumpTimers" index="2" unique_id=1577858418]
 wait_time = 0.1
 one_shot = true
+
+[node name="PassiveActions" type="Node2D" parent="." index="9" unique_id=1587226737]
+
+[node name="BriarsAction" parent="PassiveActions" index="0" unique_id=1376775862 instance=ExtResource("5_5028t")]

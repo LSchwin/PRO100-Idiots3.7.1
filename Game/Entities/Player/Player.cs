@@ -41,6 +41,8 @@ public partial class Player : Character
 	private bool jumpOffCooldown = true;
 	private float direction;
 	private float sprintDir;
+
+	private BriarsAction testBriars;
 	States CurrState = States.Idle;
 
 	enum States
@@ -61,13 +63,15 @@ public partial class Player : Character
 		jumpBufferTimer = GetNode<Timer>("JumpTimers/JumpBuffer");
 		coyoteTimeTimer = GetNode<Timer>("JumpTimers/CoyoteTime");
 		jumpCooldownTimer = GetNode<Timer>("JumpTimers/JumpCooldown");
-		dashGhostTimer.Timeout += () => InstanceGhost();
+		testBriars = GetNode<BriarsAction>("PassiveActions/BriarsAction");
+        dashGhostTimer.Timeout += () => InstanceGhost();
 		coyoteTimeTimer.Timeout += () => canJump = false;
         jumpBufferTimer.Timeout += () => willJump = false;
 		jumpCooldownTimer.Timeout += () => jumpOffCooldown = true;
         InstanceBaseAttacks();
 		WorldCameraCS.SetTarget(this);
 		GameCS.Instance.Player = this;
+        testBriars.SetOwner((Player)this);
 		base._Ready();
     }
 
@@ -406,7 +410,9 @@ public partial class Player : Character
         }
     }
 
-    public override bool TakeDamage(int damage)
+	[Signal]
+	public delegate void GetHitEventHandler();
+	public override bool TakeDamage(int damage)
     {
         if (canDamage)
         {
@@ -418,7 +424,8 @@ public partial class Player : Character
             }
             GameCS.Instance.Health -= damage;
             GD.Print($"ow ({GameCS.Instance.Health})");
-        }
+			EmitSignal(SignalName.GetHit);
+		}
         return GameCS.Instance.Health == 0;
     }
 
@@ -430,4 +437,18 @@ public partial class Player : Character
 			GameCS.Instance.Player = null;
 		}
     }
+
+	private void UpdatePassiveActions()
+	{
+		foreach(Node2D action in GetNode<Node2D>("PassiveActions").GetChildren())
+		{
+			action.QueueFree();
+		}
+
+		foreach(PassiveAction action in GameCS.Instance.passiveActions)
+		{
+			GetNode<Node2D>("PassiveActions").AddChild(action);
+			action.entityOwner = (Player)this;
+		}
+	}
 }
