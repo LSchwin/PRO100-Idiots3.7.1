@@ -12,8 +12,8 @@ public partial class GameCS : Node
     public GDArray hand = new GDArray();
     public float Notoriety { get; set { field = (value < 0.0f) ? 0.0f : value; } }
     public int Money { get; set { field = (value < 0) ? 0 : value; } }
-    public int BaseHealth { get; set { field = (value < 0) ? 0 : value; } } = 5;
-    public int MaxHealth { get; set { field = (value < 0) ? 0 : value; } } = 5;
+    public int BaseHealth { get; set { field = (value < 0) ? 0 : value; } } = 50;
+    public int MaxHealth { get; set { field = (value < 0) ? 0 : value; } } = 50;
     public int Health
     {
         get;
@@ -25,7 +25,7 @@ public partial class GameCS : Node
                     ? 0
                     : value;
         }
-    } = 5;
+    } = 50;
     public int BaseAtk { get; set { field = (value < 0) ? 0 : value; } }
     public int Atk { get; set { field = (value < 0) ? 0 : value; } }
     public float BaseAtkCooldown { get; set { field = (value < 0) ? 0 : value; } } = 0.3f;
