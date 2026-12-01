@@ -37,6 +37,7 @@ public partial class Player : Character
 	public bool IsDashing = false;
 	private bool isSprinting = false;
 	private bool isJumping = false;
+	private bool isMoving = false;
 	private bool jumpOffCooldown = true;
 	private float direction;
 	private float sprintDir;
@@ -65,6 +66,13 @@ public partial class Player : Character
         jumpBufferTimer.Timeout += () => willJump = false;
 		jumpCooldownTimer.Timeout += () => jumpOffCooldown = true;
         InstanceBaseAttacks();
+		WorldCameraCS.SetTarget(this);
+		GameCS.Instance.Player = this;
+    }
+
+    public override void _Process(double delta)
+    {
+        MoveAndSlide();
     }
 
 	public override void _PhysicsProcess(double delta)
@@ -72,8 +80,6 @@ public partial class Player : Character
 		ProcessMovement(delta);
 		ProcessAtk(delta);
 		ProcessAnims(delta);
-
-		MoveAndSlide();
 	}
 
 	private void InstanceBaseAttacks()
@@ -81,6 +87,7 @@ public partial class Player : Character
         knifeSwingScene = GD.Load<PackedScene>("uid://mksol6otni8d");
 		throwingCardScene = GD.Load<PackedScene>("uid://sara4ouoatq5");
 	}
+
 
 	private void ProcessMovement(double delta)
 	{
@@ -90,41 +97,33 @@ public partial class Player : Character
 			NewVelocity.X = 0;
 			Velocity = NewVelocity;
 			CurrState = States.Idle;
+			isMoving = false;
             return;
         }
 
         direction = Input.GetAxis("left", "right");
 		if(direction != 0)
-		{
 			sprintDir = direction;
-		}
 
 		if (isSprinting && !IsDashing)
-		{
 			CurrState = States.Sprint;
-			
-		}
+		
 		else if (IsDashing)
-		{
 			CurrState = States.Dash;
-		}
 		else
 		{
             if(direction == 0)
-			{
 				CurrState = States.Idle;
-			}
 			else
-			{
 				CurrState = States.Walk;
-            }
         }
 
 		if (Velocity.X > 0)
 		{
 			sprite.FlipH = true;
 			FacingRight = true;
-		} else if (Velocity.X < 0)
+		} 
+		else if (Velocity.X < 0)
 		{
 			sprite.FlipH = false;
             FacingRight = false;
@@ -135,13 +134,9 @@ public partial class Player : Character
 			case States.Dash:
 				{
                     if (FacingRight)
-                    {
 						NewVelocity.X = Speed * DashMultiplier;
-                    }
                     else
-                    {
                         NewVelocity.X = -Speed * DashMultiplier;
-                    }
                     NewVelocity.Y = 0;
 					break;
                 }
@@ -160,22 +155,22 @@ public partial class Player : Character
 		}
 
 		if (Input.IsActionJustPressed("dash") && canDash)
-		{
 			Dash();
-		}
 
 		if (Input.IsActionJustReleased("dash") && isSprinting)
-		{
 			isSprinting = false;
-		}
 
 		stateText.Text = "State: " + CurrState;
 		hpText.Text = "HP: " + GameCS.Instance.Health;
 
-
 		NewVelocity = ProcessJump(delta, NewVelocity);
 		ProcessWallCling(delta);
 		SetVel(NewVelocity);
+
+		if (Velocity.Length() > 0.05)
+			isMoving = true;
+		else
+			isMoving = false;
 	}
 
 	private Vector2 ProcessJump(double delta, Vector2 NewVelocity)
@@ -246,6 +241,9 @@ public partial class Player : Character
 	{
 
 	}
+
+	public bool IsMoving() { return isMoving; }
+
 
 	private async Task ProcessAtk(double delta)
 	{
@@ -412,5 +410,14 @@ public partial class Player : Character
         GameCS.Instance.Health -= damage;
         GD.Print($"I need healing!!!!!!!! ({GameCS.Instance.Health})");
         return GameCS.Instance.Health == 0;
+    }
+
+
+    public override void _Notification(int what)
+    {
+        if (what == NotificationPredelete)
+		{
+			GameCS.Instance.Player = null;
+		}
     }
 }

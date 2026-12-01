@@ -7,6 +7,7 @@ public partial class GameCS : Node
 {
     public static GameCS Instance { get; private set; }
 
+    public Player Player;
     public GDArray deck = new GDArray();
     public GDArray hand = new GDArray();
     public float Notoriety { get; set { field = (value < 0.0f) ? 0.0f : value; } }

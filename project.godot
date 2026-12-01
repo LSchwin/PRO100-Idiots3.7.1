@@ -31,6 +31,8 @@ Music="*uid://b24lljs7tywiw"
 MusicCS="*uid://boskg40oa36f6"
 Selector="*uid://5ck2mjhpt07c"
 SelectorCS="*uid://cjq6vt786kpv7"
+WorldCamera="*uid://dege8py0222jn"
+WorldCameraCS="*uid://crgk3wnlj4gcb"
 Scenes="*uid://juuxa6m3s2jx"
 ScenesCs="*uid://bg6s7l6u1ktjp"
 GameCS="*uid://dcjp8kkqj4hat"
@@ -631,6 +633,27 @@ DEBUG_back_to_menu={
 "button_index": 6,
 "pressure": 0.0,
 "pressed": true,
+"script": null
+)]
+}
+DEBUG_shake_screen={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 32,
+"key_label": 0,
+"unicode": 32,
+"location": 0,
+"echo": false,
 "script": null
 )]
 }

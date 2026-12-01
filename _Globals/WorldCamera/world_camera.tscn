@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://vsnopvijverq"]
+
+[ext_resource type="Script" uid="uid://dege8py0222jn" path="res://_Globals/WorldCamera/_WorldCamera.gd" id="1_ammn7"]
+
+[node name="WorldCamera" type="Camera2D" unique_id=70124347]
+script = ExtResource("1_ammn7")
