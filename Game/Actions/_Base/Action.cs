@@ -23,6 +23,7 @@ public partial class Action : Node2D
     protected Timer lifespan = null;
     protected Timer chargeUp = null;
     protected bool chargingUp = false;
+    private AnimatedSprite2D sprite;
     public ETeam Team { get; set; }
     // Team is set by the owner of the action
     // Remember to do that or else the action will damage the owner
@@ -32,6 +33,10 @@ public partial class Action : Node2D
         if (FindChild("DamageArea") != null)
         {
             GetNode<DamageArea>("DamageArea").Team = this.Team;
+        }
+        if (FindChild("Sprite") != null)
+        {
+            sprite = GetNode<AnimatedSprite2D>("Sprite");
         }
         if(Lifespan > 0.0f)
         {
@@ -87,21 +92,38 @@ public partial class Action : Node2D
         {
             case Direction.Left:
                 Rotation = float.Pi;
+                if (sprite != null)
+                {
+                    sprite.FlipV = true;
+                }
                 SwingPos.X -= 16;
                 break;
             case Direction.Up:
                 Rotation = (3 * float.Pi) / 2;
+                if (sprite != null)
+                {
+                    sprite.FlipV = false;
+                }
                 SwingPos.Y -= 16;
                 break;
             case Direction.Down:
                 Rotation = float.Pi / 2;
+                if (sprite != null)
+                {
+                    sprite.FlipV = false;
+                }
                 SwingPos.Y += 16;
                 break;
             default:
                 Rotation = 0;
+                if (sprite != null)
+                {
+                    sprite.FlipV = false;
+                }
                 SwingPos.X += 16;
                 break;
         }
+        sprite.Play();
         Position = SwingPos;
     }
 

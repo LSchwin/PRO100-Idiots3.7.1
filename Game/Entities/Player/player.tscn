@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cl3by3qcv81ir" path="res://Game/Entities/_Character/character.tscn" id="1_lpyhk"]
 [ext_resource type="Script" uid="uid://b04j225iwqjpm" path="res://Game/Entities/Player/Player.cs" id="2_1du5w"]
 [ext_resource type="Texture2D" uid="uid://0yfybq1abodu" path="res://Game/Entities/Player/idle.png" id="3_ulv0d"]
+[ext_resource type="Texture2D" uid="uid://b7kyy0k4u5eyh" path="res://Game/Entities/Player/melee_attack.png" id="4_70t3k"]
 [ext_resource type="Texture2D" uid="uid://b3axqsggdfkp3" path="res://Game/Entities/Player/walk.png" id="4_5028t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_70t3k"]
@@ -31,6 +32,34 @@ region = Rect2(160, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yj5xo"]
 atlas = ExtResource("3_ulv0d")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1fhfb"]
+atlas = ExtResource("4_70t3k")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu1yd"]
+atlas = ExtResource("4_70t3k")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfgff"]
+atlas = ExtResource("4_70t3k")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6tox"]
+atlas = ExtResource("4_70t3k")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iq3gb"]
+atlas = ExtResource("4_70t3k")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twqvc"]
+atlas = ExtResource("4_70t3k")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2tkxv"]
+atlas = ExtResource("4_70t3k")
 region = Rect2(192, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ev5uv"]
@@ -87,6 +116,32 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_1fhfb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pu1yd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfgff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6tox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iq3gb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twqvc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2tkxv")
+}],
+"loop": 1,
+"name": &"melee_attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_ev5uv")
 }, {
 "duration": 1.0,
@@ -128,9 +183,9 @@ ITime = 0.5
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
 sprite_frames = SubResource("SpriteFrames_4njyg")
-animation = &"walk"
+animation = &"melee_attack"
 autoplay = "idle"
-frame_progress = 0.4048003
+frame_progress = 0.773027
 
 [node name="Collision" parent="." index="1" unique_id=1544639454]
 position = Vector2(0, 2)

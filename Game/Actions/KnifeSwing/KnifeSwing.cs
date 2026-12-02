@@ -8,8 +8,6 @@ public partial class KnifeSwing : Action
     public override void _Ready()
     {
         base._Ready();
-        var anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-        anim.Play();
     }
 
 

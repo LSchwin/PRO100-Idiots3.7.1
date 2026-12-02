@@ -38,6 +38,7 @@ public partial class Player : Character
 	private bool isSprinting = false;
 	private bool isJumping = false;
 	private bool isMoving = false;
+	private bool isAtking = false;
 	private bool jumpOffCooldown = true;
 	private float direction;
 	private float sprintDir;
@@ -280,30 +281,33 @@ public partial class Player : Character
 
 	private void ProcessAnims(double delta)
 	{
-        switch (CurrState)
-        {
-            case States.Dash:
-                {
-                    sprite.Animation = "walk";
+		if (!isAtking)
+		{
+			switch (CurrState)
+			{
+				case States.Dash:
+					{
+						sprite.Animation = "walk";
+						sprite.SpeedScale = 1.5f;
+						break;
+					}
+				case States.Sprint:
+					sprite.Animation = "walk";
 					sprite.SpeedScale = 1.5f;
-                    break;
-                }
-            case States.Sprint:
-                sprite.Animation = "walk";
-                sprite.SpeedScale = 1.5f;
-                break;
-            case States.Walk:
-                sprite.Animation = "walk";
-                sprite.SpeedScale = 1;
-                break;
-            case States.Idle:
-                sprite.Animation = "idle";
-                sprite.SpeedScale = 1;
-                break;
+					break;
+				case States.Walk:
+					sprite.Animation = "walk";
+					sprite.SpeedScale = 1;
+					break;
+				case States.Idle:
+					sprite.Animation = "idle";
+					sprite.SpeedScale = 1;
+					break;
 
-            default:
-                break;
-        }
+				default:
+					break;
+			}
+		}
     }
 
 	private void SetVel(Vector2 vel)
@@ -338,12 +342,15 @@ public partial class Player : Character
 	private async Task KnifeAttack(Direction direction)
 	{
         canAttack = false;
+		isAtking = true;
+		sprite.Animation = "melee_attack";
         KnifeSwing SwingInst = knifeSwingScene.Instantiate<KnifeSwing>();
 		SwingInst.Team = ETeam.Player;
 		AddChild(SwingInst);
         SwingInst.Attack(direction);
 
         await DelaysCS.Wait(GameCS.Instance.AtkCooldown);
+		isAtking = false;
         canAttack = true;
     }
 

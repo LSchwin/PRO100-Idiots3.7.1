@@ -62,7 +62,7 @@ Damage = 5
 position = Vector2(17.5, 0)
 shape = SubResource("RectangleShape2D_rwywj")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="3" unique_id=2085990606]
+[node name="Sprite" type="AnimatedSprite2D" parent="." index="3" unique_id=2085990606]
 position = Vector2(16, 0)
 sprite_frames = SubResource("SpriteFrames_p4l76")
 frame = 1

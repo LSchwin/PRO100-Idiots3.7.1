@@ -30,8 +30,8 @@ public partial class GameCS : Node
     } = 50;
     public int BaseAtk { get; set { field = (value < 0) ? 0 : value; } }
     public int Atk { get; set { field = (value < 0) ? 0 : value; } }
-    public float BaseAtkCooldown { get; set { field = (value < 0) ? 0 : value; } } = 0.3f;
-    public float AtkCooldown { get; set { field = (value < 0) ? 0 : value; } } = 0.3f;
+    public float BaseAtkCooldown { get; set { field = (value < 0) ? 0 : value; } } = 0.5f;
+    public float AtkCooldown { get; set { field = (value < 0) ? 0 : value; } } = 0.5f;
 
 
     // Called when the node enters the scene tree for the first time.
