@@ -10,7 +10,7 @@
 
 [node name="Level" type="Node2D" unique_id=1729542830]
 script = ExtResource("1_dnph4")
-mainBranchRoomOrder = Array[int]([0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+mainBranchRoomOrder = Array[int]([0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
 branchRoomOrders = Array[Array]([[0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1], [0, 0, 0, 1], [0, 1]])
 AvailableRooms = Dictionary[int, Array]({
 0: Array[PackedScene]([ExtResource("2_1rdcc"), ExtResource("3_xvwo4"), ExtResource("4_5hn1i"), ExtResource("5_5hn1i")]),
