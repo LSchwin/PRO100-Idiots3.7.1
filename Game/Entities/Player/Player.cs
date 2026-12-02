@@ -63,15 +63,14 @@ public partial class Player : Character
 		jumpBufferTimer = GetNode<Timer>("JumpTimers/JumpBuffer");
 		coyoteTimeTimer = GetNode<Timer>("JumpTimers/CoyoteTime");
 		jumpCooldownTimer = GetNode<Timer>("JumpTimers/JumpCooldown");
-		testBriars = GetNode<BriarsAction>("PassiveActions/BriarsAction");
         dashGhostTimer.Timeout += () => InstanceGhost();
 		coyoteTimeTimer.Timeout += () => canJump = false;
         jumpBufferTimer.Timeout += () => willJump = false;
 		jumpCooldownTimer.Timeout += () => jumpOffCooldown = true;
         InstanceBaseAttacks();
+		UpdatePassiveActions();
 		WorldCameraCS.SetTarget(this);
 		GameCS.Instance.Player = this;
-        testBriars.SetOwner((Player)this);
 		base._Ready();
     }
 
@@ -445,10 +444,12 @@ public partial class Player : Character
 			action.QueueFree();
 		}
 
-		foreach(PassiveAction action in GameCS.Instance.passiveActions)
+		foreach(PackedScene action in GameCS.Instance.passiveActions)
 		{
-			GetNode<Node2D>("PassiveActions").AddChild(action);
-			action.entityOwner = (Player)this;
+			PassiveAction actionInst = (PassiveAction)action.Instantiate();
+			actionInst.SetOwner((Player)this);
+            GetNode<Node2D>("PassiveActions").AddChild(actionInst);
+			
 		}
 	}
 }

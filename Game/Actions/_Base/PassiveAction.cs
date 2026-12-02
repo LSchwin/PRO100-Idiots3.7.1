@@ -6,6 +6,8 @@ public partial class PassiveAction : Node2D
     [Export]
     public Entity entityOwner = null;
     [Export]
+    public Player playerOwner;
+    [Export]
     public ETeam Team { get; set; }
     [Signal]
     public delegate void ActionStartedEventHandler();
@@ -20,5 +22,20 @@ public partial class PassiveAction : Node2D
     public virtual void EndAction()
     {
         EmitSignal(SignalName.ActionEnded);
+    }
+
+    public virtual void SetOwner(Entity owner)
+    {
+        GD.Print("stuff");
+        if (owner is Player)
+        {
+            playerOwner = (Player)owner;
+            //playerOwner.GetHit += StartAction;
+            Team = ETeam.Player;
+        }
+        else
+        {
+            entityOwner = owner;
+        }
     }
 }

@@ -6,8 +6,6 @@ public partial class BriarsAction : PassiveAction
     private Explosion explosion;
     [Export]
     private int damage;
-    [Export]
-    private Player playerOwner;
     private bool isActioning;
 
     public override void _Ready()
@@ -16,18 +14,12 @@ public partial class BriarsAction : PassiveAction
         explosion.SetDamage(damage);
     }
 
-    public void SetOwner(Entity owner)
+    public override void SetOwner(Entity owner)
     {
-        if (owner is Player)
+        base.SetOwner(owner);
+        if(owner is Player)
         {
-            GD.Print(owner);
-            playerOwner = (Player)owner;
             playerOwner.GetHit += StartAction;
-            Team = ETeam.Player;
-        }
-        else
-        {
-            entityOwner = owner;
         }
     }
 

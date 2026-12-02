@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://r3fpqxgdni51"]
 
 [ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="1_cf3oq"]
+[ext_resource type="PackedScene" uid="uid://bjesmn1iqrlxx" path="res://Game/Actions/Briars/briars_action.tscn" id="1_yf75x"]
 
 [resource]
 script = ExtResource("1_cf3oq")
+PassiveAction = ExtResource("1_yf75x")
+Name = "Briars"
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"

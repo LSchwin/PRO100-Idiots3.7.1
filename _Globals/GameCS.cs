@@ -42,11 +42,13 @@ public partial class GameCS : Node
         var active = GD.Load<CardResource>("uid://cibfkthvglfax");
         var firework = GD.Load<CardResource>("uid://kxen5jasll2d");
         var bullRush = GD.Load<CardResource>("uid://csw812i0ufjnr");
+        var briars = GD.Load<CardResource>("uid://r3fpqxgdni51");
 
         AddToDeck(firework);
         MoveToHand(firework);
         AddToDeck(bullRush);
         MoveToHand(bullRush);
+        AddToDeck(briars);
     }
 
     public GDArray GetDeck()
