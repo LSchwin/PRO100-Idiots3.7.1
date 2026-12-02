@@ -3,23 +3,67 @@
 [ext_resource type="PackedScene" uid="uid://b0o45l0g3oulp" path="res://Game/Actions/_Base/action.tscn" id="1_to5e5"]
 [ext_resource type="Script" uid="uid://ctvm3kca4404b" path="res://Game/Actions/KnifeSwing/KnifeSwing.cs" id="2_7qov5"]
 [ext_resource type="PackedScene" uid="uid://csp1t48um74k3" path="res://Game/DamageArea/damage_area.tscn" id="3_d88xc"]
+[ext_resource type="Texture2D" uid="uid://bkddlsk8e3s8h" path="res://Game/Actions/KnifeSwing/slash.png" id="4_rwywj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rwywj"]
 size = Vector2(35, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkumi"]
+atlas = ExtResource("4_rwywj")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6a3g1"]
+atlas = ExtResource("4_rwywj")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xiriw"]
+atlas = ExtResource("4_rwywj")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2b5eo"]
+atlas = ExtResource("4_rwywj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mn4h"]
+atlas = ExtResource("4_rwywj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p4l76"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkumi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6a3g1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xiriw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2b5eo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mn4h")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
 
 [node name="KnifeSwing" unique_id=1122220393 instance=ExtResource("1_to5e5")]
 script = ExtResource("2_7qov5")
 Lifespan = 0.1
 
-[node name="ColorRect" type="ColorRect" parent="." index="1" unique_id=1495731142]
-offset_top = -8.0
-offset_right = 35.0
-offset_bottom = 8.0
-color = Color(1, 0, 0, 1)
-
-[node name="DamageArea" parent="." index="2" unique_id=1713322864 instance=ExtResource("3_d88xc")]
+[node name="DamageArea" parent="." index="1" unique_id=1713322864 instance=ExtResource("3_d88xc")]
 Damage = 5
 
 [node name="DamageShape" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=83582121]
 position = Vector2(17.5, 0)
 shape = SubResource("RectangleShape2D_rwywj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="3" unique_id=2085990606]
+position = Vector2(16, 0)
+sprite_frames = SubResource("SpriteFrames_p4l76")
+frame = 4
+frame_progress = 1.0
