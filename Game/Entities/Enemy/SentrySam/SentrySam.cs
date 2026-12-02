@@ -30,7 +30,7 @@ public partial class SentrySam : Enemy
                 if (target is null) break;
                 if (GlobalPosition.DistanceTo(target.GlobalPosition) <= avoidDistance)
                 {
-                    Velocity = (GlobalPosition.DirectionTo(target.GlobalPosition).X >= 0) ? Vector2.Left * speed : Vector2.Right * speed;
+                    Velocity = (GlobalPosition.DirectionTo(target.GlobalPosition).X >= 0) ? new Vector2(Vector2.Left.X * speed, Velocity.Y) : new Vector2(Vector2.Right.X * speed, Velocity.Y);
                 }
                 else
                 {

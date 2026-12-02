@@ -46,7 +46,10 @@ shape = SubResource("RectangleShape2D_fkynn")
 [node name="CollisionShape2D" parent="SightArea" parent_id_path=PackedInt32Array(1801473118) index="0" unique_id=850450221]
 shape = SubResource("CircleShape2D_t0vvr")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" parent_id_path=PackedInt32Array(1713322864) index="0" unique_id=729631060]
+[node name="DamageArea" parent="." index="5" unique_id=1713322864]
+Damage = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=729631060]
 position = Vector2(0.5, 5)
 shape = SubResource("RectangleShape2D_uggx8")
 

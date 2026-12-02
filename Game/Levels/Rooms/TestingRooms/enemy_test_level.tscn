@@ -34,4 +34,3 @@ position = Vector2(169, 110)
 
 [node name="Player" parent="." unique_id=1993630905 instance=ExtResource("4_bycn3")]
 position = Vector2(439, 111)
-ITime = 0.0
