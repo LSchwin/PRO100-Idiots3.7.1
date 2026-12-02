@@ -2,6 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://bes04ve1kf7ca" path="res://Game/Entities/_Base/entity.tscn" id="1_vaxoj"]
 [ext_resource type="Script" uid="uid://btf5o8fxhguib" path="res://Game/Entities/Pickup/_Base/Pickup.cs" id="2_s0dwq"]
+[ext_resource type="PackedScene" uid="uid://df6y63o58t3df" path="res://Game/Interactable/_Base/interactable.tscn" id="3_bmuqh"]
 
 [node name="Pickup" unique_id=1282068283 instance=ExtResource("1_vaxoj")]
+collision_mask = 1
 script = ExtResource("2_s0dwq")
+Chips = 0
+Card = null
+HasGravity = true
+LootScore = 0
+
+[node name="ITimer" parent="." index="2" unique_id=1603658337]
+wait_time = 1.0
+
+[node name="Interactable" parent="." index="3" unique_id=1170872593 instance=ExtResource("3_bmuqh")]
+Text = "Pick up"
+
+[connection signal="Interacted" from="Interactable" to="." method="Interacted"]

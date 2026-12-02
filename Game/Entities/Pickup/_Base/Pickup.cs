@@ -3,6 +3,20 @@ using System;
 
 public partial class Pickup : WorldObject
 {
+    [Export] public int Chips { get; private set; } = 0;
+    [Export] public CardResource Card { get; private set; }
+    [Export] public bool HasGravity { get; private set; } = true;
+
+    [Export]
+    public int LootScore
+    {
+        get;
+        set
+        {
+            if (value < 0) field = 0;
+            else field = value;
+        }
+    }
 
     // TODO: Implement item given by the pickup
 
@@ -17,23 +31,26 @@ public partial class Pickup : WorldObject
     //  this.item = item;
     //}
 
-    [Export]
-    public bool AutoPickup { get; set; }
-
-    [Export]
-    public bool Interactable { get; set; }
-
-    [Export]
-    public int LootScore { 
-        get; 
-        set
-        {
-            if (value < 0) field = 0;
-            else field = value;
-        }
-    }
-    public void Interact()
+    public override void _PhysicsProcess(double delta)
     {
-        Console.WriteLine("Interact called!");
+        base._PhysicsProcess(delta);
+
+        if (!HasGravity) return;
+        Velocity += GetGravity() * new Vector2((float)delta, (float)delta);
+        MoveAndSlide();
+    }
+
+
+    public void Interacted()
+    {
+        GameCS.Instance.Money += Chips;
+        if (Card != null)
+        {
+            GameCS.AddToDeck(Card);
+            if (GameCS.Instance.deck.Count < 3)
+                GameCS.MoveToHand(Card);
+        }
+
+        QueueFree();
     }
 }

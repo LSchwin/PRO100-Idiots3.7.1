@@ -1,0 +1,68 @@
+using Godot;
+using System;
+
+public partial class Interactable : Area2D
+{
+	private RichTextLabel label;
+
+	[Export] public string Text { get; private set; } = "Interact";
+	[Export] public bool AutoPickup { get; private set; } = false;
+
+
+	public override void _Ready()
+	{
+		label = GetNode<RichTextLabel>("Label");
+		label.Text = Text;
+		label.Modulate = new Color(1, 1, 1, 0);
+	}
+
+	public override void _Process(double delta)
+	{
+		if (!AutoPickup)
+		{
+			float d = (float)delta;
+			Color color = label.Modulate;
+			if (IsHovered)
+				LerpHelperCS.Lerp(color.A, 1.0f, 8.0f, d);
+			else
+				LerpHelperCS.Lerp(color.A, 0.0f, 8.0f, d);
+		}
+		else
+		{
+			label.Hide();
+			foreach (Node2D body in GetOverlappingBodies())
+			{
+				if (body is Player) Interact();
+			}
+		}
+	}
+
+
+    public bool IsHovered { get; private set; }
+    [Signal] public delegate void HoveredEventHandler();
+    [Signal] public delegate void HoveredSelfEventHandler();
+    [Signal] public delegate void UnhoveredEventHandler();
+    [Signal] public delegate void UnhoveredSelfEventHandler();
+
+	public void Hover()
+	{
+		EmitSignal(SignalName.Hovered);
+		EmitSignal(SignalName.HoveredSelf, this);
+		IsHovered = true;
+	}
+
+	public void Unhover()
+	{
+        EmitSignal(SignalName.Unhovered);
+        EmitSignal(SignalName.UnhoveredSelf, this);
+        IsHovered = false;
+	}
+
+    [Signal] public delegate void InteractedEventHandler();
+	[Signal] public delegate void InteractedSelfEventHandler(Interactable self);
+    public void Interact()
+	{
+		EmitSignal(SignalName.Interacted);
+		EmitSignal(SignalName.InteractedSelf, this);
+	}
+}

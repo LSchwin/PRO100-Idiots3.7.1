@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://df6y63o58t3df"]
+
+[ext_resource type="Script" uid="uid://bf7umliedg7px" path="res://Game/Interactable/_Base/Interactable.cs" id="1_uv3vy"]
+
+[node name="Interactable" type="Area2D" unique_id=1170872593]
+script = ExtResource("1_uv3vy")
+
+[node name="Label" type="RichTextLabel" parent="." unique_id=2133339578]
+visible = false
+offset_left = -160.0
+offset_top = -40.0
+offset_right = 160.0
+pivot_offset_ratio = Vector2(0.5, 1)
+mouse_filter = 2
+bbcode_enabled = true
+text = "Interact"
+horizontal_alignment = 1
+vertical_alignment = 2
