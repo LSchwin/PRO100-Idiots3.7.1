@@ -1,0 +1,65 @@
+using Godot;
+using System;
+using Direction = Action.Direction;
+
+public partial class NifeNeal : Enemy
+{
+    [Export]
+    private int chaseSpeed = 200;
+    private PackedScene knifeSwingScene;
+
+    public override void _Ready()
+    {
+        base._Ready();
+        knifeSwingScene = GD.Load<PackedScene>("uid://mksol6otni8d");
+        Velocity = Vector2.Right * chaseSpeed;
+    }
+
+    protected override void ProcessMovement(double delta)
+    {
+        switch (State)
+        {
+            case EEnemyState.Idle:
+            case EEnemyState.Wander:
+                Velocity = Velocity.Normalized() * chaseSpeed;
+                foreach (Node2D body in WallBumpArea.GetOverlappingBodies())
+                {
+                    if (body is TileMapLayer)
+                    {
+                        Velocity *= new Vector2(-1, 1);
+                        break;
+                    }
+                }
+                break;
+            case EEnemyState.Chase:
+                if (target is null) break;
+                Velocity = (new Vector2(GlobalPosition.DirectionTo(target.GlobalPosition).X, 0.0f)) * chaseSpeed;
+                break;
+            case EEnemyState.Attack:
+                break;
+            case EEnemyState.Death:
+                break;
+        }
+        Velocity += GetGravity() * new Vector2((float)delta, (float)delta);
+        MoveAndSlide();
+    }
+
+    protected override void ProcessAtk()
+    {
+        if (target is null) return;
+        if (AttackTimer.TimeLeft == 0)
+        {
+            if (GlobalPosition.DistanceTo(target.GlobalPosition) < 100)
+            {
+                TransitionToState(EEnemyState.Attack);
+                Vector2 targetDir = GlobalPosition.DirectionTo(target.GlobalPosition);
+                Direction dir = (targetDir.Normalized().Dot(Vector2.Up) >= 0.5) ? Direction.Up : (targetDir.X < 0) ? Direction.Left : Direction.Right;
+                KnifeSwing SwingInst = knifeSwingScene.Instantiate<KnifeSwing>();
+                SwingInst.Team = ETeam.Enemy;
+                AddChild(SwingInst);
+                SwingInst.Attack(dir);
+                AttackTimer.Start();
+            }
+        }
+    }
+}

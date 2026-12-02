@@ -12,6 +12,7 @@ public partial class Enemy : Character
 
     private RichTextLabel stateText;
     private RichTextLabel hpText;
+    private RichTextLabel velocityText;
 
     protected Timer IdleTimer;
 
@@ -32,6 +33,7 @@ public partial class Enemy : Character
     {
         stateText = GetNode<RichTextLabel>("StateText");
         hpText = GetNode<RichTextLabel>("HPText");
+        velocityText = GetNode<RichTextLabel>("VelocityText");
         SightArea = GetNode<Area2D>("SightArea");
         SightAreaShape = SightArea.GetNode<CollisionShape2D>("CollisionShape2D");
         SightCast = GetNode<RayCast2D>("SightCast");
@@ -52,7 +54,8 @@ public partial class Enemy : Character
     {
         stateText.Text = "State: " + State;
         hpText.Text = "HP: " + Health;
-        ProcessMovement();
+        velocityText.Text = $"Velocity: ({Velocity.X}, {Velocity.Y})";
+        ProcessMovement(delta);
         ProcessAtk();
         ProcessAnims();
         ProcessSight();
@@ -84,7 +87,7 @@ public partial class Enemy : Character
         target = null;
     }
 
-    protected virtual void ProcessMovement()
+    protected virtual void ProcessMovement(double delta)
     {
         switch (State)
         {
@@ -114,12 +117,16 @@ public partial class Enemy : Character
 
     protected virtual void SightAreaBodyEntered(Node2D body)
     {
-
+        if (body is Player) IdleTimer.Stop();
     }
 
     protected virtual void SightAreaBodyExited(Node2D body)
     {
-
+        if (body is Player && State != EEnemyState.Idle)
+        {
+            TransitionToState(EEnemyState.Wander);
+            IdleTimer.Start();
+        }
     }
 
     protected virtual void IdleTimerTimedOut()

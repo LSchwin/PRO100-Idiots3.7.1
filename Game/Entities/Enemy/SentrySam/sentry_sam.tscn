@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c5bedohylcnb1"]
+
+[ext_resource type="PackedScene" uid="uid://kjgmkdk472an" path="res://Game/Entities/Enemy/_Base/enemy.tscn" id="1_0j2to"]
+[ext_resource type="Texture2D" uid="uid://bfc53tpdw64uh" path="res://Game/Entities/Enemy/SentrySam/sentry_sam.png" id="2_80feu"]
+[ext_resource type="Script" uid="uid://dibedp3mymueg" path="res://Game/Entities/Enemy/SentrySam/SentrySam.cs" id="2_njtmq"]
+[ext_resource type="PackedScene" uid="uid://b7lesglukwnks" path="res://Game/Actions/Firework/firework_action.tscn" id="3_njtmq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_njtmq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_80feu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tflc8"]
+size = Vector2(32, 48)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vpvei"]
+radius = 250.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_njtmq"]
+size = Vector2(32, 48)
+
+[node name="SentrySam" unique_id=1282068283 instance=ExtResource("1_0j2to")]
+script = ExtResource("2_njtmq")
+speed = 25
+avoidDistance = 175
+Actions = Array[PackedScene]([ExtResource("3_njtmq")])
+Health = 20
+ITime = 0.25
+
+[node name="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
+sprite_frames = SubResource("SpriteFrames_njtmq")
+
+[node name="Collision" parent="." index="1" unique_id=1544639454]
+shape = SubResource("RectangleShape2D_tflc8")
+
+[node name="CollisionShape2D" parent="SightArea" parent_id_path=PackedInt32Array(1801473118) index="0" unique_id=850450221]
+shape = SubResource("CircleShape2D_vpvei")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" parent_id_path=PackedInt32Array(1713322864) index="0" unique_id=142209481]
+shape = SubResource("RectangleShape2D_njtmq")
+
+[node name="AttackTimer" parent="." index="6" unique_id=1444643560]
+wait_time = 7.5
+
+[node name="ITimer" parent="." index="12" unique_id=1603658337]
+wait_time = 0.25

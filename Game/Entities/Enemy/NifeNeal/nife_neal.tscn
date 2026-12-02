@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cnmt4w51oif4k"]
+
+[ext_resource type="PackedScene" uid="uid://kjgmkdk472an" path="res://Game/Entities/Enemy/_Base/enemy.tscn" id="1_ad5ec"]
+[ext_resource type="Texture2D" uid="uid://vsnuiggt1gd2" path="res://Game/Entities/Enemy/NifeNeal/nife_neal.png" id="2_2ctne"]
+[ext_resource type="Script" uid="uid://b82ui5ia6c8t6" path="res://Game/Entities/Enemy/NifeNeal/NifeNeal.cs" id="2_sheu2"]
+[ext_resource type="PackedScene" uid="uid://mksol6otni8d" path="res://Game/Actions/KnifeSwing/knife_swing.tscn" id="3_sheu2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sheu2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2ctne")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkynn"]
+size = Vector2(31, 22)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t0vvr"]
+radius = 150.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uggx8"]
+size = Vector2(31, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bycn3"]
+size = Vector2(34.666668, 19.333334)
+
+[node name="NifeNeal" unique_id=1282068283 instance=ExtResource("1_ad5ec")]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("2_sheu2")
+chaseSpeed = 175
+Actions = Array[PackedScene]([ExtResource("3_sheu2")])
+Health = 15
+ITime = 0.15
+
+[node name="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
+sprite_frames = SubResource("SpriteFrames_sheu2")
+
+[node name="Collision" parent="." index="1" unique_id=1544639454]
+position = Vector2(0.5, 5)
+shape = SubResource("RectangleShape2D_fkynn")
+
+[node name="CollisionShape2D" parent="SightArea" parent_id_path=PackedInt32Array(1801473118) index="0" unique_id=850450221]
+shape = SubResource("CircleShape2D_t0vvr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" parent_id_path=PackedInt32Array(1713322864) index="0" unique_id=729631060]
+position = Vector2(0.5, 5)
+shape = SubResource("RectangleShape2D_uggx8")
+
+[node name="CollisionShape2D" parent="WallBumpArea" parent_id_path=PackedInt32Array(1062300991) index="0" unique_id=1378477117]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_bycn3")
