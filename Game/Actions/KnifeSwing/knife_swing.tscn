@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bkddlsk8e3s8h" path="res://Game/Actions/KnifeSwing/slash.png" id="4_rwywj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rwywj"]
-size = Vector2(35, 16)
+size = Vector2(35, 36)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gkumi"]
 atlas = ExtResource("4_rwywj")
@@ -53,7 +53,7 @@ animations = [{
 
 [node name="KnifeSwing" unique_id=1122220393 instance=ExtResource("1_to5e5")]
 script = ExtResource("2_7qov5")
-Lifespan = 0.1
+Lifespan = 0.5
 
 [node name="DamageArea" parent="." index="1" unique_id=1713322864 instance=ExtResource("3_d88xc")]
 Damage = 5
@@ -65,5 +65,4 @@ shape = SubResource("RectangleShape2D_rwywj")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="3" unique_id=2085990606]
 position = Vector2(16, 0)
 sprite_frames = SubResource("SpriteFrames_p4l76")
-frame = 4
-frame_progress = 1.0
+frame = 1
