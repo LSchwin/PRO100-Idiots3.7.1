@@ -89,6 +89,7 @@ public partial class Player : Character
 		wallJumpTimer.Timeout += () => wallDetect.Monitoring = true;
 		wallJumpStopTimer.Timeout += () => isWallJumping = false;
 		currWallJumps = AmntOfWallJumps;
+		GetNode<CanvasLayer>("PlayerLayer").Show();
 
 		InstanceBaseAttacks();
 		UpdatePassiveActions();
@@ -295,7 +296,7 @@ public partial class Player : Character
 		{
 			foreach (Node2D body in wallDetect.GetOverlappingBodies())
 			{
-				if (body is TileMapLayer && (CurrState == States.Fall || CurrState == States.Jump))
+				if (body is TileMapLayer && (CurrState == States.Fall || (Velocity.Y > 0 && CurrState == States.Sprint)))
 				{
 					CurrState = States.WallCling;
 				}
