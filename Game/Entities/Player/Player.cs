@@ -42,8 +42,9 @@ public partial class Player : Character
 	private bool jumpOffCooldown = true;
 	private float direction;
 	private float sprintDir;
+	private int currentCard = 1;
 
-	private BriarsAction testBriars;
+    private BriarsAction testBriars;
 	States CurrState = States.Idle;
 
 	enum States
@@ -250,7 +251,9 @@ public partial class Player : Character
 	public bool IsMoving() { return isMoving; }
 
 
-	private async Task ProcessAtk(double delta)
+    [Signal]
+    public delegate void CardSelectedEventHandler(CardResource card);
+    private async Task ProcessAtk(double delta)
 	{
         Direction AtkDir = GetPlayerDirection();
 
@@ -264,17 +267,24 @@ public partial class Player : Character
             await ThrowingCardAttack(AtkDir);
 		}
 
-		if (Input.IsActionJustPressed("card_1")) { await SpecialAttack(1); }
-		if (Input.IsActionJustPressed("card_2")) { await SpecialAttack(2); }
-		if (Input.IsActionJustPressed("card_3")) { await SpecialAttack(3); }
-
-		if (Input.IsActionJustPressed("test_card_swap")) 
+		if (Input.IsActionJustPressed("swap_active_card_right")) 
 		{ 
-			if (GameCS.Instance.hand.Count == 1) 
-				GameCS.RemoveFromHand((CardResource) GameCS.Instance.hand[0]);
-			else 
-				GameCS.MoveToHand((CardResource)GameCS.Instance.deck[0]);
+			currentCard += 1; 
+			if (currentCard > 3) currentCard = 1;
+			if (currentCard < 0) currentCard = 3;
+			EmitSignal(SignalName.CardSelected, currentCard);
+		}
+		else if (Input.IsActionJustPressed("swap_active_card_left"))
+        {
+            currentCard -= 1;
+            if (currentCard > 3) currentCard = 1;
+            if (currentCard < 1) currentCard = 3;
+			EmitSignal(SignalName.CardSelected, currentCard);
         }
+        if (Input.IsActionJustPressed("use_active_card")) 
+		{ 
+			await SpecialAttack(currentCard); 
+		}
 	}
 
 	
@@ -315,6 +325,8 @@ public partial class Player : Character
 		Velocity = vel;
 	}
 
+	[Signal]
+	public delegate void CardUsedEventHandler(CardResource card);
     /// <summary>
     /// hi
     /// </summary>
@@ -334,6 +346,7 @@ public partial class Player : Character
 			atkInst.Team = ETeam.Player;
 			AddChild(atkInst);
             atkInst.Attack(atkDir);
+			EmitSignal(SignalName.CardUsed, card);
 			await DelaysCS.Wait(card.BaseCooldown);
 			card.OnCooldown = false;
 		}

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://eb12nrf55nhj" path="res://UI/PlayerLayer/frame.png" id="2_p7t3h"]
 [ext_resource type="Texture2D" uid="uid://csu0ls3l3gbjm" path="res://UI/PlayerLayer/health_lag.png" id="3_62c2g"]
 [ext_resource type="Texture2D" uid="uid://yd5ww4qnsgvy" path="res://UI/PlayerLayer/health.png" id="3_p7t3h"]
-[ext_resource type="Texture2D" uid="uid://dr3l2gqvyw3ct" path="res://Game/Cards/_Base/base.png" id="4_7f8he"]
+[ext_resource type="PackedScene" uid="uid://cnhf15yl6786" path="res://UI/PlayerLayer/card_cooldown.tscn" id="5_fn2au"]
 
 [node name="PlayerLayer" type="CanvasLayer" unique_id=1490481541]
 layer = 0
@@ -59,16 +59,11 @@ bbcode_enabled = true
 text = "9999"
 scroll_active = false
 
-[node name="Card0" type="Sprite2D" parent="." unique_id=553892137]
+[node name="CardCooldown0" parent="." unique_id=1657839989 instance=ExtResource("5_fn2au")]
 position = Vector2(28, 28)
-texture = ExtResource("4_7f8he")
 
-[node name="Card1" type="Sprite2D" parent="." unique_id=322763886]
-modulate = Color(1, 1, 1, 0.25)
-position = Vector2(28, 76)
-texture = ExtResource("4_7f8he")
+[node name="CardCooldown1" parent="." unique_id=1816334488 instance=ExtResource("5_fn2au")]
+position = Vector2(28, 80)
 
-[node name="Card2" type="Sprite2D" parent="." unique_id=225198052]
-modulate = Color(1, 1, 1, 0.25)
-position = Vector2(28, 124)
-texture = ExtResource("4_7f8he")
+[node name="CardCooldown2" parent="." unique_id=1272108065 instance=ExtResource("5_fn2au")]
+position = Vector2(28, 132)
