@@ -35,16 +35,20 @@ NumPierces = -1
 [node name="AttackTimer" type="Timer" parent="." index="6" unique_id=1444643560]
 one_shot = true
 
-[node name="IdleTimer" type="Timer" parent="." index="7" unique_id=1865020035]
+[node name="AttackWindup" type="Timer" parent="." index="7" unique_id=539132553]
+wait_time = 0.001
 one_shot = true
 
-[node name="WallBumpArea" type="Area2D" parent="." index="8" unique_id=1062300991]
+[node name="IdleTimer" type="Timer" parent="." index="8" unique_id=1865020035]
+one_shot = true
+
+[node name="WallBumpArea" type="Area2D" parent="." index="9" unique_id=1062300991]
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallBumpArea" index="0" unique_id=1378477117]
 
-[node name="StateText" type="RichTextLabel" parent="." index="9" unique_id=184660495]
+[node name="StateText" type="RichTextLabel" parent="." index="10" unique_id=184660495]
 offset_left = -76.0
 offset_top = -67.0
 offset_right = 76.0
@@ -52,7 +56,7 @@ offset_bottom = -38.0
 text = "State: Idle"
 horizontal_alignment = 1
 
-[node name="HPText" type="RichTextLabel" parent="." index="10" unique_id=1137052055]
+[node name="HPText" type="RichTextLabel" parent="." index="11" unique_id=1137052055]
 offset_left = -76.0
 offset_top = -57.0
 offset_right = 76.0
@@ -60,7 +64,7 @@ offset_bottom = -28.0
 text = "HP: AUGHAGAHGHG"
 horizontal_alignment = 1
 
-[node name="VelocityText" type="RichTextLabel" parent="." index="11" unique_id=1851692952]
+[node name="VelocityText" type="RichTextLabel" parent="." index="12" unique_id=1851692952]
 offset_left = -76.0
 offset_top = -47.0
 offset_right = 76.0
@@ -68,4 +72,5 @@ offset_bottom = -18.0
 text = "Velocity: (0, 0)"
 horizontal_alignment = 1
 
+[connection signal="timeout" from="AttackWindup" to="." method="AttackAfterWindup"]
 [connection signal="timeout" from="IdleTimer" to="." method="IdleTimerTimedOut"]

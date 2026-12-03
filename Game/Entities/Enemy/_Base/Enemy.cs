@@ -17,6 +17,7 @@ public partial class Enemy : Character
     protected Timer IdleTimer;
 
     protected Timer AttackTimer;
+    protected Timer AttackWindup;
 
     [Export]
     protected Godot.Collections.Array<PackedScene> Actions = [];
@@ -44,9 +45,12 @@ public partial class Enemy : Character
         WallBumpArea = GetNode<Area2D>("WallBumpArea");
         IdleTimer = GetNode<Timer>("IdleTimer");
         AttackTimer = GetNode<Timer>("AttackTimer");
+        AttackWindup = GetNode<Timer>("AttackWindup");
         SightArea.BodyEntered += (body) => SightAreaBodyEntered(body);
         SightArea.BodyExited += (body) => SightAreaBodyExited(body);
         IdleTimer.Timeout += IdleTimerTimedOut;
+        AttackWindup.Timeout += AttackAfterWindup;
+
         base._Ready();
     }
 
@@ -139,6 +143,11 @@ public partial class Enemy : Character
         if (state == State) return;
         GD.Print($"{Name} successfully transitioned to state {state}!");
         State = state;
+    }
+
+    protected virtual void AttackAfterWindup()
+    {
+
     }
 
 }

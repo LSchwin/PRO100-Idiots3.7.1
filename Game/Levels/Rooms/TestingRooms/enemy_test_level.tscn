@@ -4,9 +4,7 @@
 [ext_resource type="TileSet" uid="uid://dkcydra3tvoxh" path="res://Game/Levels/Rooms/Base/TestTileset.tres" id="2_r0dqm"]
 [ext_resource type="TileSet" uid="uid://uge70vmk7vm2" path="res://Game/Levels/Rooms/Base/ConnectionTileset.tres" id="3_fkynn"]
 [ext_resource type="PackedScene" uid="uid://baojxacg276wf" path="res://Game/Entities/Player/player.tscn" id="4_bycn3"]
-[ext_resource type="PackedScene" uid="uid://cfvea80lt7px1" path="res://Game/Entities/Enemy/Charlie/charlie_test.tscn" id="4_r0dqm"]
-[ext_resource type="PackedScene" uid="uid://c5bedohylcnb1" path="res://Game/Entities/Enemy/SentrySam/sentry_sam.tscn" id="5_fkynn"]
-[ext_resource type="PackedScene" uid="uid://cnmt4w51oif4k" path="res://Game/Entities/Enemy/NifeNeal/nife_neal.tscn" id="6_bycn3"]
+[ext_resource type="PackedScene" uid="uid://cr0yk4eradkd3" path="res://Game/Entities/Enemy/Artillerist/artillerist.tscn" id="5_r0dqm"]
 
 [node name="EnemyTestLevel" type="Node2D" unique_id=1499752467]
 script = ExtResource("1_rjkag")
@@ -20,17 +18,11 @@ tile_set = ExtResource("3_fkynn")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1070813491]
 
-[node name="CharlieTest" parent="Enemies" unique_id=1282068283 instance=ExtResource("4_r0dqm")]
-position = Vector2(-1277, 90)
-ITime = 0.0
-
-[node name="SentrySam" parent="Enemies" unique_id=1711262349 instance=ExtResource("5_fkynn")]
-position = Vector2(-272, 37)
-
-[node name="NifeNeal" parent="Enemies" unique_id=2112627440 instance=ExtResource("6_bycn3")]
-position = Vector2(169, 110)
-
 [node name="Loot" type="Node2D" parent="." unique_id=1124457309]
 
 [node name="Player" parent="." unique_id=1993630905 instance=ExtResource("4_bycn3")]
 position = Vector2(439, 111)
+
+[node name="Artillerist" parent="." unique_id=1282068283 instance=ExtResource("5_r0dqm")]
+position = Vector2(-140, 103)
+target = null
