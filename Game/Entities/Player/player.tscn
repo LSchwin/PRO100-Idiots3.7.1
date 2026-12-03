@@ -171,6 +171,9 @@ size = Vector2(24, 28)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1du5w"]
 size = Vector2(22, 26)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70t3k"]
+size = Vector2(1, 24)
+
 [node name="Player" unique_id=1282068283 instance=ExtResource("1_lpyhk")]
 collision_layer = 1
 collision_mask = 1
@@ -179,6 +182,7 @@ Speed = 200.0
 JumpHeight = 600.0
 Gravity = 40.0
 DashMultiplier = 4.5
+AmntOfWallJumps = 3
 Team = 1
 ITime = 0.5
 
@@ -235,8 +239,21 @@ one_shot = true
 wait_time = 0.1
 one_shot = true
 
+[node name="WallJumpCooldown" type="Timer" parent="JumpTimers" index="3" unique_id=999923403]
+wait_time = 0.1
+one_shot = true
+
+[node name="WallJumpStop" type="Timer" parent="JumpTimers" index="4" unique_id=1851236055]
+wait_time = 0.1
+one_shot = true
+
 [node name="PassiveActions" type="Node2D" parent="." index="9" unique_id=1587226737]
 
 [node name="PlayerLayer" parent="." index="10" unique_id=1490481541 instance=ExtResource("5_5028t")]
 
-[connection signal="CardUsed" from="." to="PlayerLayer" method="_on_player_card_used"]
+[node name="WallDetect" type="Area2D" parent="." index="11" unique_id=2096168771]
+position = Vector2(-12.5, 2)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallDetect" index="0" unique_id=27740570]
+shape = SubResource("RectangleShape2D_70t3k")

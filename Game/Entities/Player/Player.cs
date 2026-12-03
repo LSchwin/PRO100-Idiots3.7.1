@@ -13,15 +13,21 @@ public partial class Player : Character
 	public float Gravity = 10;
 	[Export]
 	public float DashMultiplier = 3;
+	[Export]
+	public int AmntOfWallJumps = 3;
+	private int currWallJumps;
 
 	private AnimatedSprite2D sprite;
 	private Area2D hurtbox;
+	private Area2D wallDetect;
 	private RichTextLabel stateText;
 	private RichTextLabel hpText;
 	private Timer dashGhostTimer;
 	private Timer jumpBufferTimer;
 	private Timer coyoteTimeTimer;
 	private Timer jumpCooldownTimer;
+	private Timer wallJumpTimer;
+	private Timer wallJumpStopTimer;
 
 	private PackedScene knifeSwingScene;
 	private PackedScene throwingCardScene;
@@ -37,6 +43,7 @@ public partial class Player : Character
 	public bool IsDashing = false;
 	private bool isSprinting = false;
 	private bool isJumping = false;
+	private bool isWallJumping = false;
 	private bool isMoving = false;
 	private bool isAtking = false;
 	private bool jumpOffCooldown = true;
@@ -52,7 +59,11 @@ public partial class Player : Character
 		Idle,
 		Walk,
 		Sprint,
-		Dash
+		Dash,
+		Jump,
+		Fall,
+		WallCling,
+		WallJump,
 	}
 
 	public override void _Ready()
@@ -65,11 +76,19 @@ public partial class Player : Character
 		jumpBufferTimer = GetNode<Timer>("JumpTimers/JumpBuffer");
 		coyoteTimeTimer = GetNode<Timer>("JumpTimers/CoyoteTime");
 		jumpCooldownTimer = GetNode<Timer>("JumpTimers/JumpCooldown");
+		wallJumpTimer = GetNode<Timer>("JumpTimers/WallJumpCooldown");
+		wallJumpStopTimer = GetNode<Timer>("JumpTimers/WallJumpStop");
+		wallDetect = GetNode<Area2D>("WallDetect");
+
         dashGhostTimer.Timeout += () => InstanceGhost();
 		coyoteTimeTimer.Timeout += () => canJump = false;
         jumpBufferTimer.Timeout += () => willJump = false;
 		jumpCooldownTimer.Timeout += () => jumpOffCooldown = true;
-        InstanceBaseAttacks();
+		wallJumpTimer.Timeout += () => wallDetect.Monitoring = true;
+		wallJumpStopTimer.Timeout += () => isWallJumping = false;
+		currWallJumps = AmntOfWallJumps;
+
+		InstanceBaseAttacks();
 		UpdatePassiveActions();
 		WorldCameraCS.SetTarget(this);
 		GameCS.Instance.Player = this;
@@ -111,7 +130,7 @@ public partial class Player : Character
 		if(direction != 0)
 			sprintDir = direction;
 
-		if (isSprinting && !IsDashing)
+        if (isSprinting && !IsDashing)
 			CurrState = States.Sprint;
 		
 		else if (IsDashing)
@@ -123,19 +142,42 @@ public partial class Player : Character
 			else
 				CurrState = States.Walk;
         }
+        if (Input.IsActionJustPressed("dash") && canDash)
+            Dash();
 
-		if (Velocity.X > 0)
+        if (Input.IsActionJustReleased("dash") && isSprinting)
+            isSprinting = false;
+
+        if (Velocity.X > 0)
 		{
 			sprite.FlipH = true;
 			FacingRight = true;
+			wallDetect.Position = new Vector2(12.5f, 2);
 		} 
 		else if (Velocity.X < 0)
 		{
 			sprite.FlipH = false;
             FacingRight = false;
+            wallDetect.Position = new Vector2(-12.5f, 2);
         }
 
-		switch (CurrState)
+		if (!IsOnFloor() && !IsDashing && !isSprinting)
+		{
+			if(Velocity.Y < 0)
+			{
+                CurrState = States.Jump;
+			}
+			else
+			{
+				CurrState = States.Fall;
+			}
+		}
+
+        NewVelocity = ProcessJump(delta, NewVelocity);
+        NewVelocity = ProcessWallCling(delta, NewVelocity);
+        
+
+        switch (CurrState)
 		{
 			case States.Dash:
 				{
@@ -150,30 +192,31 @@ public partial class Player : Character
                 NewVelocity.X = Speed * sprintDir * 2;
 				break;
             case States.Walk:
+			case States.Fall:
+			case States.Jump:
                 NewVelocity.X = direction * Speed;
 				break;
 			case States.Idle:
                 NewVelocity.X = 0;
 				break;
+			case States.WallCling:
+				NewVelocity.Y = NewVelocity.Y / 1.25f;
+				break;
+			case States.WallJump:
+                break;
 
             default:
 					break;
 		}
 
-		if (Input.IsActionJustPressed("dash") && canDash)
-			Dash();
-
-		if (Input.IsActionJustReleased("dash") && isSprinting)
-			isSprinting = false;
-
-		stateText.Text = "State: " + CurrState;
+        
+        stateText.Text = "State: " + CurrState;
 		hpText.Text = "HP: " + GameCS.Instance.Health;
 
-		NewVelocity = ProcessJump(delta, NewVelocity);
-		ProcessWallCling(delta);
+		
 		SetVel(NewVelocity);
 
-		if (Velocity.Length() > 0.05)
+        if (Velocity.Length() > 0.05)
 			isMoving = true;
 		else
 			isMoving = false;
@@ -239,13 +282,59 @@ public partial class Player : Character
 				NewVelocity.Y += Gravity;
 			}
 		}
-
         return NewVelocity;
     }
 
-	private void ProcessWallCling(double delta)
+	private Vector2 ProcessWallCling(double delta, Vector2 NewVelocity)
 	{
+		if(wallDetect.Monitoring)
+		{
+			foreach (Node2D body in wallDetect.GetOverlappingBodies())
+			{
+				if (body is TileMapLayer && (CurrState == States.Fall || CurrState == States.Jump))
+				{
+					CurrState = States.WallCling;
+				}
+			}
+		}
+		
+        if (CurrState == States.WallCling && Input.IsActionJustPressed("jump") && currWallJumps > 0)
+        {
+			currWallJumps -= 1;
+            wallDetect.SetDeferred("monitoring", false);
+			wallJumpTimer.Start();
+			isWallJumping = true;
+			wallJumpStopTimer.Start();
+            NewVelocity.Y = 0;
+            NewVelocity.Y -= JumpHeight;
+			if (FacingRight)
+			{
+                NewVelocity.X = -250;
+			}
+			else
+			{
+                NewVelocity.X = 250;
+            }
+        }
+		if (isWallJumping)
+		{
+			CurrState = States.WallJump;
+		}
 
+		if(CurrState == States.WallCling &&  (
+			(Input.IsActionPressed("left") && FacingRight) || (Input.IsActionPressed("right") && !FacingRight)))
+		{
+			isWallJumping = false;
+			CurrState = States.Fall;
+		}
+
+		if (IsOnFloor())
+		{
+			currWallJumps = AmntOfWallJumps;
+		}
+
+
+        return NewVelocity;
 	}
 
 	public bool IsMoving() { return isMoving; }
