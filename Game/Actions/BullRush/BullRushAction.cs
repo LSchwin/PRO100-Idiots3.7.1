@@ -10,6 +10,7 @@ public partial class BullRushAction : Action
     private Player playerOwner;
     private Explosion explosion;
     private Area2D collideDetect;
+    private bool canCollide = true;
     [Export]
     public int ExplosionDamage;
     private bool charging = false;
@@ -35,25 +36,25 @@ public partial class BullRushAction : Action
                     playerOwner.CanMove = false;
                     // Do a cool charge up effect here
                 }
-                else if (charging)
+            }
+            if (charging && !chargingUp)
+            {
+                collideDetect.Monitoring = true;
+                playerOwner.CanMove = true;
+                playerOwner.IsDashing = true;
+                if (playerOwner.FacingRight)
                 {
-                    collideDetect.Monitoring = true;
-                    playerOwner.CanMove = true;
-                    playerOwner.IsDashing = true;
-                    if (playerOwner.FacingRight)
+                    collideDetect.Position = new Vector2(13, 2);
+                }
+                else
+                {
+                    collideDetect.Position = new Vector2(-13, 2);
+                }
+                foreach (Node2D body in collideDetect.GetOverlappingBodies())
+                {
+                    if (!(body is Player))
                     {
-                        collideDetect.Position = new Vector2(13, 2);
-                    }
-                    else
-                    {
-                        collideDetect.Position = new Vector2(-13, 2);
-                    }
-                    foreach(Node2D body in collideDetect.GetOverlappingBodies())
-                    {
-                        if(!(body is Player))
-                        {
-                            Collide();
-                        }
+                        Collide();
                     }
                 }
             }
@@ -62,15 +63,18 @@ public partial class BullRushAction : Action
 
     private async Task Collide()
     {
-
-        charging = false;
-        explosion.Explode();
-        playerOwner.CanMove = false;
-        playerOwner.IsDashing = false;
-        await DelaysCS.Wait(0.5f);
-        playerOwner.CanMove = true;
-        Despawn();
-
+        if (canCollide)
+        {
+            GD.Print("collide");
+            canCollide = false;
+            charging = false;
+            explosion.Explode();
+            playerOwner.CanMove = false;
+            playerOwner.IsDashing = false;
+            await DelaysCS.Wait(0.5f);
+            playerOwner.CanMove = true;
+            Despawn();
+        }
     }
 
     protected override void ChargeUpFinish()
