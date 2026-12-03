@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d1u883j4u7lap"]
+
+[ext_resource type="PackedScene" uid="uid://b0o45l0g3oulp" path="res://Game/Actions/_Base/action.tscn" id="1_nniwl"]
+[ext_resource type="Script" uid="uid://ctvm3kca4404b" path="res://Game/Actions/KnifeSwing/KnifeSwing.cs" id="2_okatj"]
+[ext_resource type="PackedScene" uid="uid://csp1t48um74k3" path="res://Game/DamageArea/damage_area.tscn" id="3_arsjl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rwywj"]
+size = Vector2(181, 36)
+
+[node name="KnifeSwing" unique_id=1122220393 instance=ExtResource("1_nniwl")]
+script = ExtResource("2_okatj")
+Lifespan = 0.5
+
+[node name="DamageArea" parent="." index="1" unique_id=1713322864 instance=ExtResource("3_arsjl")]
+Damage = 5
+
+[node name="DamageShape" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=83582121]
+position = Vector2(90.5, 0)
+shape = SubResource("RectangleShape2D_rwywj")
