@@ -315,7 +315,7 @@ public partial class Level : Node2D
 
         foreach (var room in allRooms)
         {
-            if (room == newRoom) continue;
+            if (room == newRoom || !Room.IsInstanceValid(room)) continue;
             if (newRoom.rect.Intersects(room.rect))
             {
                 GD.Print("new:" + newRoom.rect + " old:" + room.rect);
