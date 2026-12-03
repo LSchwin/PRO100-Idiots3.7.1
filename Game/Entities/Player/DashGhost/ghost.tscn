@@ -6,4 +6,5 @@
 [node name="Ghost" type="Sprite2D" unique_id=916444804]
 modulate = Color(1, 1, 1, 0.5647059)
 texture = ExtResource("1_f8l8n")
+hframes = 6
 script = ExtResource("2_x62r2")

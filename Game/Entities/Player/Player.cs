@@ -388,8 +388,6 @@ public partial class Player : Character
 	{
 		PackedScene scene = GD.Load<PackedScene>("uid://cpu6bpre70y1m");
         var inst = scene.Instantiate<Ghost>();
-		inst.Hframes = sprite.SpriteFrames.GetFrameCount(sprite.Animation);
-        inst.Frame = sprite.Frame;
 		inst.FlipH = FacingRight;
 		AddSibling(inst);
 		inst.Position = Position;
