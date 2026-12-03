@@ -85,6 +85,7 @@ public partial class Level : Node2D
     public bool GenerateBranch(Room startingRoom, RoomTypeArray orderOfRooms, List<Room> roomList)
     {
         int iteration = 0;
+
         foreach (var roomType in orderOfRooms)
         {
             GD.PrintRich($"[color=PINK] RoomType:{roomType}");
@@ -331,14 +332,14 @@ public partial class Level : Node2D
     // shuffles the List of connection lists with more weight for horizontal stuff
     public void ShuffleRoomListWithHorizontalWeight(ref List<List<Connection>> connectionList)
     {
-        for(int i = 0; i < 2; ++i)
+        for(int i = 0; i < 20; ++i)
         {
             connectionList.Shuffle();
                 
-            //GD.Print($"shuffle result: {connectionList.First().First().direction}");
+            GD.Print($"shuffle result: {connectionList.First().First().direction}");
 
-            if ((connectionList.First().First().direction == Room.ConnectDirection.Left) ||
-                (connectionList.First().First().direction == Room.ConnectDirection.Right)) { break; }
+            if ((connectionList.First().First().direction == Room.ConnectDirection.Up) ||
+                (connectionList.First().First().direction == Room.ConnectDirection.Down)) { break; }
         }
     }
 
@@ -358,7 +359,10 @@ public partial class Level : Node2D
             {
                 int randomNumber = GD.RandRange(0, allUsedRooms.First().Count - 1); //gets the count of rooms in the main branch then selects a random index
                 var chosenRoom = allUsedRooms.First().ElementAt(randomNumber); //selects a random room in the main branch
+                if (chosenRoom == allRooms.First()) continue;
+
                 var randomBranchOrderNumber = GD.RandRange(0, copyBranchRoomOrders.Count - 1); //selects an available branch
+
                 //GD.PrintRich($"[color=PURPLE] randomBranchOrderNumber: {randomBranchOrderNumber}   size:{copyBranchRoomOrders.Count}");
                 var branchOrder = copyBranchRoomOrders.ElementAt(randomBranchOrderNumber);
                 //GD.PrintRich($"[color=YELLOW]{branchOrder}");
