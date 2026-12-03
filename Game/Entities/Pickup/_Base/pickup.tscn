@@ -12,8 +12,5 @@ Card = null
 HasGravity = true
 LootScore = 0
 
-[node name="ITimer" parent="." index="2" unique_id=1603658337]
-wait_time = 1.0
-
 [node name="Interactable" parent="." index="3" unique_id=1170872593 instance=ExtResource("3_bmuqh")]
 Text = "Pick up"

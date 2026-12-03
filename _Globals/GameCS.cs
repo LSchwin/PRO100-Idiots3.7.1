@@ -52,13 +52,13 @@ public partial class GameCS : Node
         AddToDeck(briars);
     }
 
-    public GDArray GetDeck()
+    public static GDArray GetDeck()
     {
-        return deck;
+        return Instance.deck;
     }
-    public GDArray GetHand()
+    public static GDArray GetHand()
     {
-        return hand;
+        return Instance.hand;
     }
 
     public static bool SwapCard(CardResource handCard, CardResource deckCard)

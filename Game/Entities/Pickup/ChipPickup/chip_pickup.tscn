@@ -24,5 +24,3 @@ AutoPickup = true
 
 [node name="Collision" type="CollisionShape2D" parent="Interactable" index="1" unique_id=97364283]
 shape = SubResource("CircleShape2D_bmuqh")
-
-[connection signal="Interacted" from="Interactable" to="." method="Interacted"]

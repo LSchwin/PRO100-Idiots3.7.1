@@ -29,4 +29,10 @@ public partial class DelaysCS : Node
 	{
 		return (Signal)Instance.Global().Call("pause", time);
 	}
+
+
+	public static SignalAwaiter Frame()
+	{
+        return Instance.ToSignal(Instance.GetTree(), SceneTree.SignalName.ProcessFrame);
+    }
 }

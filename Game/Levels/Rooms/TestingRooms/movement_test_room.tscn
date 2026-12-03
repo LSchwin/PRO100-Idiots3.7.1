@@ -2,12 +2,29 @@
 
 [ext_resource type="PackedScene" uid="uid://ll8isa8qur8o" path="res://Game/Levels/Rooms/Base/Room.tscn" id="1_n0qeq"]
 [ext_resource type="PackedScene" uid="uid://baojxacg276wf" path="res://Game/Entities/Player/player.tscn" id="2_djcwc"]
+[ext_resource type="PackedScene" uid="uid://cmr7obaxcatw4" path="res://Game/Entities/Pickup/CardPickup/card_pickup.tscn" id="2_osi3s"]
+[ext_resource type="PackedScene" uid="uid://c1rkstxtmg15w" path="res://Game/Entities/Pickup/ChipPickup/chip_pickup.tscn" id="6_lj2qu"]
 
 [node name="MovementTestRoom" unique_id=604999735 instance=ExtResource("1_n0qeq")]
 
 [node name="TileMapLayer" parent="." index="0" unique_id=1219841189]
 tile_map_data = PackedByteArray("AAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAD+/wQAAAAAAAAAAAD9/wQAAAAAAAAAAAD8/wQAAAAAAAAAAAD7/wQAAAAAAAAAAAD6/wQAAAAAAAAAAAD5/wQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAD4/wQAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAP//AAAAAAAAAAAKAP7/AAAAAAAAAAAKAP3/AAAAAAAAAAAKAPz/AAAAAAAAAAAKAPv/AAAAAAAAAAAKAPr/AAAAAAAAAAAKAPn/AAAAAAAAAAAKAPj/AAAAAAAAAAAGAAIAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAP//AAAAAAAAAAAGAP7/AAAAAAAAAAAGAP3/AAAAAAAAAAAGAPz/AAAAAAAAAAAGAPv/AAAAAAAAAAAGAPr/AAAAAAAAAAAGAPn/AAAAAAAAAAAGAPj/AAAAAAAAAAA=")
 
-[node name="Player" parent="." index="4" unique_id=1282068283 instance=ExtResource("2_djcwc")]
+[node name="CardPickup" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=1282068283 instance=ExtResource("2_osi3s")]
+position = Vector2(64, 107)
+
+[node name="ChipPickup0" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="1" unique_id=1271120790 instance=ExtResource("6_lj2qu")]
+position = Vector2(186, 118)
+
+[node name="ChipPickup1" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="2" unique_id=197097870 instance=ExtResource("6_lj2qu")]
+position = Vector2(195, 115)
+
+[node name="ChipPickup2" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="3" unique_id=824611245 instance=ExtResource("6_lj2qu")]
+position = Vector2(182, 111)
+
+[node name="ChipPickup3" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="4" unique_id=496267306 instance=ExtResource("6_lj2qu")]
+position = Vector2(175, 118)
+
+[node name="Player" parent="." index="4" unique_id=776491187 instance=ExtResource("2_djcwc")]
 position = Vector2(143, 109)
 JumpHeight = 800.0

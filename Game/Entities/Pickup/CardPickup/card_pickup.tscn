@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cmr7obaxcatw4"]
+
+[ext_resource type="PackedScene" uid="uid://3u5wtbvn312p" path="res://Game/Entities/Pickup/_Base/pickup.tscn" id="1_ii0j5"]
+[ext_resource type="Resource" uid="uid://csw812i0ufjnr" path="res://Game/Cards/Actives/BullRush.tres" id="2_5l3bt"]
+[ext_resource type="Texture2D" uid="uid://vrg3n38issnq" path="res://Game/Entities/Pickup/CardPickup/card.png" id="2_p78ai"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iyy2y"]
+radius = 8.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_34lgf"]
+radius = 6.0
+height = 38.0
+
+[node name="CardPickup" unique_id=1282068283 instance=ExtResource("1_ii0j5")]
+Card = ExtResource("2_5l3bt")
+
+[node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=340982865]
+texture = ExtResource("2_p78ai")
+
+[node name="Collision" parent="." index="1" unique_id=1544639454]
+shape = SubResource("CircleShape2D_iyy2y")
+
+[node name="Label" parent="Interactable" parent_id_path=PackedInt32Array(1170872593) index="0" unique_id=2133339578]
+offset_top = -51.0
+offset_bottom = -11.0
+
+[node name="Collision" type="CollisionShape2D" parent="Interactable" parent_id_path=PackedInt32Array(1170872593) index="1" unique_id=1102590174]
+position = Vector2(0, -11)
+shape = SubResource("CapsuleShape2D_34lgf")
+
+[connection signal="Interacted" from="Interactable" to="." method="Interacted"]
+
+[editable path="Interactable"]

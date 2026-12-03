@@ -7,6 +7,8 @@ class_name PlayerLayer extends CanvasLayer
 
 
 func _ready() -> void:
+	for cc in card_cooldowns:
+		cc.set_card(null)
 	await get_tree().process_frame
 	bar_health.max_value = GameCS.MaxHealth
 	bar_health_lag.max_value = GameCS.MaxHealth
@@ -16,7 +18,7 @@ func _ready() -> void:
 	GameCS.Player.CardSelected.connect(_on_card_selected)
 	GameCS.CardMovedToHand.connect(_on_card_moved_to_hand)
 	_on_card_selected(1)
-	_on_card_moved_to_hand()
+	_on_card_moved_to_hand(null)
 
 func _process(delta: float) -> void:
 	bar_health.max_value = GameCS.MaxHealth
@@ -33,7 +35,7 @@ func _on_player_card_used(card: CardResource) -> void:
 	var index: int = GameCS.GetHand().find(card)
 	card_cooldowns[index].start_cooldown()
 
-func _on_card_moved_to_hand() -> void:
+func _on_card_moved_to_hand(_card: CardResource) -> void:
 	for card in GameCS.GetHand():
 		card_cooldowns[GameCS.GetHand().find(card)].set_card(card)
 

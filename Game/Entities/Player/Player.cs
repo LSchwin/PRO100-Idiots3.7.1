@@ -28,6 +28,7 @@ public partial class Player : Character
 	private Timer jumpCooldownTimer;
 	private Timer wallJumpTimer;
 	private Timer wallJumpStopTimer;
+	private RayCast2D interactor;
 
 	private PackedScene knifeSwingScene;
 	private PackedScene throwingCardScene;
@@ -79,6 +80,7 @@ public partial class Player : Character
 		wallJumpTimer = GetNode<Timer>("JumpTimers/WallJumpCooldown");
 		wallJumpStopTimer = GetNode<Timer>("JumpTimers/WallJumpStop");
 		wallDetect = GetNode<Area2D>("WallDetect");
+		interactor = GetNode<RayCast2D>("Interactor");
 
         dashGhostTimer.Timeout += () => InstanceGhost();
 		coyoteTimeTimer.Timeout += () => canJump = false;
@@ -105,7 +107,9 @@ public partial class Player : Character
 		ProcessMovement(delta);
 		ProcessAtk(delta);
 		ProcessAnims(delta);
-	}
+		ProcessInteracting();
+
+    }
 
 	private void InstanceBaseAttacks()
 	{
@@ -560,4 +564,38 @@ public partial class Player : Character
 			
 		}
 	}
+
+
+	public Interactable? HoveredInteractable = null;
+	private void ProcessInteracting()
+	{
+        if (FacingRight)
+			interactor.TargetPosition = new Vector2(25, 0);
+		else
+            interactor.TargetPosition = new Vector2(-25, 0);
+
+        var collider = interactor.GetCollider();
+		if (collider == null || collider is not Interactable) 
+		{
+			if (HoveredInteractable != null)
+			{
+				HoveredInteractable.Unhover();
+				HoveredInteractable = null;
+			}
+			return;
+		}
+
+		Interactable interactable = (Interactable)collider;
+		if (interactable != HoveredInteractable)
+		{
+			HoveredInteractable = interactable;
+			HoveredInteractable.Hover();
+		}
+
+		if (Input.IsActionJustPressed("interact") && HoveredInteractable != null)
+		{
+			HoveredInteractable.Interact();
+			HoveredInteractable = null;
+		}
+    }
 }

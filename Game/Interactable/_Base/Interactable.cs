@@ -5,7 +5,15 @@ public partial class Interactable : Area2D
 {
 	private RichTextLabel label;
 
-	[Export] public string Text { get; private set; } = "Interact";
+	[Export] public string Text 
+	{ 
+		get; 
+		set
+		{
+			field = value;
+            GetNode<RichTextLabel>("Label").Text = value;
+        } 
+	} = "Interact";
 	[Export] public bool AutoPickup { get; private set; } = false;
 
 
@@ -13,6 +21,7 @@ public partial class Interactable : Area2D
 	{
 		label = GetNode<RichTextLabel>("Label");
 		label.Text = Text;
+		label.Show();
 		label.Modulate = new Color(1, 1, 1, 0);
 	}
 
@@ -23,17 +32,16 @@ public partial class Interactable : Area2D
 			float d = (float)delta;
 			Color color = label.Modulate;
 			if (IsHovered)
-				LerpHelperCS.Lerp(color.A, 1.0f, 8.0f, d);
+                color.A = LerpHelperCS.Lerp(color.A, 1.0f, 8.0f, d);
 			else
-				LerpHelperCS.Lerp(color.A, 0.0f, 8.0f, d);
+                color.A = LerpHelperCS.Lerp(color.A, 0.0f, 8.0f, d);
+			label.Modulate = color;
 		}
 		else
 		{
 			label.Hide();
 			foreach (Node2D body in GetOverlappingBodies())
-			{
-				if (body is Player) Interact();
-			}
+			{ if (body is Player) Interact(); }
 		}
 	}
 
@@ -47,14 +55,14 @@ public partial class Interactable : Area2D
 	public void Hover()
 	{
 		EmitSignal(SignalName.Hovered);
-		EmitSignal(SignalName.HoveredSelf, this);
+		//EmitSignal(SignalName.HoveredSelf, this);
 		IsHovered = true;
 	}
 
 	public void Unhover()
 	{
         EmitSignal(SignalName.Unhovered);
-        EmitSignal(SignalName.UnhoveredSelf, this);
+        //EmitSignal(SignalName.UnhoveredSelf, this);
         IsHovered = false;
 	}
 
@@ -63,6 +71,6 @@ public partial class Interactable : Area2D
     public void Interact()
 	{
 		EmitSignal(SignalName.Interacted);
-		EmitSignal(SignalName.InteractedSelf, this);
+		//EmitSignal(SignalName.InteractedSelf, this);
 	}
 }

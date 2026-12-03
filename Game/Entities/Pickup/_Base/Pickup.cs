@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 
 public partial class Pickup : WorldObject
 {
@@ -18,18 +19,21 @@ public partial class Pickup : WorldObject
         }
     }
 
-    // TODO: Implement item given by the pickup
+    public override void _Ready()
+    {
+        base._Ready();
 
-    //private Item item;
-    //
-    //public Item GetItem()
-    //{
-    //  return item;
-    //}
-    //public void SetItem(Item item)
-    //{
-    //  this.item = item;
-    //}
+        GetNode<Interactable>("Interactable").Hovered += InteractableHovered;
+        GetNode<Interactable>("Interactable").Unhovered += InteractableUnhovered;
+        GetNode<Interactable>("Interactable").Interacted += Interacted;
+        AddCollisionException();
+    }
+
+    private async Task AddCollisionException()
+    {
+        await DelaysCS.Frame();
+        AddCollisionExceptionWith(GameCS.Instance.Player);
+    }
 
     public override void _PhysicsProcess(double delta)
     {
@@ -47,10 +51,25 @@ public partial class Pickup : WorldObject
         if (Card != null)
         {
             GameCS.AddToDeck(Card);
-            if (GameCS.Instance.deck.Count < 3)
+            if (GameCS.Instance.deck.Count < 3 && !GameCS.GetHand().Contains(Card))
+            {
+                GD.Print(GameCS.GetHand());
+                GD.Print(Card);
                 GameCS.MoveToHand(Card);
+            }
         }
 
         QueueFree();
+    }
+
+    public void InteractableHovered()
+    {
+        if (Card != null)
+            GetNode<Interactable>("Interactable").Text = "Pick up " + Card.Name;
+    }
+
+    public void InteractableUnhovered()
+    {
+
     }
 }

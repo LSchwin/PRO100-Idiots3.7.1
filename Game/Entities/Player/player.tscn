@@ -196,7 +196,8 @@ position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_gtx54")
 
 [node name="Interactor" type="RayCast2D" parent="." index="2" unique_id=518752198]
-target_position = Vector2(0, 0)
+target_position = Vector2(25, 0)
+collide_with_areas = true
 
 [node name="DashGhostTimer" type="Timer" parent="." index="3" unique_id=1633923856]
 wait_time = 0.05
