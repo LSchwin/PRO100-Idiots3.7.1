@@ -184,9 +184,8 @@ ITime = 0.5
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
 sprite_frames = SubResource("SpriteFrames_4njyg")
-animation = &"melee_attack"
+animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.773027
 
 [node name="Collision" parent="." index="1" unique_id=1544639454]
 position = Vector2(0, 2)
@@ -238,5 +237,6 @@ one_shot = true
 
 [node name="PassiveActions" type="Node2D" parent="." index="9" unique_id=1587226737]
 
-[node name="PlayerLayer" parent="." index="10" unique_id=1490481541 node_paths=PackedStringArray("player") instance=ExtResource("5_5028t")]
-player = NodePath("..")
+[node name="PlayerLayer" parent="." index="10" unique_id=1490481541 instance=ExtResource("5_5028t")]
+
+[connection signal="CardUsed" from="." to="PlayerLayer" method="_on_player_card_used"]

@@ -90,6 +90,8 @@ public partial class GameCS : Node
         return success;
     }
 
+    [Signal]
+    public delegate void CardMovedToHandEventHandler(CardResource card);
     public static bool MoveToHand(CardResource card)
     {
         // can't move a card to your hand if it doesn't exist in your deck
@@ -99,6 +101,7 @@ public partial class GameCS : Node
         bool success = Instance.deck.Remove(card);
         CalculateCardBonuses();
         GD.Print($"Added {card.Name} to hand from deck");
+        Instance.EmitSignal(SignalName.CardMovedToHand, card);
         return success;
     }
 

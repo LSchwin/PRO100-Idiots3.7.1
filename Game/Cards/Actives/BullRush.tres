@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="1_5i4xh"]
 [ext_resource type="PackedScene" uid="uid://dao10fqgq3kmw" path="res://Game/Actions/BullRush/bull_rush_action.tscn" id="1_nw061"]
+[ext_resource type="Texture2D" uid="uid://bfc53tpdw64uh" path="res://Game/Entities/Enemy/SentrySam/sentry_sam.png" id="2_otc3r"]
 
 [resource]
 script = ExtResource("1_5i4xh")
 Action = ExtResource("1_nw061")
 Name = "Bull Rush"
 Description = "Player charges forwards with explosive force, and detonates on impact, dealing AoE damage."
+Texture = ExtResource("2_otc3r")
 BaseCooldown = 3.0
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"
