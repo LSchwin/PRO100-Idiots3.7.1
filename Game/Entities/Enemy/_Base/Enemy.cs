@@ -29,6 +29,8 @@ public partial class Enemy : Character
 
     public EEnemyState State { get; set; } = EEnemyState.Idle;
 
+    [Export]
+    public bool IsSwarmable { get; set; } = false;
 
     public override void _Ready()
     {
