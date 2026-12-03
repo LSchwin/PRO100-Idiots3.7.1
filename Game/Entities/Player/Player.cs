@@ -2,7 +2,7 @@ using Godot;
 using System.Threading.Tasks;
 using Direction = Action.Direction;
 
-
+[GlobalClass]
 public partial class Player : Character
 {
 	[Export]
@@ -431,6 +431,7 @@ public partial class Player : Character
             GameCS.Instance.Health -= damage;
             GD.Print($"ow ({GameCS.Instance.Health})");
 			EmitSignal(SignalName.GetHit);
+			WorldCameraCS.AddShake();
 		}
         return GameCS.Instance.Health == 0;
     }

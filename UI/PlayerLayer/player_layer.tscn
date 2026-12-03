@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://s2hxq7ymanu2"]
+
+[ext_resource type="Script" uid="uid://cwbvd3o2j1pb6" path="res://UI/PlayerLayer/player_layer.gd" id="1_fn2au"]
+[ext_resource type="Texture2D" uid="uid://eb12nrf55nhj" path="res://UI/PlayerLayer/frame.png" id="2_p7t3h"]
+[ext_resource type="Texture2D" uid="uid://csu0ls3l3gbjm" path="res://UI/PlayerLayer/health_lag.png" id="3_62c2g"]
+[ext_resource type="Texture2D" uid="uid://yd5ww4qnsgvy" path="res://UI/PlayerLayer/health.png" id="3_p7t3h"]
+[ext_resource type="Texture2D" uid="uid://dr3l2gqvyw3ct" path="res://Game/Cards/_Base/base.png" id="4_7f8he"]
+
+[node name="PlayerLayer" type="CanvasLayer" unique_id=1490481541]
+layer = 0
+script = ExtResource("1_fn2au")
+
+[node name="Frame" type="Sprite2D" parent="." unique_id=1365751757]
+position = Vector2(384, 216)
+texture = ExtResource("2_p7t3h")
+
+[node name="BarHealthLag" type="TextureProgressBar" parent="." unique_id=1346690480]
+modulate = Color(1, 1, 1, 0.5)
+offset_left = 53.0
+offset_top = 5.0
+offset_right = 275.0
+offset_bottom = 29.0
+step = 0.0
+value = 100.0
+texture_progress = ExtResource("3_62c2g")
+
+[node name="BarHealth" type="TextureProgressBar" parent="." unique_id=1360291647]
+offset_left = 53.0
+offset_top = 5.0
+offset_right = 275.0
+offset_bottom = 29.0
+step = 0.0
+value = 100.0
+texture_progress = ExtResource("3_p7t3h")
+
+[node name="LabelHealth" type="RichTextLabel" parent="." unique_id=1248870404]
+clip_contents = false
+offset_left = 57.0
+offset_top = 3.0
+offset_right = 278.0
+offset_bottom = 31.0
+theme_override_colors/default_color = Color(1, 0.6480946, 0.69610006, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 32
+text = "100 / 100"
+scroll_active = false
+vertical_alignment = 1
+justification_flags = 160
+
+[node name="LabelMoney" type="RichTextLabel" parent="." unique_id=1225508303]
+clip_contents = false
+offset_left = 69.0
+offset_top = 30.0
+offset_right = 123.0
+offset_bottom = 46.0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "9999"
+scroll_active = false
+
+[node name="Card0" type="Sprite2D" parent="." unique_id=553892137]
+position = Vector2(28, 28)
+texture = ExtResource("4_7f8he")
+
+[node name="Card1" type="Sprite2D" parent="." unique_id=322763886]
+modulate = Color(1, 1, 1, 0.25)
+position = Vector2(28, 76)
+texture = ExtResource("4_7f8he")
+
+[node name="Card2" type="Sprite2D" parent="." unique_id=225198052]
+modulate = Color(1, 1, 1, 0.25)
+position = Vector2(28, 124)
+texture = ExtResource("4_7f8he")

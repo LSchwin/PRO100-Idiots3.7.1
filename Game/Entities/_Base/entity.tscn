@@ -12,5 +12,4 @@ script = ExtResource("1_5l82k")
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1544639454]
 
 [node name="ITimer" type="Timer" parent="." unique_id=1603658337]
-wait_time = 0.001
 one_shot = true

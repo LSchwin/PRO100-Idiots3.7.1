@@ -16,6 +16,7 @@
 
 
 func _ready() -> void:
+	await get_tree().process_frame
 	refresh()
 
 func _process(delta: float) -> void:

@@ -11,8 +11,8 @@ func _process(delta: float) -> void:
 
 
 #region Screenshake
-@export var mult_inner := 200.0
-@export var mult_outer := 50.0
+@export var mult_inner := 150.0
+@export var mult_outer := 25.0
 var shake := 0.0
 var _shake: Vector3
 

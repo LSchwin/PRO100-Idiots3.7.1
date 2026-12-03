@@ -35,9 +35,12 @@ public partial class Entity : CharacterBody2D
 
 	public override void _Ready()
 	{
-		iTimer = GetNode<Timer>("ITimer");
-		iTimer.WaitTime = ITime;
-		iTimer.Timeout += () => MakeNotInvincible();
+		if (ITime > 0.0f)
+		{
+			iTimer = GetNode<Timer>("ITimer");
+			iTimer.WaitTime = ITime;
+			iTimer.Timeout += () => MakeNotInvincible();
+		}
 	}
 
 	/// <returns>True if the entity dies due to taking damage, false otherwise</returns>
