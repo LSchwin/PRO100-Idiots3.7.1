@@ -32,6 +32,12 @@ public partial class Enemy : Character
     [Export]
     public bool IsSwarmable { get; set; } = false;
 
+    [Export]
+    public int BaseSpawnWeight { get; set; } = 0;
+
+    [Export]
+    public int SpawnWeight { get; set; } = 0;
+
     public override void _Ready()
     {
         stateText = GetNode<RichTextLabel>("StateText");
