@@ -12,9 +12,12 @@ public partial class GameCS : Node
     public GDArray deck = new GDArray();
     public GDArray hand = new GDArray();
     public GDArray passiveActions = new GDArray();
+    public readonly float BaseAtkCooldown = 0.5f;
+    public readonly int BaseHealth = 50;
+    public readonly int BaseAtk = 5;
+
     public float Notoriety { get; set { field = (value < 0.0f) ? 0.0f : value; } }
     public int Money { get; set { field = (value < 0) ? 0 : value; } }
-    public int BaseHealth { get; set { field = (value < 0) ? 0 : value; } } = 50;
     public int MaxHealth { get; set { field = (value < 0) ? 0 : value; } } = 50;
     public int Health
     {
@@ -28,9 +31,7 @@ public partial class GameCS : Node
                     : value;
         }
     } = 50;
-    public int BaseAtk { get; set { field = (value < 0) ? 0 : value; } }
     public int Atk { get; set { field = (value < 0) ? 0 : value; } }
-    public float BaseAtkCooldown { get; set { field = (value < 0) ? 0 : value; } } = 0.5f;
     public float AtkCooldown { get; set { field = (value < 0) ? 0 : value; } } = 0.5f;
 
 
@@ -176,5 +177,13 @@ public partial class GameCS : Node
         Instance.AtkCooldown = cooldown;
 
         GD.Print($"attack:{Instance.Atk}\nhealth:{Instance.Health}/{Instance.MaxHealth}");
+    }
+
+    public static void ResetStats()
+    {
+        Instance.MaxHealth = Instance.BaseHealth;
+        Instance.Health = Instance.MaxHealth;
+        Instance.Atk = Instance.BaseAtk;
+        Instance.AtkCooldown = Instance.BaseAtkCooldown;
     }
 }
