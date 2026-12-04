@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 public partial class Pickup : WorldObject
 {
     [Export] public int Chips { get; private set; } = 0;
-    [Export] public CardResource Card { get; private set; }
+    [Export] public CardResource Card { get; set; }
     [Export] public int HealthChange { get; private set; } = 0;
     [Export] public bool HasGravity { get; private set; } = true;
 

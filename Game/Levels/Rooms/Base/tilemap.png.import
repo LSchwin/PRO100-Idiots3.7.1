@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bo6unkyg7s8br"
-path="res://.godot/imported/TestDecorTile.png-2c85438a1b07611ae5d0a2545928f4c5.ctex"
+path="res://.godot/imported/tilemap.png-e5f8327f3dba7f66a353bac49a73f5c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Levels/Rooms/Base/TestDecorTile.png"
-dest_files=["res://.godot/imported/TestDecorTile.png-2c85438a1b07611ae5d0a2545928f4c5.ctex"]
+source_file="res://Game/Levels/Rooms/Base/tilemap.png"
+dest_files=["res://.godot/imported/tilemap.png-e5f8327f3dba7f66a353bac49a73f5c9.ctex"]
 
 [params]
 

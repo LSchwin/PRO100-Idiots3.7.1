@@ -2,18 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ll8isa8qur8o" path="res://Game/Levels/Rooms/Base/Room.tscn" id="1_75ei8"]
 [ext_resource type="PackedScene" uid="uid://cmr7obaxcatw4" path="res://Game/Entities/Pickup/CardPickup/card_pickup.tscn" id="2_dtc1v"]
-[ext_resource type="PackedScene" uid="uid://dao10fqgq3kmw" path="res://Game/Actions/BullRush/bull_rush_action.tscn" id="3_2exdm"]
-[ext_resource type="Texture2D" uid="uid://bfc53tpdw64uh" path="res://Game/Entities/Enemy/SentrySam/sentry_sam.png" id="4_e8dw2"]
-[ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="5_63eyt"]
-
-[sub_resource type="Resource" id="Resource_rp187"]
-script = ExtResource("5_63eyt")
-Action = ExtResource("3_2exdm")
-Name = "Bull Rush"
-Description = "Player charges forwards with explosive force, and detonates on impact, dealing AoE damage."
-Texture = ExtResource("4_e8dw2")
-BaseCooldown = 3.0
-metadata/_custom_type_script = "uid://qkw8vi0mpkh3"
+[ext_resource type="Resource" uid="uid://csw812i0ufjnr" path="res://Game/Cards/Actives/BullRush.tres" id="3_vxtym"]
 
 [node name="Room" unique_id=604999735 instance=ExtResource("1_75ei8")]
 roomType = 4
@@ -27,4 +16,4 @@ tile_map_data = PackedByteArray("AAAAAAwAAAAAAAAAAAADAA4AAAACAAEAAAAVAA4AAAACAAE
 
 [node name="CardPickup" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=1282068283 instance=ExtResource("2_dtc1v")]
 position = Vector2(257, 430)
-Card = SubResource("Resource_rp187")
+Card = ExtResource("3_vxtym")
