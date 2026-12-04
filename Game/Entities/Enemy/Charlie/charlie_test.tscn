@@ -27,9 +27,12 @@ size = Vector2(51, 48)
 
 [node name="CharlieTest" unique_id=1282068283 instance=ExtResource("1_qbpfk")]
 script = ExtResource("2_o2amy")
-chaseSpeed = 75
-wanderSpeed = 25
 Actions = Array[PackedScene]([ExtResource("3_kktkq")])
+EnemyScore = 1
+IsSwarmable = false
+BaseSpawnWeight = 0
+SpawnWeight = 0
+StopWhenAttacking = false
 Health = 8
 ITime = 0.25
 
@@ -58,10 +61,10 @@ shape = SubResource("RectangleShape2D_dfvev")
 [node name="AttackTimer" parent="." index="6" unique_id=1444643560]
 wait_time = 3.0
 
-[node name="IdleTimer" parent="." index="7" unique_id=1865020035]
+[node name="IdleTimer" parent="." index="8" unique_id=1865020035]
 wait_time = 2.5
 
-[node name="WallBumpArea" parent="." index="8" unique_id=1062300991]
+[node name="WallBumpArea" parent="." index="9" unique_id=1062300991]
 visible = false
 
 [node name="CollisionShape2D" parent="WallBumpArea" index="0" unique_id=1378477117]

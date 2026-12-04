@@ -42,8 +42,6 @@ public partial class SentrySam : Enemy
             case EEnemyState.Death:
                 break;
         }
-        Velocity += GetGravity() * new Vector2((float)delta, (float)delta);
-        MoveAndSlide();
     }
     protected override void ProcessAtk()
     {

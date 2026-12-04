@@ -30,6 +30,11 @@ script = ExtResource("2_njtmq")
 speed = 25
 avoidDistance = 175
 Actions = Array[PackedScene]([ExtResource("3_njtmq")])
+EnemyScore = 1
+IsSwarmable = false
+BaseSpawnWeight = 0
+SpawnWeight = 0
+StopWhenAttacking = false
 Health = 20
 ITime = 0.25
 
@@ -51,5 +56,5 @@ shape = SubResource("RectangleShape2D_njtmq")
 [node name="AttackTimer" parent="." index="6" unique_id=1444643560]
 wait_time = 7.5
 
-[node name="ITimer" parent="." index="12" unique_id=1603658337]
+[node name="ITimer" parent="." index="13" unique_id=1603658337]
 wait_time = 0.25
