@@ -70,6 +70,7 @@ public partial class Artillerist : Enemy
             case EEnemyState.Death:
                 break;
         }
+        Velocity += new Vector2(0.0f, 2400.0f) * new Vector2((float)delta, (float)delta);
     }
 
     protected override void ProcessAtk()
