@@ -70,8 +70,6 @@ public partial class Artillerist : Enemy
             case EEnemyState.Death:
                 break;
         }
-        MoveAndSlide();
-        Velocity += GetGravity() * new Vector2((float)delta, (float)delta);
     }
 
     protected override void ProcessAtk()
@@ -102,7 +100,6 @@ public partial class Artillerist : Enemy
         Direction dir = (targetDir.Normalized().Dot(Vector2.Up) >= 0.5) ? Direction.Up : (targetDir.X < 0) ? Direction.Left : Direction.Right;
         ThrowingCard rangedInst = rangedScene.Instantiate<ThrowingCard>();
         rangedInst.Team = ETeam.Enemy;
-        rangedInst.ChargeUpTime = 0.75f;
         AddChild(rangedInst);
         rangedInst.Attack(dir);
         AttackTimer.Start();

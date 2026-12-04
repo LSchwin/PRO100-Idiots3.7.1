@@ -33,6 +33,11 @@ scale = Vector2(0.75, 0.75)
 script = ExtResource("2_sheu2")
 chaseSpeed = 175
 Actions = Array[PackedScene]([ExtResource("3_sheu2")])
+EnemyScore = 1
+IsSwarmable = false
+BaseSpawnWeight = 0
+SpawnWeight = 0
+StopWhenAttacking = false
 Health = 15
 ITime = 0.15
 

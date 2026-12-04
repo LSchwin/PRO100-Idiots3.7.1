@@ -46,7 +46,7 @@ public partial class Pickup : WorldObject
     }
 
 
-    public void Interacted()
+    public virtual void Interacted()
     {
         GameCS.Instance.Money += Chips;
         GameCS.Instance.Health += HealthChange;
@@ -62,13 +62,13 @@ public partial class Pickup : WorldObject
         QueueFree();
     }
 
-    public void InteractableHovered()
+    public virtual void InteractableHovered()
     {
         if (Card != null)
-            GetNode<Interactable>("Interactable").Text = "Pick up " + Card.Name;
+            GetNode<Interactable>("Interactable").Text = $"Pick up {Card.Name}";
     }
 
-    public void InteractableUnhovered()
+    public virtual void InteractableUnhovered()
     {
 
     }

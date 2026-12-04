@@ -24,8 +24,8 @@ public partial class Enemy : Character
 
     [Export]
     protected Node2D target = null;
-    public int EnemyScore { get; set; }
     [Export]
+    public int EnemyScore { get; set; }
 
     public EEnemyState State { get; set; } = EEnemyState.Idle;
 
@@ -37,6 +37,9 @@ public partial class Enemy : Character
 
     [Export]
     public int SpawnWeight { get; set; } = 0;
+
+    [Export]
+    public bool StopWhenAttacking { get; set; }
 
     public override void _Ready()
     {
@@ -62,6 +65,11 @@ public partial class Enemy : Character
         base._Ready();
     }
 
+    public override void _Process(double delta)
+    {
+        Velocity += new Vector2(0.0f, 2400.0f) * new Vector2((float)delta, (float)delta);
+        base._Process(delta);
+    }
     public override void _PhysicsProcess(double delta)
     {
         stateText.Text = "State: " + State;
@@ -83,14 +91,14 @@ public partial class Enemy : Character
                 if (SightCast.IsColliding() && SightCast.GetCollider() is Player)
                 {
                     target = body;
-                    TransitionToState(EEnemyState.Chase);
+                    if (!(StopWhenAttacking && State == EEnemyState.Attack)) TransitionToState(EEnemyState.Chase);
                     return;
                 }
                 else
                 {
                     if (State == EEnemyState.Chase)
                     {
-                        TransitionToState(EEnemyState.Wander);
+                        if (!(StopWhenAttacking && State == EEnemyState.Attack)) TransitionToState(EEnemyState.Wander);
                         IdleTimer.Start();
                     }
                 }
