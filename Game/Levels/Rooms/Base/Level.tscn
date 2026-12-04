@@ -2,17 +2,22 @@
 
 [ext_resource type="Script" uid="uid://b70dkekjumkmc" path="res://Game/Levels/Rooms/Base/Level.cs" id="1_dnph4"]
 [ext_resource type="PackedScene" uid="uid://bpac6lop2smpl" path="res://Game/Levels/Rooms/TestingRooms/TestRoom1.tscn" id="2_1rdcc"]
+[ext_resource type="PackedScene" uid="uid://cr0yk4eradkd3" path="res://Game/Entities/Enemy/Artillerist/artillerist.tscn" id="2_ud8db"]
+[ext_resource type="PackedScene" uid="uid://cfvea80lt7px1" path="res://Game/Entities/Enemy/Charlie/charlie_test.tscn" id="3_ae36v"]
 [ext_resource type="PackedScene" uid="uid://baojxacg276wf" path="res://Game/Entities/Player/player.tscn" id="3_gnqda"]
 [ext_resource type="PackedScene" uid="uid://crxiopac17plc" path="res://Game/Levels/Rooms/TestingRooms/TestRoom2.tscn" id="3_xvwo4"]
 [ext_resource type="PackedScene" uid="uid://cfhkbshutwp6j" path="res://Game/Levels/Rooms/TestingRooms/TestRoom3.tscn" id="4_5hn1i"]
+[ext_resource type="PackedScene" uid="uid://cnmt4w51oif4k" path="res://Game/Entities/Enemy/NifeNeal/nife_neal.tscn" id="4_rbqrw"]
 [ext_resource type="PackedScene" uid="uid://0uvpi7lg3f3b" path="res://Game/Levels/Rooms/TestingRooms/ben_test_room.tscn" id="5_5hn1i"]
+[ext_resource type="PackedScene" uid="uid://c5bedohylcnb1" path="res://Game/Entities/Enemy/SentrySam/sentry_sam.tscn" id="5_06s64"]
 [ext_resource type="PackedScene" uid="uid://c0vnt2x2do4e2" path="res://Game/Levels/Rooms/TestingRooms/TestTreasureRoom.tscn" id="5_xvwo4"]
 [ext_resource type="PackedScene" uid="uid://bmku6b5tptm11" path="res://Game/Levels/Rooms/TestingRooms/Shop.tscn" id="7_yvnop"]
 
 [node name="Level" type="Node2D" unique_id=1729542830]
 script = ExtResource("1_dnph4")
-mainBranchRoomOrder = Array[int]([0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+mainBranchRoomOrder = Array[int]([0, 0, 0, 1, 0, 0, 0, 0, 0, 1])
 branchRoomOrders = Array[Array]([[0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 4], [0, 0, 0, 0, 0, 1], [0, 0, 0, 1], [0, 1]])
+spawnableEnemies = Array[PackedScene]([ExtResource("2_ud8db"), ExtResource("3_ae36v"), ExtResource("4_rbqrw"), ExtResource("5_06s64")])
 AvailableRooms = Dictionary[int, Array]({
 0: Array[PackedScene]([ExtResource("2_1rdcc"), ExtResource("3_xvwo4"), ExtResource("4_5hn1i"), ExtResource("5_5hn1i")]),
 1: Array[PackedScene]([ExtResource("5_xvwo4"), ExtResource("5_xvwo4"), ExtResource("5_xvwo4")]),

@@ -117,9 +117,9 @@ public partial class Room : Node2D
 	public int GetLootScore()
 	{
 		int roomLootScore = 0;
-		var enemies = GetNode<Node2D>("Loot");
+		var lootNode = GetNode<Node2D>("Loot");
 
-		var lootArray = enemies.GetChildren();
+		var lootArray = lootNode.GetChildren();
 		foreach (var loot in lootArray)
 		{
             if (loot is not Pickup) continue;

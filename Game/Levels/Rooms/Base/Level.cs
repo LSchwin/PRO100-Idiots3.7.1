@@ -88,7 +88,9 @@ public partial class Level : Node2D
         GenerateMainBranch(mainBranchList);
         GenerateSideBranches();
         DeleteAllOpenConnections();
-        GD.Print($"{allRooms.Count}");
+        ConfigureRoomScores();
+        SpawnEnemies();
+        //GD.Print($"{allRooms.Count}");
     }
 
     public bool GenerateBranch(Room startingRoom, RoomTypeArray orderOfRooms, List<Room> roomList)
@@ -402,8 +404,77 @@ public partial class Level : Node2D
 
 	private void SpawnEnemies()
 	{
+        GD.Print("SpawnEnemies Gettin Called");
 
+        foreach (var branch in allBranches)
+        {
+            do
+            {
+                for (int i = branch.rooms.Count - 1; i > 0; i--)
+                {
+                    int randomNum = GD.RandRange(1, 3);
+                    if (randomNum == 3) continue;
+                    SpawnEnemy(branch.rooms.ElementAt(i), branch);
+                    if (branch.branchEnemyScore < 0) break;
+                }
+            } while (branch.branchEnemyScore > 0);
+        }
+
+        GD.Print("Fin");
 	}
+
+    private void SpawnEnemy(Room chosenRoom, Branch branch)
+    {
+        GD.Print("SpawnEnemy Gettin Called");
+        var enemySpawnerLayer = chosenRoom.GetNode<Node2D>("Enemies");
+        var enemySpawners = enemySpawnerLayer.GetChildren();
+        //List<Node2D> spawners = new List<Node2D>(enemySpawners);
+        enemySpawners.Shuffle();
+        foreach (var spawner in enemySpawners)
+        {
+            if (spawner.GetChildren().Count != 0) continue;
+            var randomEnemy = GetRandomEnemy();
+            if (branch.branchEnemyScore - randomEnemy.EnemyScore >= 0)
+            {
+                spawner.AddChild(randomEnemy);
+                branch.branchEnemyScore -= randomEnemy.EnemyScore;
+                return;
+            }
+        }
+    }
+
+    private Enemy GetRandomEnemy()
+    {
+        int randomNumber = GD.RandRange(0, spawnableEnemies.Count - 1);
+        var chosenEnemy = spawnableEnemies.ElementAt(randomNumber);
+        return chosenEnemy.Instantiate<Enemy>();
+    }
+
+    private void ConfigureRoomScores()
+    {
+        SetBranchEnemyScores();
+    }
+
+    private void SetBranchEnemyScores()
+    {
+        foreach(var branch in allBranches)
+        {
+            int tempScore = 0;
+            foreach(var room in branch.rooms)
+            {
+                if (Room.IsInstanceValid(room))
+                {
+                    tempScore += 1;
+                }
+            }
+            branch.branchEnemyScore = tempScore;
+        }
+    }
+
+    private void SetBranchLootScores()
+    {
+
+    }
 
     private void SpawnLoot()
     {
