@@ -11,6 +11,7 @@ var settings: Dictionary = {
 	"window_mode": DisplayServer.WINDOW_MODE_WINDOWED,
 	"sound": 100,
 	"music": 100,
+	"screenshake": true,
 }
 
 func save_settings(path := SETTINGS_PATH) -> void:
@@ -41,7 +42,7 @@ func update_settings() -> void:
 	DisplayServer.window_set_mode(get_setting("window_mode"), 0)
 
 func get_setting(setting: String) -> Variant:
-	return settings.get(setting, null)
+	return settings.get_or_add(setting, null)
 
 func set_setting(setting: String, value: Variant) -> void:
 	settings.set(setting, value)

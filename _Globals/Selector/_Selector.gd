@@ -51,8 +51,9 @@ func _process_selecting(delta: float) -> void:
 
 func set_buttons(b: Array, v := true, _current := 0) -> void:
 	if buttons.size() >= 1:
-		var current_button: UIButton = buttons.get(current)
-		if current_button: current_button.unhover()
+		if buttons.get(current):
+			var current_button: UIButton = buttons.get(current)
+			if current_button: current_button.unhover()
 	current = _current
 	buttons = b
 	vertical = v

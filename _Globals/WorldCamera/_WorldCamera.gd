@@ -14,7 +14,7 @@ func _process(delta: float) -> void:
 @export var mult_inner := 150.0
 @export var mult_outer := 25.0
 var shake := 0.0
-var _shake: Vector3
+var _shake: Vector2
 
 static var noise_x := FastNoiseLite.new()
 static var noise_y := FastNoiseLite.new()
@@ -23,16 +23,25 @@ func randomize_shake() -> void:
 	noise_y.seed = randi()
 
 func _process_camera_shake(delta: float) -> void:
+	if not Persistent.get_setting("screenshake"):
+		shake = 0.0
+		_shake = Vector2.ZERO
+		offset.x = 0.0
+		offset.y = 0.0
+		return
+	
 	if shake <= 0.001:
 		shake = 0.0
-	
-	shake = LerpHelper.lf(shake, 0.0, 8.0, delta)
-	_shake.x = noise_x.get_noise_1d(shake * mult_inner) * mult_outer
-	_shake.y = noise_y.get_noise_1d(shake * mult_inner) * mult_outer
-	offset.x = _shake.x + looking.x
-	offset.y = _shake.y + looking.y
+		offset = LerpHelper.lv2(offset, Vector2.ZERO, 8.0, delta)
+	else:
+		shake = LerpHelper.lf(shake, 0.0, 8.0, delta)
+		_shake.x = noise_x.get_noise_1d(shake * mult_inner) * mult_outer
+		_shake.y = noise_y.get_noise_1d(shake * mult_inner) * mult_outer
+		offset.x = _shake.x + looking.x
+		offset.y = _shake.y + looking.y
 
 func add_shake(amount := 1.5) -> void:
+	if not Persistent.get_setting("screenshake"): return
 	randomize_shake()
 	shake += amount
 #endregion screenshake

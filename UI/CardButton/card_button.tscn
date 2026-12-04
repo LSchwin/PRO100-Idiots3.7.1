@@ -4,6 +4,9 @@
 [ext_resource type="FontFile" uid="uid://8vlqsmtheggr" path="res://Assets/Fonts/OldeTome.ttf" id="2_7e6tl"]
 [ext_resource type="Script" uid="uid://udapqljg46vh" path="res://UI/CardButton/card_button.gd" id="2_pnog0"]
 [ext_resource type="Shader" uid="uid://54xjt1ngi5pp" path="res://Assets/Shaders/card.gdshader" id="3_pnog0"]
+[ext_resource type="Texture2D" uid="uid://dr3l2gqvyw3ct" path="res://Game/Cards/_Base/base.png" id="5_wx4k3"]
+[ext_resource type="Texture2D" uid="uid://c3jrittixtmns" path="res://UI/Deck/icon_diamond.png" id="6_iwfw8"]
+[ext_resource type="Texture2D" uid="uid://dpdqe8ak0nlg" path="res://UI/Deck/icon_outline.png" id="7_gjwah"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ulv0d"]
 shader = ExtResource("3_pnog0")
@@ -16,8 +19,8 @@ offset_transform_enabled = true
 offset_transform_pivot = Vector2(0.5, 0.5)
 script = ExtResource("2_pnog0")
 card = null
-color_default = Color(0.25490198, 0.24511676, 0.1882353, 1)
-color_hover = Color(0.46625698, 0.35347342, 0.18113205, 1)
+color_default = Color(0.25490198, 0.22941065, 0.1882353, 1)
+color_hover = Color(0.46625698, 0.28630045, 0.18113205, 1)
 
 [node name="Border" type="ColorRect" parent="." index="0" unique_id=2133128435]
 show_behind_parent = true
@@ -27,9 +30,10 @@ offset_bottom = 184.0
 color = Color(0.7373294, 0.735357, 0.7373294, 1)
 
 [node name="Background" parent="." index="1" unique_id=428066948]
+show_behind_parent = true
 material = SubResource("ShaderMaterial_ulv0d")
 offset_bottom = 184.0
-color = Color(0.25490198, 0.24511676, 0.1882353, 1)
+color = Color(0.25, 0.21833333, 0.15, 1)
 
 [node name="Label" parent="." index="2" unique_id=1229452719]
 visible = false
@@ -39,30 +43,43 @@ theme_override_font_sizes/normal_font_size = 20
 vertical_alignment = 0
 
 [node name="Icon" type="Sprite2D" parent="." index="3" unique_id=1458483329]
-position = Vector2(64, 64)
+position = Vector2(64, 57)
+texture = ExtResource("5_wx4k3")
 
-[node name="DescriptionLabel" type="RichTextLabel" parent="." index="4" unique_id=692530353]
+[node name="DescriptionBackground" type="ColorRect" parent="." index="4" unique_id=955742475]
+material = SubResource("ShaderMaterial_ulv0d")
+layout_mode = 0
+offset_left = 2.0
+offset_top = 92.0
+offset_right = 126.0
+offset_bottom = 182.0
+color = Color(0.17, 0.13387501, 0.0833, 1)
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="." index="5" unique_id=692530353]
+clip_contents = false
 layout_mode = 0
 offset_left = 4.0
 offset_top = 92.0
 offset_right = 124.0
 offset_bottom = 180.0
+theme_override_constants/outline_size = 4
 text = "The card's description. The card's description would go here. The description of the card. The description, for this card. The card's singular description."
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="NameLabel" type="RichTextLabel" parent="." index="5" unique_id=2089207885]
+[node name="NameLabel" type="RichTextLabel" parent="." index="6" unique_id=2089207885]
 layout_mode = 0
 offset_right = 128.0
 offset_bottom = 29.0
+theme_override_constants/outline_size = 4
 theme_override_fonts/normal_font = ExtResource("2_7e6tl")
 text = "Card Name"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="." index="6" unique_id=343454353]
+[node name="ColorRect" type="ColorRect" parent="." index="7" unique_id=343454353]
 visible = false
 show_behind_parent = true
 layout_mode = 0
@@ -71,3 +88,9 @@ offset_top = 2.0
 offset_right = 126.0
 offset_bottom = 188.0
 color = Color(0, 0, 0, 0.2)
+
+[node name="IconOutline" type="Sprite2D" parent="." index="8" unique_id=1930626726]
+texture = ExtResource("7_gjwah")
+
+[node name="TypeIcon" type="Sprite2D" parent="." index="9" unique_id=1135674170]
+texture = ExtResource("6_iwfw8")

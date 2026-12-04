@@ -4,11 +4,14 @@ class_name PlayerLayer extends CanvasLayer
 @onready var bar_health: TextureProgressBar = $BarHealth
 @onready var label_health: RichTextLabel = $LabelHealth
 @onready var label_money: RichTextLabel = $LabelMoney
+@onready var card_tick: Sprite2D = $CardTick
 
 
 func _ready() -> void:
 	for cc in card_cooldowns:
 		cc.set_card(null)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	await get_tree().process_frame
 	bar_health.max_value = GameCS.MaxHealth
 	bar_health_lag.max_value = GameCS.MaxHealth
@@ -29,6 +32,7 @@ func _process(delta: float) -> void:
 	label_health.text = str(GameCS.Health) + " / " + str(GameCS.MaxHealth)
 	
 	label_money.text = str(GameCS.Money)
+	card_tick.global_position.y = LerpHelper.lf(card_tick.global_position.y, card_cooldowns[card_selected].global_position.y, 32.0, delta)
 
 
 @onready var card_cooldowns: Array[Sprite2DCardCooldown] = [$CardCooldown0, $CardCooldown1, $CardCooldown2]
@@ -40,8 +44,10 @@ func _on_card_moved_to_hand(_card: CardResource) -> void:
 	for card in GameCS.GetHand():
 		card_cooldowns[GameCS.GetHand().find(card)].set_card(card)
 
+var card_selected: int = 0
 func _on_card_selected(index: int) -> void:
 	index -= 1
+	card_selected = index
 	for i in range(card_cooldowns.size()):
 		if i == index:
 			card_cooldowns[i].modulate.a = 1.0

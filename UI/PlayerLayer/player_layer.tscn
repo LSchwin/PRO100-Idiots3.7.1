@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://eb12nrf55nhj" path="res://UI/PlayerLayer/frame.png" id="2_p7t3h"]
 [ext_resource type="Texture2D" uid="uid://csu0ls3l3gbjm" path="res://UI/PlayerLayer/health_lag.png" id="3_62c2g"]
 [ext_resource type="Texture2D" uid="uid://yd5ww4qnsgvy" path="res://UI/PlayerLayer/health.png" id="3_p7t3h"]
+[ext_resource type="Texture2D" uid="uid://bl576l8lwqk7q" path="res://UI/PlayerLayer/card_tick.png" id="5_62c2g"]
 [ext_resource type="PackedScene" uid="uid://cnhf15yl6786" path="res://UI/PlayerLayer/card_cooldown.tscn" id="5_fn2au"]
 
 [node name="PlayerLayer" type="CanvasLayer" unique_id=1490481541]
@@ -58,6 +59,11 @@ theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 text = "9999"
 scroll_active = false
+
+[node name="CardTick" type="Sprite2D" parent="." unique_id=1695807101]
+position = Vector2(0, 28)
+texture = ExtResource("5_62c2g")
+offset = Vector2(6, 0)
 
 [node name="CardCooldown0" parent="." unique_id=1657839989 instance=ExtResource("5_fn2au")]
 position = Vector2(28, 28)
