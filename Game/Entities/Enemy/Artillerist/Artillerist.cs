@@ -96,6 +96,7 @@ public partial class Artillerist : Enemy
     }
     protected override void AttackAfterWindup()
     {
+        if (target is null) return;
         Vector2 targetDir = GlobalPosition.DirectionTo(target.GlobalPosition);
         Direction dir = (targetDir.Normalized().Dot(Vector2.Up) >= 0.5) ? Direction.Up : (targetDir.X < 0) ? Direction.Left : Direction.Right;
         ThrowingCard rangedInst = rangedScene.Instantiate<ThrowingCard>();

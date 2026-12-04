@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://dkcydra3tvoxh" path="res://Game/Levels/Rooms/Base/TestTileset.tres" id="2_r0dqm"]
 [ext_resource type="TileSet" uid="uid://uge70vmk7vm2" path="res://Game/Levels/Rooms/Base/ConnectionTileset.tres" id="3_fkynn"]
 [ext_resource type="PackedScene" uid="uid://baojxacg276wf" path="res://Game/Entities/Player/player.tscn" id="4_bycn3"]
+[ext_resource type="PackedScene" uid="uid://cuoa4h2ljtlb" path="res://Game/Entities/Enemy/Chamberlain/chamberlain.tscn" id="5_fkynn"]
 [ext_resource type="PackedScene" uid="uid://cr0yk4eradkd3" path="res://Game/Entities/Enemy/Artillerist/artillerist.tscn" id="5_r0dqm"]
 
 [node name="EnemyTestLevel" type="Node2D" unique_id=1499752467]
@@ -18,11 +19,15 @@ tile_set = ExtResource("3_fkynn")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1070813491]
 
+[node name="Chamberlain" parent="Enemies" unique_id=2002048278 instance=ExtResource("5_fkynn")]
+position = Vector2(198, 101)
+
+[node name="Artillerist" parent="Enemies" unique_id=1282068283 instance=ExtResource("5_r0dqm")]
+position = Vector2(-274, 46)
+
 [node name="Loot" type="Node2D" parent="." unique_id=1124457309]
 
 [node name="Player" parent="." unique_id=1993630905 instance=ExtResource("4_bycn3")]
 position = Vector2(439, 111)
 
-[node name="Artillerist" parent="." unique_id=1282068283 instance=ExtResource("5_r0dqm")]
-position = Vector2(-140, 103)
-target = null
+[connection signal="CardUsed" from="Player" to="Player/PlayerLayer" method="_on_player_card_used"]

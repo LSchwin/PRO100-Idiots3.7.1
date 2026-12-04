@@ -43,6 +43,11 @@ public partial class Entity : CharacterBody2D
 		}
 	}
 
+    public override void _Process(double delta)
+    {
+		MoveAndSlide();
+    }
+
 	/// <returns>True if the entity dies due to taking damage, false otherwise</returns>
 	public virtual bool TakeDamage(int damage)
 	{
