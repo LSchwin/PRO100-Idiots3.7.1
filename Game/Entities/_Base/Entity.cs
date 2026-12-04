@@ -92,7 +92,7 @@ public partial class Entity : CharacterBody2D
 
     protected void DropItems(int count)
     {
-        if (count <= 0) return;
+        if (count <= 0 || drops.Count <= 0) return;
         Random rand = new();
         for (int i = 0; i < count; i++)
         {
