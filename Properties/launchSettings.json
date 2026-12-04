@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "CallingCard": {
+      "commandName": "Project",
+      "debugEngines": "managed"
+    },
+    "Eviler Debug": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Users\\jnolan\\Desktop\\Godot\\Godot_v4.8-beta3_mono_win64.exe",
+      "workingDirectory": ".",
+      "debugEngines": "managed,native"
+    }
+  }
+}
