@@ -4,9 +4,6 @@ using System;
 public partial class EnemySpawner : Node2D
 {
 
-	[Export]
-	Godot.Collections.Array<Enemy> enemies;
-
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{

@@ -16,6 +16,12 @@ using RoomTypeArray = Godot.Collections.Array<Room.RoomType>;
 
 public partial class Level : Node2D
 {
+    public class Branch
+    {
+        public List<Room> rooms = new List<Room>();
+        public int branchEnemyScore = 0;
+        public int branchLootScore = 0;
+    }
 
     /// <summary>
     /// This is the order the rooms appear on the main branch.
@@ -52,21 +58,24 @@ public partial class Level : Node2D
     [Export]
     int numBranches = 0;
 
-    public List<List<Room>> allUsedRooms = new List<List<Room>>(); //make export so we can just set the startroom from the gate 
+    public List<Branch> allBranches = new List<Branch>(); 
     List<Room> allRooms = new List<Room>();
 
-    public int enemyScore { get; set; }
-    public int lootScore { get; set; }
+    public int levelEnemyScore { get; set; }
+    public int levelLootScore { get; set; }
 
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
 	{
+        GD.Randomize();
+
         var room1 = GetNode<Room>("Room1");
         allRooms.Add(room1);
-        List<Room> mainBranch = new List<Room>();
-        allUsedRooms.Add(mainBranch);
-        mainBranch.Add(room1);
-        Generate(mainBranch);
+        Branch mainBranch = new Branch();
+        mainBranch.rooms.Add(room1);
+        allBranches.Add(mainBranch);
+
+        Generate(mainBranch.rooms);
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -357,8 +366,8 @@ public partial class Level : Node2D
             bool iterating = true;
             do
             {
-                int randomNumber = GD.RandRange(0, allUsedRooms.First().Count - 1); //gets the count of rooms in the main branch then selects a random index
-                var chosenRoom = allUsedRooms.First().ElementAt(randomNumber); //selects a random room in the main branch
+                int randomNumber = GD.RandRange(0, allBranches.First().rooms.Count - 1); //gets the count of rooms in the main branch then selects a random index
+                var chosenRoom = allBranches.First().rooms.ElementAt(randomNumber); //selects a random room in the main branch
                 if (chosenRoom == allRooms.First()) continue;
 
                 var randomBranchOrderNumber = GD.RandRange(0, copyBranchRoomOrders.Count - 1); //selects an available branch
@@ -367,12 +376,12 @@ public partial class Level : Node2D
                 var branchOrder = copyBranchRoomOrders.ElementAt(randomBranchOrderNumber);
                 //GD.PrintRich($"[color=YELLOW]{branchOrder}");
 
-                List<Room> roomList = new List<Room>();
-                roomList.Add(chosenRoom);
+                Branch branch = new Branch();
+                branch.rooms.Add(chosenRoom);
 
-                if (GenerateBranch(chosenRoom, branchOrder, roomList))
+                if (GenerateBranch(chosenRoom, branchOrder, branch.rooms))
                 {
-                    allUsedRooms.Add(roomList);
+                    allBranches.Add(branch);
                     //GD.PrintRich("[color=GREEN]BRANCH CREATED");
                     copyBranchRoomOrders.Remove(branchOrder);
                     break;
@@ -422,11 +431,11 @@ public partial class Level : Node2D
 
         int test = 0;
         //GD.PrintRich("[color=GREEN]im so big and round");
-        GD.Print($"allUsedRooms.Count = {allUsedRooms.Count}");
-        foreach(var roomList in allUsedRooms)
+        GD.Print($"allUsedRooms.Count = {allBranches.Count}");
+        foreach(var roomList in allBranches)
         {
-            GD.Print($"roomList.Count = {roomList.Count}");
-            foreach (var room in roomList)
+            GD.Print($"roomList.Count = {roomList.rooms.Count}");
+            foreach (var room in roomList.rooms)
             {
                 GD.Print($"DELETED CONNECTIONS IN ROOM{test}");
                 test++;
