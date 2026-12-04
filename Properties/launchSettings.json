@@ -9,6 +9,12 @@
       "executablePath": "C:\\Users\\jnolan\\Desktop\\Godot\\Godot_v4.8-beta3_mono_win64.exe",
       "workingDirectory": ".",
       "debugEngines": "managed,native"
+    },
+    "Lupo": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Users\\lschwin\\Downloads\\Godot_v4.8-beta3_mono_win64\\Godot_v4.8-beta3_mono_win64\\Godot_v4.8-beta3_mono_win64.exe",
+      "workingDirectory": ".",
+      "debugEngines": "managed"
     }
   }
 }
