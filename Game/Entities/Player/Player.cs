@@ -6,13 +6,13 @@ using Direction = Action.Direction;
 public partial class Player : Character
 {
 	[Export]
-	public float Speed = 10;
+	public float Speed = 12000.0f;
 	[Export]
-	public float JumpHeight = 10;
+	public float JumpHeight = 48000.0f;
 	[Export]
-	public float Gravity = 10;
+	public float Gravity = 2400.0f;
 	[Export]
-	public float DashMultiplier = 3;
+	public float DashMultiplier = 4.5f;
 	[Export]
 	public int AmntOfWallJumps = 3;
 	private int currWallJumps;
@@ -121,6 +121,8 @@ public partial class Player : Character
 
 	private void ProcessMovement(double delta)
 	{
+		float d = (float)delta;
+
         Vector2 NewVelocity = Velocity;
         if (!CanMove)
 		{
@@ -187,19 +189,19 @@ public partial class Player : Character
 			case States.Dash:
 				{
                     if (FacingRight)
-						NewVelocity.X = Speed * DashMultiplier;
+						NewVelocity.X = Speed * DashMultiplier * d;
                     else
-                        NewVelocity.X = -Speed * DashMultiplier;
+                        NewVelocity.X = -Speed * DashMultiplier * d;
                     NewVelocity.Y = 0;
 					break;
                 }
 			case States.Sprint:
-                NewVelocity.X = Speed * sprintDir * 2;
+                NewVelocity.X = Speed * sprintDir * 2 * d;
 				break;
             case States.Walk:
 			case States.Fall:
 			case States.Jump:
-                NewVelocity.X = direction * Speed;
+                NewVelocity.X = direction * Speed * d;
 				break;
 			case States.Idle:
                 NewVelocity.X = 0;
@@ -228,10 +230,12 @@ public partial class Player : Character
 	}
 
 	private Vector2 ProcessJump(double delta, Vector2 NewVelocity)
-	{ 
+	{
+		float d = (float)delta;
+
 		if (!IsOnFloor() && !IsDashing)
 		{
-			NewVelocity.Y += Gravity;
+			NewVelocity.Y += Gravity * d;
 		}
 
 		// Coyote time
@@ -254,7 +258,7 @@ public partial class Player : Character
 		{
 			isJumping = true;
 			NewVelocity.Y = 0;
-            NewVelocity.Y -= JumpHeight;
+            NewVelocity.Y -= JumpHeight * d;
 			canJump = false;
             jumpCooldownTimer.Start();
         }
@@ -269,7 +273,7 @@ public partial class Player : Character
 
 		if (willJump && IsOnFloor())
 		{
-			NewVelocity.Y -= JumpHeight;
+			NewVelocity.Y -= JumpHeight * d;
 		}
 
         if (IsOnFloor())
@@ -284,7 +288,7 @@ public partial class Player : Character
 		{
 			while(NewVelocity.Y < 0)
 			{
-				NewVelocity.Y += Gravity;
+				NewVelocity.Y += Gravity * d;
 			}
 		}
         return NewVelocity;
@@ -292,7 +296,9 @@ public partial class Player : Character
 
 	private Vector2 ProcessWallCling(double delta, Vector2 NewVelocity)
 	{
-		if(wallDetect.Monitoring)
+        float d = (float)delta;
+
+        if (wallDetect.Monitoring)
 		{
 			foreach (Node2D body in wallDetect.GetOverlappingBodies())
 			{
@@ -311,7 +317,7 @@ public partial class Player : Character
 			isWallJumping = true;
 			wallJumpStopTimer.Start();
             NewVelocity.Y = 0;
-            NewVelocity.Y -= JumpHeight;
+            NewVelocity.Y -= JumpHeight * d;
 			if (FacingRight)
 			{
                 NewVelocity.X = -250;
@@ -587,7 +593,8 @@ public partial class Player : Character
 		}
 
 		Interactable interactable = (Interactable)collider;
-		if (interactable != HoveredInteractable)
+        if (interactable.AutoPickup) { return; }
+        if (interactable != HoveredInteractable)
 		{
 			HoveredInteractable = interactable;
 			HoveredInteractable.Hover();

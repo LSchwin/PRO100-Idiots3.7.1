@@ -3,28 +3,80 @@
 [ext_resource type="PackedScene" uid="uid://ll8isa8qur8o" path="res://Game/Levels/Rooms/Base/Room.tscn" id="1_n0qeq"]
 [ext_resource type="PackedScene" uid="uid://baojxacg276wf" path="res://Game/Entities/Player/player.tscn" id="2_djcwc"]
 [ext_resource type="PackedScene" uid="uid://cmr7obaxcatw4" path="res://Game/Entities/Pickup/CardPickup/card_pickup.tscn" id="2_osi3s"]
+[ext_resource type="PackedScene" uid="uid://dao10fqgq3kmw" path="res://Game/Actions/BullRush/bull_rush_action.tscn" id="3_lj2qu"]
+[ext_resource type="Texture2D" uid="uid://bfc53tpdw64uh" path="res://Game/Entities/Enemy/SentrySam/sentry_sam.png" id="4_66daw"]
+[ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="5_d2sq8"]
 [ext_resource type="PackedScene" uid="uid://c1rkstxtmg15w" path="res://Game/Entities/Pickup/ChipPickup/chip_pickup.tscn" id="6_lj2qu"]
+[ext_resource type="PackedScene" uid="uid://b0eji0dga2jjx" path="res://Game/Entities/Pickup/HealthPickup/health_pickup.tscn" id="7_66daw"]
+
+[sub_resource type="Resource" id="Resource_66daw"]
+script = ExtResource("5_d2sq8")
+Action = ExtResource("3_lj2qu")
+Name = "Bull Rush"
+Description = "Player charges forwards with explosive force, and detonates on impact, dealing AoE damage."
+Texture = ExtResource("4_66daw")
+BaseCooldown = 3.0
+metadata/_custom_type_script = "uid://qkw8vi0mpkh3"
 
 [node name="MovementTestRoom" unique_id=604999735 instance=ExtResource("1_n0qeq")]
 
 [node name="TileMapLayer" parent="." index="0" unique_id=1219841189]
 tile_map_data = PackedByteArray("AAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAD+/wQAAAAAAAAAAAD9/wQAAAAAAAAAAAD8/wQAAAAAAAAAAAD7/wQAAAAAAAAAAAD6/wQAAAAAAAAAAAD5/wQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAD4/wQAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAP//AAAAAAAAAAAKAP7/AAAAAAAAAAAKAP3/AAAAAAAAAAAKAPz/AAAAAAAAAAAKAPv/AAAAAAAAAAAKAPr/AAAAAAAAAAAKAPn/AAAAAAAAAAAKAPj/AAAAAAAAAAAGAAIAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAP//AAAAAAAAAAAGAP7/AAAAAAAAAAAGAP3/AAAAAAAAAAAGAPz/AAAAAAAAAAAGAPv/AAAAAAAAAAAGAPr/AAAAAAAAAAAGAPn/AAAAAAAAAAAGAPj/AAAAAAAAAAA=")
 
-[node name="CardPickup" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=1282068283 instance=ExtResource("2_osi3s")]
+[node name="ChipPickup0" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=1271120790 instance=ExtResource("6_lj2qu")]
+position = Vector2(89, -270)
+
+[node name="ChipPickup1" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="1" unique_id=197097870 instance=ExtResource("6_lj2qu")]
+position = Vector2(98, -273)
+
+[node name="ChipPickup2" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="2" unique_id=824611245 instance=ExtResource("6_lj2qu")]
+position = Vector2(85, -277)
+
+[node name="ChipPickup3" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="3" unique_id=496267306 instance=ExtResource("6_lj2qu")]
+position = Vector2(78, -270)
+
+[node name="ChipPickup4" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="4" unique_id=1282068283 instance=ExtResource("6_lj2qu")]
+position = Vector2(89, -283)
+
+[node name="ChipPickup5" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="5" unique_id=483950451 instance=ExtResource("6_lj2qu")]
+position = Vector2(98, -286)
+
+[node name="ChipPickup6" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="6" unique_id=122957209 instance=ExtResource("6_lj2qu")]
+position = Vector2(85, -290)
+
+[node name="ChipPickup7" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="7" unique_id=1370832455 instance=ExtResource("6_lj2qu")]
+position = Vector2(78, -283)
+
+[node name="ChipPickup8" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="8" unique_id=321241478 instance=ExtResource("6_lj2qu")]
+position = Vector2(88, -300)
+
+[node name="ChipPickup9" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="9" unique_id=1415538536 instance=ExtResource("6_lj2qu")]
+position = Vector2(97, -303)
+
+[node name="ChipPickup10" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="10" unique_id=640411978 instance=ExtResource("6_lj2qu")]
+position = Vector2(106, -304)
+
+[node name="ChipPickup11" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="11" unique_id=196904532 instance=ExtResource("6_lj2qu")]
+position = Vector2(77, -300)
+
+[node name="ChipPickup12" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="12" unique_id=587229580 instance=ExtResource("6_lj2qu")]
+position = Vector2(102, -316)
+
+[node name="ChipPickup13" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="13" unique_id=940114874 instance=ExtResource("6_lj2qu")]
+position = Vector2(111, -319)
+
+[node name="ChipPickup14" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="14" unique_id=318414829 instance=ExtResource("6_lj2qu")]
+position = Vector2(98, -323)
+
+[node name="ChipPickup15" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="15" unique_id=1056229110 instance=ExtResource("6_lj2qu")]
+position = Vector2(91, -316)
+
+[node name="CardPickup" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="16" unique_id=760145031 instance=ExtResource("2_osi3s")]
 position = Vector2(64, 107)
+Card = SubResource("Resource_66daw")
 
-[node name="ChipPickup0" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="1" unique_id=1271120790 instance=ExtResource("6_lj2qu")]
-position = Vector2(186, 118)
-
-[node name="ChipPickup1" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="2" unique_id=197097870 instance=ExtResource("6_lj2qu")]
-position = Vector2(195, 115)
-
-[node name="ChipPickup2" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="3" unique_id=824611245 instance=ExtResource("6_lj2qu")]
-position = Vector2(182, 111)
-
-[node name="ChipPickup3" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="4" unique_id=496267306 instance=ExtResource("6_lj2qu")]
-position = Vector2(175, 118)
+[node name="HealthPickup0" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="17" unique_id=464459910 instance=ExtResource("7_66daw")]
+position = Vector2(-2, 108)
 
 [node name="Player" parent="." index="4" unique_id=776491187 instance=ExtResource("2_djcwc")]
 position = Vector2(143, 109)
-JumpHeight = 800.0

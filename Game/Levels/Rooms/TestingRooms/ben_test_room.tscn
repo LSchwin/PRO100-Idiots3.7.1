@@ -14,45 +14,45 @@ tile_map_data = PackedByteArray("AAAAAA4AAAAAAAAAAAAAAA8AAAAAAAAAAAAKAAsAAAAAAAA
 tile_map_data = PackedByteArray("AAAAAAIAAAAAAAAAAAAAABAAAAAAAAAAAAAaABIAAAACAAEAAAAeAAYAAAABAAAAAAA=")
 
 [node name="ChipPickup0" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=1282068283 instance=ExtResource("2_qc10h")]
-position = Vector2(527, 460)
+position = Vector2(524, 110)
 Chips = 0
 
 [node name="ChipPickup1" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="1" unique_id=589474221 instance=ExtResource("2_qc10h")]
-position = Vector2(538, 448)
+position = Vector2(535, 98)
 Chips = 0
 
 [node name="ChipPickup2" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="2" unique_id=1727754591 instance=ExtResource("2_qc10h")]
-position = Vector2(560, 452)
+position = Vector2(557, 102)
 Chips = 0
 
 [node name="ChipPickup3" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="3" unique_id=1658383919 instance=ExtResource("2_qc10h")]
-position = Vector2(556, 434)
+position = Vector2(553, 84)
 Chips = 0
 
 [node name="ChipPickup4" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="4" unique_id=542210116 instance=ExtResource("2_qc10h")]
-position = Vector2(517, 431)
+position = Vector2(514, 81)
 Chips = 0
 
 [node name="ChipPickup5" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="5" unique_id=1156474770 instance=ExtResource("2_qc10h")]
-position = Vector2(544, 432)
+position = Vector2(541, 82)
 Chips = 0
 
 [node name="ChipPickup6" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="6" unique_id=1968144020 instance=ExtResource("2_qc10h")]
-position = Vector2(515, 450)
+position = Vector2(512, 100)
 Chips = 0
 
 [node name="ChipPickup7" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="7" unique_id=1687794127 instance=ExtResource("2_qc10h")]
-position = Vector2(531, 439)
+position = Vector2(528, 89)
 Chips = 0
 
 [node name="ChipPickup8" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="8" unique_id=1351033198 instance=ExtResource("2_qc10h")]
-position = Vector2(504, 438)
+position = Vector2(501, 88)
 Chips = 0
 
 [node name="ChipPickup9" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="9" unique_id=905161992 instance=ExtResource("2_qc10h")]
-position = Vector2(513, 425)
+position = Vector2(510, 75)
 Chips = 0
 
 [node name="ChipPickup10" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="10" unique_id=389118412 instance=ExtResource("2_qc10h")]
-position = Vector2(539, 421)
+position = Vector2(536, 71)
 Chips = 0

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b0eji0dga2jjx"]
+
+[ext_resource type="PackedScene" uid="uid://3u5wtbvn312p" path="res://Game/Entities/Pickup/_Base/pickup.tscn" id="1_b14oi"]
+[ext_resource type="Texture2D" uid="uid://c0yy7affyrg2n" path="res://Game/Entities/Pickup/HealthPickup/chicken.png" id="2_btpji"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b14oi"]
+size = Vector2(22, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uh0i3"]
+radius = 12.0
+
+[node name="HealthPickup0" unique_id=1282068283 instance=ExtResource("1_b14oi")]
+HealthChange = 25
+
+[node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1957876901]
+texture = ExtResource("2_btpji")
+
+[node name="Collision" parent="." index="1" unique_id=1544639454]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_b14oi")
+
+[node name="Interactable" parent="." index="3" unique_id=1170872593]
+AutoPickup = true
+
+[node name="Collision" type="CollisionShape2D" parent="Interactable" index="1" unique_id=875944718]
+shape = SubResource("CircleShape2D_uh0i3")

@@ -6,6 +6,7 @@ public partial class Pickup : WorldObject
 {
     [Export] public int Chips { get; private set; } = 0;
     [Export] public CardResource Card { get; private set; }
+    [Export] public int HealthChange { get; private set; } = 0;
     [Export] public bool HasGravity { get; private set; } = true;
 
     [Export]
@@ -40,7 +41,7 @@ public partial class Pickup : WorldObject
         base._PhysicsProcess(delta);
 
         if (!HasGravity) return;
-        Velocity += GetGravity() * new Vector2((float)delta, (float)delta);
+        Velocity += new Vector2(0.0f, 2400.0f) * new Vector2((float)delta, (float)delta);
         MoveAndSlide();
     }
 
@@ -48,13 +49,12 @@ public partial class Pickup : WorldObject
     public void Interacted()
     {
         GameCS.Instance.Money += Chips;
+        GameCS.Instance.Health += HealthChange;
         if (Card != null)
         {
             GameCS.AddToDeck(Card);
             if (GameCS.Instance.deck.Count < 3 && !GameCS.GetHand().Contains(Card))
             {
-                GD.Print(GameCS.GetHand());
-                GD.Print(Card);
                 GameCS.MoveToHand(Card);
             }
         }

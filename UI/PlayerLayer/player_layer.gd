@@ -17,6 +17,7 @@ func _ready() -> void:
 	
 	GameCS.Player.CardSelected.connect(_on_card_selected)
 	GameCS.CardMovedToHand.connect(_on_card_moved_to_hand)
+	GameCS.Player.CardUsed.connect(_on_player_card_used)
 	_on_card_selected(1)
 	_on_card_moved_to_hand(null)
 

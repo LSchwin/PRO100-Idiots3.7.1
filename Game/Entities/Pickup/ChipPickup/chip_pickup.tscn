@@ -2,25 +2,77 @@
 
 [ext_resource type="PackedScene" uid="uid://3u5wtbvn312p" path="res://Game/Entities/Pickup/_Base/pickup.tscn" id="1_0ilvu"]
 [ext_resource type="Texture2D" uid="uid://bq2tjqfvbfp66" path="res://Game/Entities/Pickup/ChipPickup/chip.png" id="2_xgawh"]
+[ext_resource type="Script" uid="uid://bryjq1r6oidai" path="res://Game/Entities/Pickup/ChipPickup/chip_sprite.gd" id="3_xgawh"]
+[ext_resource type="Texture2D" uid="uid://dlmtxm4pe8j3i" path="res://Game/Entities/Pickup/ChipPickup/glint.png" id="4_qmv0i"]
+[ext_resource type="Script" uid="uid://bco5ytsagbucw" path="res://Game/Entities/Pickup/ChipPickup/chip_glint.gd" id="5_j5esx"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_bk8nm"]
-radius = 2.0
+[sub_resource type="AtlasTexture" id="AtlasTexture_lp8ed"]
+atlas = ExtResource("4_qmv0i")
+region = Rect2(0, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kybiq"]
+atlas = ExtResource("4_qmv0i")
+region = Rect2(5, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eodu3"]
+atlas = ExtResource("4_qmv0i")
+region = Rect2(10, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whoiu"]
+atlas = ExtResource("4_qmv0i")
+region = Rect2(15, 0, 5, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ajco"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lp8ed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kybiq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eodu3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whoiu")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xgawh"]
+size = Vector2(4, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bmuqh"]
 radius = 3.0
 
 [node name="ChipPickup0" unique_id=1282068283 instance=ExtResource("1_0ilvu")]
 Chips = 1
+HealthChange = 0
 LootScore = 1
 
-[node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=2062283797]
+[node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=2062283797 node_paths=PackedStringArray("character_body")]
 texture = ExtResource("2_xgawh")
+script = ExtResource("3_xgawh")
+character_body = NodePath("../..")
+
+[node name="SpriteGlint" type="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="1" unique_id=1018336984]
+sprite_frames = SubResource("SpriteFrames_5ajco")
+autoplay = "default"
+frame = 3
+frame_progress = 1.0
+script = ExtResource("5_j5esx")
 
 [node name="Collision" parent="." index="1" unique_id=1544639454]
-shape = SubResource("CircleShape2D_bk8nm")
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_xgawh")
 
 [node name="Interactable" parent="." index="3" unique_id=1170872593]
 AutoPickup = true
 
 [node name="Collision" type="CollisionShape2D" parent="Interactable" index="1" unique_id=97364283]
 shape = SubResource("CircleShape2D_bmuqh")
+
+[connection signal="animation_finished" from="Model/SpriteGlint" to="Model/SpriteGlint" method="_on_animation_finished"]
