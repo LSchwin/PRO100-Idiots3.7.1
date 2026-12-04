@@ -250,7 +250,8 @@ one_shot = true
 
 [node name="PassiveActions" type="Node2D" parent="." index="9" unique_id=1587226737]
 
-[node name="PlayerLayer" parent="." index="10" unique_id=1490481541 instance=ExtResource("5_5028t")]
+[node name="PlayerLayer" parent="." index="10" unique_id=1490481541 node_paths=PackedStringArray("player") instance=ExtResource("5_5028t")]
+player = NodePath("..")
 
 [node name="WallDetect" type="Area2D" parent="." index="11" unique_id=2096168771]
 position = Vector2(-12.5, 2)

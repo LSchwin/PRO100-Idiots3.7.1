@@ -1,12 +1,9 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://daks7s8x1sfyv"]
 
-[ext_resource type="PackedScene" uid="uid://dao10fqgq3kmw" path="res://Game/Actions/BullRush/bull_rush_action.tscn" id="1_2nw4s"]
 [ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="1_s6wxk"]
 
 [resource]
 script = ExtResource("1_s6wxk")
-Action = ExtResource("1_2nw4s")
-PassiveAction = ExtResource("1_2nw4s")
 Name = "Encircling Knives"
 Description = "Summons a ring of flying knives that encircle the player, dealing damage to whatever they hit and blocking projectiles."
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"

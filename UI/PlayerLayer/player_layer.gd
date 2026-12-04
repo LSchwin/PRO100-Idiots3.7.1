@@ -1,5 +1,6 @@
 class_name PlayerLayer extends CanvasLayer
 
+@export var player: Player
 @onready var bar_health_lag: TextureProgressBar = $BarHealthLag
 @onready var bar_health: TextureProgressBar = $BarHealth
 @onready var label_health: RichTextLabel = $LabelHealth
@@ -10,17 +11,14 @@ class_name PlayerLayer extends CanvasLayer
 func _ready() -> void:
 	for cc in card_cooldowns:
 		cc.set_card(null)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await get_tree().process_frame
 	bar_health.max_value = GameCS.MaxHealth
 	bar_health_lag.max_value = GameCS.MaxHealth
 	bar_health.value = GameCS.Health
 	bar_health_lag.value = GameCS.Health
 	
-	GameCS.Player.CardSelected.connect(_on_card_selected)
+	player.CardSelected.connect(_on_card_selected)
 	GameCS.CardMovedToHand.connect(_on_card_moved_to_hand)
-	GameCS.Player.CardUsed.connect(_on_player_card_used)
+	player.CardUsed.connect(_on_player_card_used)
 	_on_card_selected(1)
 	_on_card_moved_to_hand(null)
 
