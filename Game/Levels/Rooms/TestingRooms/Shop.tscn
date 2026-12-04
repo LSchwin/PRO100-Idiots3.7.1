@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bmku6b5tptm11"]
 
 [ext_resource type="PackedScene" uid="uid://ll8isa8qur8o" path="res://Game/Levels/Rooms/Base/Room.tscn" id="1_75ei8"]
-[ext_resource type="PackedScene" uid="uid://cmr7obaxcatw4" path="res://Game/Entities/Pickup/CardPickup/card_pickup.tscn" id="2_dtc1v"]
+[ext_resource type="PackedScene" uid="uid://ff1k1tlm2no" path="res://Game/Entities/Pickup/CardPurchase/card_purchase_0.tscn" id="2_vxtym"]
 [ext_resource type="Resource" uid="uid://csw812i0ufjnr" path="res://Game/Cards/Actives/BullRush.tres" id="3_vxtym"]
 
 [node name="Room" unique_id=604999735 instance=ExtResource("1_75ei8")]
@@ -14,6 +14,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAA
 [node name="ConnectionTileMapLayer" parent="." index="1" unique_id=305960100]
 tile_map_data = PackedByteArray("AAAAAAwAAAAAAAAAAAADAA4AAAACAAEAAAAVAA4AAAACAAEAAAAYAAwAAAABAAAAAAA=")
 
-[node name="CardPickup" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=1282068283 instance=ExtResource("2_dtc1v")]
-position = Vector2(257, 430)
+[node name="CardPurchase0" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=1282068283 instance=ExtResource("2_vxtym")]
+position = Vector2(292, 342)
+Cost = 15
 Card = ExtResource("3_vxtym")

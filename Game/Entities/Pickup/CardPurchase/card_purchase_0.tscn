@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ff1k1tlm2no"]
+
+[ext_resource type="PackedScene" uid="uid://cmr7obaxcatw4" path="res://Game/Entities/Pickup/CardPickup/card_pickup.tscn" id="1_0utto"]
+[ext_resource type="Script" uid="uid://bloj1rneiu8ht" path="res://Game/Entities/Pickup/CardPurchase/CardPurchase0.cs" id="2_crbtr"]
+
+[node name="CardPurchase0" unique_id=1282068283 instance=ExtResource("1_0utto")]
+script = ExtResource("2_crbtr")
+
+[editable path="Interactable"]

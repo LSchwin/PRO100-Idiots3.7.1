@@ -15,6 +15,12 @@
       "executablePath": "C:\\Users\\lschwin\\Downloads\\Godot_v4.8-beta3_mono_win64\\Godot_v4.8-beta3_mono_win64\\Godot_v4.8-beta3_mono_win64.exe",
       "workingDirectory": ".",
       "debugEngines": "managed"
+    },
+    "Ben 2": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Users\\aaron\\Documents\\GodotC#\\4.8b3\\Godot_v4.8-beta3_mono_win64.exe",
+      "workingDirectory": ".",
+      "debugEngines": "managed,native"
     }
   }
 }
