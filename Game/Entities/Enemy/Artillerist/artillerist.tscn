@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bxcanmmliw5o3" path="res://Game/Entities/Enemy/Artillerist/artillerist.png" id="2_jdtpq"]
 [ext_resource type="PackedScene" uid="uid://sara4ouoatq5" path="res://Game/Actions/ThrowingCard/throwing_card.tscn" id="3_g7ala"]
 [ext_resource type="Texture2D" uid="uid://vd3pl4nbb80" path="res://Game/Entities/Enemy/Artillerist/target.png" id="4_4wng5"]
+[ext_resource type="PackedScene" uid="uid://cmr7obaxcatw4" path="res://Game/Entities/Pickup/CardPickup/card_pickup.tscn" id="4_h8a05"]
+[ext_resource type="PackedScene" uid="uid://b0eji0dga2jjx" path="res://Game/Entities/Pickup/HealthPickup/health_pickup.tscn" id="5_7bsqf"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4wng5"]
 animations = [{
@@ -26,7 +28,15 @@ radius = 350.0
 [node name="Artillerist" unique_id=1282068283 instance=ExtResource("1_4ludv")]
 script = ExtResource("2_4wng5")
 Actions = Array[PackedScene]([ExtResource("3_g7ala")])
+EnemyScore = 1
+IsSwarmable = false
+BaseSpawnWeight = 0
+SpawnWeight = 0
+StopWhenAttacking = false
 Health = 15
+ITime = 0.25
+NumDrops = 2
+drops = Array[PackedScene]([ExtResource("4_h8a05"), ExtResource("5_7bsqf")])
 
 [node name="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
 sprite_frames = SubResource("SpriteFrames_4wng5")

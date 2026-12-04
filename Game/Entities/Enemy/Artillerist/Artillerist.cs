@@ -70,6 +70,7 @@ public partial class Artillerist : Enemy
             case EEnemyState.Death:
                 break;
         }
+        Velocity += new Vector2(0.0f, 2400.0f) * new Vector2((float)delta, (float)delta);
     }
 
     protected override void ProcessAtk()
@@ -96,6 +97,7 @@ public partial class Artillerist : Enemy
     }
     protected override void AttackAfterWindup()
     {
+        if (target is null) return;
         Vector2 targetDir = GlobalPosition.DirectionTo(target.GlobalPosition);
         Direction dir = (targetDir.Normalized().Dot(Vector2.Up) >= 0.5) ? Direction.Up : (targetDir.X < 0) ? Direction.Left : Direction.Right;
         ThrowingCard rangedInst = rangedScene.Instantiate<ThrowingCard>();

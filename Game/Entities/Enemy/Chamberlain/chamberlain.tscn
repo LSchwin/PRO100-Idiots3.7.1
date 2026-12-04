@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cuoa4h2ljtlb"]
+
+[ext_resource type="PackedScene" uid="uid://kjgmkdk472an" path="res://Game/Entities/Enemy/_Base/enemy.tscn" id="1_ttnvc"]
+[ext_resource type="Script" uid="uid://dt65it8ws2cue" path="res://Game/Entities/Enemy/Chamberlain/Chamberlain.cs" id="2_j46jg"]
+[ext_resource type="Texture2D" uid="uid://ppsrgprlbyp0" path="res://Game/Entities/Enemy/Chamberlain/chamberlain.png" id="2_xl7gt"]
+[ext_resource type="PackedScene" uid="uid://c1rkstxtmg15w" path="res://Game/Entities/Pickup/ChipPickup/chip_pickup.tscn" id="3_j46jg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j46jg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_xl7gt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m1dax"]
+size = Vector2(26, 48)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q34li"]
+radius = 200.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g7ala"]
+size = Vector2(26, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vq56e"]
+size = Vector2(30, 44)
+
+[node name="Chamberlain" unique_id=1282068283 instance=ExtResource("1_ttnvc")]
+script = ExtResource("2_j46jg")
+idleSpeed = 60
+chaseSpeed = 100
+EnemyScore = 1
+IsSwarmable = false
+BaseSpawnWeight = 0
+SpawnWeight = 0
+StopWhenAttacking = true
+Health = 35
+ITime = 0.25
+NumDrops = 4
+drops = Array[PackedScene]([ExtResource("3_j46jg")])
+
+[node name="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
+sprite_frames = SubResource("SpriteFrames_j46jg")
+
+[node name="Collision" parent="." index="1" unique_id=1544639454]
+shape = SubResource("RectangleShape2D_m1dax")
+
+[node name="SightArea" parent="." index="2" unique_id=1801473118]
+visible = false
+
+[node name="CollisionShape2D" parent="SightArea" index="0" unique_id=850450221]
+shape = SubResource("CircleShape2D_q34li")
+
+[node name="DamageArea" parent="." index="5" unique_id=1713322864]
+Damage = 3
+
+[node name="Collision" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=1236644828]
+shape = SubResource("RectangleShape2D_g7ala")
+
+[node name="AttackTimer" parent="." index="6" unique_id=1444643560]
+wait_time = 6.0
+
+[node name="AttackWindup" parent="." index="7" unique_id=539132553]
+wait_time = 0.75
+
+[node name="CollisionShape2D" parent="WallBumpArea" parent_id_path=PackedInt32Array(1062300991) index="0" unique_id=1378477117]
+visible = false
+shape = SubResource("RectangleShape2D_vq56e")

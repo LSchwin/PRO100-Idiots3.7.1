@@ -67,7 +67,6 @@ public partial class Enemy : Character
 
     public override void _Process(double delta)
     {
-        Velocity += new Vector2(0.0f, 2400.0f) * new Vector2((float)delta, (float)delta);
         base._Process(delta);
     }
     public override void _PhysicsProcess(double delta)
@@ -122,6 +121,7 @@ public partial class Enemy : Character
             case EEnemyState.Death:
                 break;
         }
+        Velocity += new Vector2(0.0f, 2400.0f) * new Vector2((float)delta, (float)delta);
     }
 
     protected virtual void ProcessAtk()

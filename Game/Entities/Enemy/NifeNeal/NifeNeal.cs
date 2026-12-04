@@ -40,24 +40,42 @@ public partial class NifeNeal : Enemy
             case EEnemyState.Death:
                 break;
         }
+        Velocity += new Vector2(0.0f, 2400.0f) * new Vector2((float)delta, (float)delta);
     }
 
     protected override void ProcessAtk()
     {
         if (target is null) return;
+        if (!AttackWindup.IsStopped()) return;
         if (AttackTimer.TimeLeft == 0)
         {
-            if (GlobalPosition.DistanceTo(target.GlobalPosition) < 100)
+            if (State == EEnemyState.Chase)
             {
                 TransitionToState(EEnemyState.Attack);
-                Vector2 targetDir = GlobalPosition.DirectionTo(target.GlobalPosition);
-                Direction dir = (targetDir.Normalized().Dot(Vector2.Up) >= 0.5) ? Direction.Up : (targetDir.X < 0) ? Direction.Left : Direction.Right;
-                KnifeSwing SwingInst = knifeSwingScene.Instantiate<KnifeSwing>();
-                SwingInst.Team = ETeam.Enemy;
-                AddChild(SwingInst);
-                SwingInst.Attack(dir);
-                AttackTimer.Start();
+                if (AttackWindup.WaitTime >= 0.05f)
+                {
+                    AttackWindup.Start();
+                    Velocity = new Vector2(0.0f, Velocity.Y);
+                    GD.Print("Windup started");
+                    return;
+                }
+                else
+                {
+                    AttackAfterWindup();
+                }
             }
         }
+    }
+    protected override void AttackAfterWindup()
+    {
+        if (target is null) return;
+        TransitionToState(EEnemyState.Attack);
+        Vector2 targetDir = GlobalPosition.DirectionTo(target.GlobalPosition);
+        Direction dir = (targetDir.Normalized().Dot(Vector2.Up) >= 0.5) ? Direction.Up : (targetDir.X < 0) ? Direction.Left : Direction.Right;
+        KnifeSwing SwingInst = knifeSwingScene.Instantiate<KnifeSwing>();
+        SwingInst.Team = ETeam.Enemy;
+        AddChild(SwingInst);
+        SwingInst.Attack(dir);
+        AttackTimer.Start();
     }
 }
