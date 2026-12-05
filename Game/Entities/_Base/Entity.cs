@@ -102,6 +102,7 @@ public partial class Entity : CharacterBody2D
             Node2D drop = (Node2D)drops[rand.Next(0, drops.Count)].Instantiate();
             GetTree().CurrentScene.AddChild(drop);
             drop.GlobalPosition = GlobalPosition;
+            ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
         }
     }
 
