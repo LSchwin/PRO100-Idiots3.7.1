@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://cjjanmmuxihyw"]
 
+[ext_resource type="Script" uid="uid://bru8pmjcy5ldi" path="res://UI/MainMenu/main_menu.gd" id="1_iyy2y"]
 [ext_resource type="PackedScene" uid="uid://dps3y1we7nxv6" path="res://UI/UIButton/ui_button.tscn" id="1_jld46"]
-[ext_resource type="Script" uid="uid://bqtxk8flgf1xt" path="res://UI/MainMenu/MainMenu.cs" id="1_t17p2"]
 [ext_resource type="FontFile" uid="uid://8vlqsmtheggr" path="res://Assets/Fonts/OldeTome.ttf" id="2_h8rmy"]
 [ext_resource type="Script" uid="uid://dm4ixa30ll4tb" path="res://UI/MainMenu/background_searchlight.gd" id="2_iyy2y"]
-[ext_resource type="Script" uid="uid://4vu2p5p5fueo" path="res://UI/UIButtonSelection/UIButtonSelection.cs" id="3_h8rmy"]
+[ext_resource type="Script" uid="uid://du7rbubtw0rx" path="res://UI/UIButtonSelection/ui_button_selection.gd" id="4_trkrl"]
 
 [node name="MainMenu" type="Control" unique_id=1495823899]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 769.0
 offset_bottom = 432.0
-script = ExtResource("1_t17p2")
+script = ExtResource("1_iyy2y")
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=1443701486]
 layout_mode = 0
@@ -22,17 +22,37 @@ offset_bottom = 420.8757
 rotation = 0.5235988
 color = Color(0, 0, 0, 1)
 
-[node name="BackgroundSearchlight" type="Polygon2D" parent="." unique_id=331817652]
+[node name="BackgroundSearchlight0" type="Polygon2D" parent="." unique_id=331817652 node_paths=PackedStringArray("others")]
 position = Vector2(-76.00001, -45.000004)
 rotation = 0.2617994
-color = Color(0.56, 0.41085333, 0.033600003, 1)
+color = Color(0.56078434, 0.4117647, 0.039215688, 0.2)
 polygon = PackedVector2Array(1080, 400, 1295.3601, 74.266754, 0, 0)
 script = ExtResource("2_iyy2y")
+others = [NodePath("../BackgroundSearchlight1"), NodePath("../BackgroundSearchlight2"), NodePath("../BackgroundSearchlight3")]
+
+[node name="BackgroundSearchlight1" type="Polygon2D" parent="." unique_id=518406144]
+position = Vector2(-76.00001, -45.000004)
+rotation = 0.2617994
+color = Color(0.56108564, 0.41140202, 0.03876, 0.5)
+polygon = PackedVector2Array(1080, 400, 1295.3601, 74.266754, 0, 0)
+
+[node name="BackgroundSearchlight2" type="Polygon2D" parent="." unique_id=1679285606]
+position = Vector2(-76.00001, -45.000004)
+rotation = 0.2617994
+color = Color(0.56108564, 0.41140202, 0.03876, 0.5)
+polygon = PackedVector2Array(1080, 400, 1295.3601, 74.266754, 0, 0)
+
+[node name="BackgroundSearchlight3" type="Polygon2D" parent="." unique_id=1487472279]
+position = Vector2(-76.00001, -45.000004)
+rotation = 0.2617994
+color = Color(0.56108564, 0.41140202, 0.03876, 0.5)
+polygon = PackedVector2Array(1080, 400, 1295.3601, 74.266754, 0, 0)
 
 [node name="Title" type="RichTextLabel" parent="." unique_id=1922367028]
 layout_mode = 0
 offset_right = 769.0
 offset_bottom = 235.0
+offset_transform_enabled = true
 theme_override_colors/default_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
 theme_override_constants/outline_size = 8
 theme_override_fonts/normal_font = ExtResource("2_h8rmy")
@@ -43,9 +63,9 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Buttons" type="Node" parent="." unique_id=392492858 node_paths=PackedStringArray("Buttons")]
-script = ExtResource("3_h8rmy")
-Buttons = [NodePath("BtnStart"), NodePath("BtnSettings"), NodePath("BtnQuit")]
+[node name="Buttons" type="Node" parent="." unique_id=392492858 node_paths=PackedStringArray("buttons")]
+script = ExtResource("4_trkrl")
+buttons = [NodePath("BtnStart"), NodePath("BtnSettings"), NodePath("BtnQuit")]
 
 [node name="BtnStart" parent="Buttons" unique_id=1432803026 instance=ExtResource("1_jld46")]
 offset_left = 40.0
@@ -68,6 +88,6 @@ offset_right = -600.0
 offset_bottom = -44.0
 text = "Quit"
 
-[connection signal="pressed" from="Buttons/BtnStart" to="." method="OnBtnStartPressed"]
-[connection signal="pressed" from="Buttons/BtnSettings" to="." method="OnBtnSettingsPressed"]
-[connection signal="pressed" from="Buttons/BtnQuit" to="." method="OnBtnQuitPressed"]
+[connection signal="pressed" from="Buttons/BtnStart" to="." method="_on_btn_start_pressed"]
+[connection signal="pressed" from="Buttons/BtnSettings" to="." method="_on_btn_settings_pressed"]
+[connection signal="pressed" from="Buttons/BtnQuit" to="." method="_on_btn_quit_pressed"]

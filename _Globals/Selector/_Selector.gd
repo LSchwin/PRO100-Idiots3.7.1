@@ -6,6 +6,7 @@ extends CanvasLayer
 var current: int = 0
 var buttons: Array = []
 var vertical := true
+var woken_up := false
 
 
 func _process(delta: float) -> void:
@@ -57,8 +58,12 @@ func set_buttons(b: Array, v := true, _current := 0) -> void:
 	current = _current
 	buttons = b
 	vertical = v
+	if not woken_up:
+		sprite.global_position = buttons[current].get_selector_placement()
+		woken_up = true
 
 func disable() -> void:
+	woken_up = false
 	buttons = []
 
 func is_active() -> bool:
