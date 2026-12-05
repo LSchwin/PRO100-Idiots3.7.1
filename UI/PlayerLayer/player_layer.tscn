@@ -7,6 +7,17 @@
 [ext_resource type="Texture2D" uid="uid://bl576l8lwqk7q" path="res://UI/PlayerLayer/card_tick.png" id="5_62c2g"]
 [ext_resource type="PackedScene" uid="uid://cnhf15yl6786" path="res://UI/PlayerLayer/card_cooldown.tscn" id="5_fn2au"]
 
+[sub_resource type="Gradient" id="Gradient_62c2g"]
+offsets = PackedFloat32Array(0.5064516, 0.5354839, 1)
+colors = PackedColorArray(0.135, 0.44475007, 0.45, 0, 0.060000002, 0.11599999, 0.2, 0, 1, 0, 0, 0.5)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_66daw"]
+gradient = SubResource("Gradient_62c2g")
+width = 768
+height = 432
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="PlayerLayer" type="CanvasLayer" unique_id=1490481541]
 layer = 0
 script = ExtResource("1_fn2au")
@@ -14,6 +25,11 @@ script = ExtResource("1_fn2au")
 [node name="Frame" type="Sprite2D" parent="." unique_id=1365751757]
 position = Vector2(384, 216)
 texture = ExtResource("2_p7t3h")
+
+[node name="Owie" type="TextureRect" parent="." unique_id=119604548]
+offset_right = 768.0
+offset_bottom = 432.0
+texture = SubResource("GradientTexture2D_66daw")
 
 [node name="BarHealthLag" type="TextureProgressBar" parent="." unique_id=1346690480]
 modulate = Color(1, 1, 1, 0.5)

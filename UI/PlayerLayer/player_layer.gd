@@ -1,6 +1,7 @@
 class_name PlayerLayer extends CanvasLayer
 
 @export var player: Player
+@onready var owie: TextureRect = $Owie
 @onready var bar_health_lag: TextureProgressBar = $BarHealthLag
 @onready var bar_health: TextureProgressBar = $BarHealth
 @onready var label_health: RichTextLabel = $LabelHealth
@@ -29,6 +30,7 @@ func _process(delta: float) -> void:
 	bar_health.value = LerpHelper.lf(bar_health.value, GameCS.Health, 32.0, delta)
 	bar_health_lag.value = LerpHelper.lf(bar_health_lag.value, GameCS.Health, 8.0, delta)
 	label_health.text = str(GameCS.Health) + " / " + str(GameCS.MaxHealth)
+	owie.modulate.a = bar_health_lag.value - bar_health.value
 	
 	label_money.text = str(GameCS.Money)
 	card_tick.global_position.y = LerpHelper.lf(card_tick.global_position.y, card_cooldowns[card_selected].global_position.y, 32.0, delta)

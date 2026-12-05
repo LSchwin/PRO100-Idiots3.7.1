@@ -22,6 +22,14 @@ public partial class BullRushAction : Action
         explosion.team = ETeam.Player;
         collideDetect = GetNode<Area2D>("CollideDetect");
         explosion.SetDamage(ExplosionDamage);
+        // Animation
+        AnimatedSprite2D sprite = GetNode<AnimatedSprite2D>("Sprite");
+        sprite.Modulate = new Color(1, 1, 1, 0);
+        Tween tween = CreateTween();
+        tween.TweenProperty(sprite, "modulate:a", 0.7f, 0.5f);
+        tween.TweenProperty(sprite, "modulate:a", 0.0f, 0.5f);
+        Tween tweenRot = CreateTween();
+        tweenRot.TweenProperty(sprite, "rotation_degrees", 360, 1.0f);
     }
     public override void _PhysicsProcess(double delta)
     {

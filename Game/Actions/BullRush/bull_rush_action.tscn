@@ -3,6 +3,99 @@
 [ext_resource type="PackedScene" uid="uid://b0o45l0g3oulp" path="res://Game/Actions/_Base/action.tscn" id="1_nwya4"]
 [ext_resource type="Script" uid="uid://b4vx7de7dvidh" path="res://Game/Actions/BullRush/BullRushAction.cs" id="2_hx4ft"]
 [ext_resource type="PackedScene" uid="uid://vvqotoj4crx" path="res://Game/Actions/Explosion/explosion.tscn" id="3_7jdsn"]
+[ext_resource type="Texture2D" uid="uid://tdj4u1ny67mc" path="res://Game/Actions/BullRush/bull_rush.png" id="3_msmsj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcn55"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0ku5"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovcai"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icmth"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7wcg"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rs3if"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqgg3"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jxy3"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e5ona"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eikst"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2e0h"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf6b0"]
+atlas = ExtResource("3_msmsj")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g63fy"]
+animations = [{
+"frames": [{
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_bcn55")
+}, {
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_j0ku5")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_ovcai")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_icmth")
+}, {
+"duration": 0.6,
+"texture": SubResource("AtlasTexture_c7wcg")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_rs3if")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_cqgg3")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_5jxy3")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_e5ona")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_eikst")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_r2e0h")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_xf6b0")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7jdsn"]
 size = Vector2(8, 20)
@@ -12,11 +105,17 @@ script = ExtResource("2_hx4ft")
 ExplosionDamage = 5
 ChargeUpTime = 1.0
 
-[node name="Explosion" parent="." index="2" unique_id=1025920924 instance=ExtResource("3_7jdsn")]
+[node name="Sprite" type="AnimatedSprite2D" parent="." index="0" unique_id=1708607387]
+sprite_frames = SubResource("SpriteFrames_g63fy")
+autoplay = "default"
+frame = 11
+frame_progress = 1.0
+
+[node name="Explosion" parent="." index="3" unique_id=1025920924 instance=ExtResource("3_7jdsn")]
 Lifespan = 0.9
 ExplosionSize = 75.0
 
-[node name="CollideDetect" type="Area2D" parent="." index="3" unique_id=1712828935]
+[node name="CollideDetect" type="Area2D" parent="." index="4" unique_id=1712828935]
 position = Vector2(13, 2)
 collision_layer = 7
 collision_mask = 7
