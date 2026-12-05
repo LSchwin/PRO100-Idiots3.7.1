@@ -29,8 +29,9 @@ public partial class Player : Character
 	private Timer wallJumpTimer;
 	private Timer wallJumpStopTimer;
 	private RayCast2D interactor;
+	private CanvasLayer deckLayer = null;
 
-	private PackedScene knifeSwingScene;
+    private PackedScene knifeSwingScene;
 	private PackedScene throwingCardScene;
 
 	public bool FacingRight = true;
@@ -51,6 +52,7 @@ public partial class Player : Character
 	private float direction;
 	private float sprintDir;
 	private int currentCard = 1;
+	private bool deckOpen = false;
 
     private BriarsAction testBriars;
 	States CurrState = States.Idle;
@@ -111,6 +113,11 @@ public partial class Player : Character
 		ProcessAtk(delta);
 		ProcessAnims(delta);
 		ProcessInteracting();
+
+		if (Input.IsActionJustPressed("toggle_card_menu"))
+		{
+			ToggleDeck();
+		}
 
     }
 
@@ -616,4 +623,23 @@ public partial class Player : Character
 			HoveredInteractable = null;
 		}
     }
+
+	public void ToggleDeck()
+	{
+		if (!deckOpen)
+		{
+			deckOpen = true;
+            PackedScene MenuScene = GD.Load<PackedScene>("uid://bpr258jbccsna");
+			deckLayer = MenuScene.Instantiate<CanvasLayer>();
+			AddChild(deckLayer);
+        }
+		else
+		{
+			if (deckLayer != null)
+			{
+				deckOpen = false;
+				deckLayer.Call("close");
+			}
+		}
+	}
 }
