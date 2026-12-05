@@ -7,7 +7,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("DEBUG_back_to_menu"):
-		Scenes.swap("Main Menu")
+		Scenes.swap("Testing Menu")
 
 
 # Loading scenes
