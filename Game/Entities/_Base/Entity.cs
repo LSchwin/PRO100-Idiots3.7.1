@@ -1,8 +1,12 @@
 using Godot;
+using Godot.Collections;
 using System;
+using System.Linq;
 
 public partial class Entity : CharacterBody2D
 {
+    private Random rand = new();
+
     [Export]
     public ETeam Team { get; set; } = ETeam.None;
 
@@ -33,7 +37,7 @@ public partial class Entity : CharacterBody2D
 
 
     [Export]
-    public int NumDrops
+    public int MaxDrops
     {
         get;
         set
@@ -43,7 +47,17 @@ public partial class Entity : CharacterBody2D
     } = 0;
 
     [Export]
-    Godot.Collections.Array<PackedScene> drops = [];
+    public int NumChips
+    {
+        get;
+        set
+        {
+            field = (value < 0) ? 0 : value;
+        }
+    } = 0;
+
+    [Export]
+    Dictionary<PackedScene, float> drops = [];
     public Timer iTimer;
 
     public override void _Ready()
@@ -89,20 +103,67 @@ public partial class Entity : CharacterBody2D
 
     public virtual void Die()
     {
-        DropItems(NumDrops);
+        DropItems();
         QueueFree();
     }
 
-    protected void DropItems(int count)
+    protected void DropItems()
     {
-        if (count <= 0 || drops.Count <= 0) return;
-        Random rand = new();
-        for (int i = 0; i < count; i++)
+        // Chips
+        if (NumChips != 0)
         {
-            Node2D drop = (Node2D)drops[rand.Next(0, drops.Count)].Instantiate();
-            GetTree().CurrentScene.AddChild(drop);
-            drop.GlobalPosition = GlobalPosition;
-            ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
+            int chipsLeft = NumChips;
+
+            // Add 50 chips
+            while (chipsLeft >= 50)
+            {
+                Node2D drop = (Node2D)GD.Load<PackedScene>("uid://cuvgbnnq7kq8n").Instantiate();
+                GetTree().CurrentScene.AddChild(drop);
+                drop.GlobalPosition = GlobalPosition;
+                ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
+                chipsLeft -= 50;
+            }
+            // Add 25 chips
+            while (chipsLeft >= 25)
+            {
+                Node2D drop = (Node2D)GD.Load<PackedScene>("uid://2ttyobaa1ubn").Instantiate();
+                GetTree().CurrentScene.AddChild(drop);
+                drop.GlobalPosition = GlobalPosition;
+                ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
+                chipsLeft -= 25;
+            }
+            // Add 5 chips
+            while (chipsLeft >= 5)
+            {
+                Node2D drop = (Node2D)GD.Load<PackedScene>("uid://c4me1a5lsyooq").Instantiate();
+                GetTree().CurrentScene.AddChild(drop);
+                drop.GlobalPosition = GlobalPosition;
+                ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
+                chipsLeft -= 5;
+            }
+            // Add 1 chips
+            while (chipsLeft >= 1)
+            {
+                Node2D drop = (Node2D) GD.Load<PackedScene>("uid://c1rkstxtmg15w").Instantiate();
+                GetTree().CurrentScene.AddChild(drop);
+                drop.GlobalPosition = GlobalPosition;
+                ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
+                chipsLeft -= 1;
+            }
+        }
+        // Item drops
+        if (MaxDrops <= 0 || drops.Count <= 0) return;
+        int dropped = 0;
+        for (int i = 0; i < drops.Count; i++)
+        {
+            if (rand.NextDouble() < drops.ElementAt(i).Value)
+            {
+                Node2D drop = (Node2D) drops.ElementAt(i).Key.Instantiate();
+                GetTree().CurrentScene.AddChild(drop);
+                drop.GlobalPosition = GlobalPosition;
+                ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
+                if (++dropped == MaxDrops) return;
+            }
         }
     }
 
@@ -111,11 +172,11 @@ public partial class Entity : CharacterBody2D
     /// </summary>
     /// <param name="item">The item to add to the drop pool</param>
     /// <returns>if the item was added to the drop pool</returns>
-    public bool AddItemToDrops(PackedScene item)
+    public bool AddItemToDrops(PackedScene item, float chance)
     {
-        if (!drops.Contains(item))
+        if (!drops.ContainsKey(item))
         {
-            drops.Add(item);
+            drops.Add(item, chance);
             return true;
         }
         else

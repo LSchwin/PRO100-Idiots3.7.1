@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://kjgmkdk472an" path="res://Game/Entities/Enemy/_Base/enemy.tscn" id="1_ttnvc"]
 [ext_resource type="Script" uid="uid://dt65it8ws2cue" path="res://Game/Entities/Enemy/Chamberlain/Chamberlain.cs" id="2_j46jg"]
 [ext_resource type="Texture2D" uid="uid://ppsrgprlbyp0" path="res://Game/Entities/Enemy/Chamberlain/chamberlain.png" id="2_xl7gt"]
-[ext_resource type="PackedScene" uid="uid://c1rkstxtmg15w" path="res://Game/Entities/Pickup/ChipPickup/chip_pickup.tscn" id="3_j46jg"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j46jg"]
 animations = [{
@@ -39,10 +38,13 @@ SpawnWeight = 0
 StopWhenAttacking = true
 Health = 35
 ITime = 0.25
-NumDrops = 4
-drops = Array[PackedScene]([ExtResource("3_j46jg")])
+MaxDrops = 1
+NumChips = 9
 
-[node name="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
+[node name="Model" parent="." index="0" unique_id=794789529]
+material = null
+
+[node name="AnimatedSprite2D" parent="Model" index="0" unique_id=1749627644]
 sprite_frames = SubResource("SpriteFrames_j46jg")
 
 [node name="Collision" parent="." index="1" unique_id=1544639454]
@@ -54,8 +56,7 @@ visible = false
 [node name="CollisionShape2D" parent="SightArea" index="0" unique_id=850450221]
 shape = SubResource("CircleShape2D_q34li")
 
-[node name="DamageArea" parent="." index="5" unique_id=1713322864 node_paths=PackedStringArray("CharacterOwner")]
-CharacterOwner = NodePath("..")
+[node name="DamageArea" parent="." index="5" unique_id=1713322864]
 Damage = 3
 
 [node name="Collision" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=1236644828]
