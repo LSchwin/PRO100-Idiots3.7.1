@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cla88i1fmo6dl"]
+
+[ext_resource type="PackedScene" uid="uid://bes04ve1kf7ca" path="res://Game/Entities/_Base/entity.tscn" id="1_or8sf"]
+[ext_resource type="Script" uid="uid://bcs1x64rrccwx" path="res://Game/Actions/EncirclingKnives/Knife/Knife.cs" id="2_85hym"]
+[ext_resource type="Texture2D" uid="uid://btu46acf5t71a" path="res://Game/Actions/EncirclingKnives/Knife/Knives.png" id="2_b6786"]
+[ext_resource type="PackedScene" uid="uid://csp1t48um74k3" path="res://Game/DamageArea/damage_area.tscn" id="3_7uijj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bycn3"]
+size = Vector2(11, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7uijj"]
+size = Vector2(11, 20)
+
+[node name="Knife" unique_id=1282068283 instance=ExtResource("1_or8sf")]
+collision_layer = 4
+script = ExtResource("2_85hym")
+Team = 2
+Health = 3
+ITime = 0.5
+
+[node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=868049737]
+texture = ExtResource("2_b6786")
+hframes = 2
+vframes = 3
+
+[node name="Collision" parent="." index="1" unique_id=1544639454]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_bycn3")
+
+[node name="DamageArea" parent="." index="3" unique_id=1713322864 node_paths=PackedStringArray("CharacterOwner") instance=ExtResource("3_7uijj")]
+KnockbackForce = 200.0
+Team = 2
+CharacterOwner = NodePath("..")
+Damage = 1
+NumPierces = -1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=1796302638]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_7uijj")

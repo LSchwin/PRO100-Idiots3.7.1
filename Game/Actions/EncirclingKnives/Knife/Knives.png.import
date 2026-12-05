@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btu46acf5t71a"
-path="res://.godot/imported/Knives.png-f9119dc3fa24f32e499263c004cd913e.ctex"
+path="res://.godot/imported/Knives.png-ac27aaddc303aa65dc4ac455803da8b8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Actions/EncirclingKnives/Knives.png"
-dest_files=["res://.godot/imported/Knives.png-f9119dc3fa24f32e499263c004cd913e.ctex"]
+source_file="res://Game/Actions/EncirclingKnives/Knife/Knives.png"
+dest_files=["res://.godot/imported/Knives.png-ac27aaddc303aa65dc4ac455803da8b8.ctex"]
 
 [params]
 
