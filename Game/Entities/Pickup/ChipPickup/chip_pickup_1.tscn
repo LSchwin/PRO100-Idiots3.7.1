@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c1rkstxtmg15w"]
 
 [ext_resource type="PackedScene" uid="uid://3u5wtbvn312p" path="res://Game/Entities/Pickup/_Base/pickup.tscn" id="1_0ilvu"]
-[ext_resource type="Texture2D" uid="uid://bq2tjqfvbfp66" path="res://Game/Entities/Pickup/ChipPickup/chip.png" id="2_xgawh"]
+[ext_resource type="Texture2D" uid="uid://b5022d7lf84as" path="res://Game/Entities/Pickup/ChipPickup/chip_1.png" id="2_xgawh"]
 [ext_resource type="Script" uid="uid://bryjq1r6oidai" path="res://Game/Entities/Pickup/ChipPickup/chip_sprite.gd" id="3_xgawh"]
 [ext_resource type="Texture2D" uid="uid://dlmtxm4pe8j3i" path="res://Game/Entities/Pickup/ChipPickup/glint.png" id="4_qmv0i"]
 [ext_resource type="Script" uid="uid://bco5ytsagbucw" path="res://Game/Entities/Pickup/ChipPickup/chip_glint.gd" id="5_j5esx"]
@@ -48,14 +48,15 @@ size = Vector2(4, 1)
 [sub_resource type="CircleShape2D" id="CircleShape2D_bmuqh"]
 radius = 3.0
 
-[node name="ChipPickup0" unique_id=1282068283 instance=ExtResource("1_0ilvu")]
+[node name="ChipPickup1_0" unique_id=1282068283 instance=ExtResource("1_0ilvu")]
 Chips = 1
 HealthChange = 0
 LootScore = 1
 
-[node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=2062283797 node_paths=PackedStringArray("character_body")]
+[node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=2062283797 node_paths=PackedStringArray("pickup", "character_body")]
 texture = ExtResource("2_xgawh")
 script = ExtResource("3_xgawh")
+pickup = NodePath("../..")
 character_body = NodePath("../..")
 
 [node name="SpriteGlint" type="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="1" unique_id=1018336984]

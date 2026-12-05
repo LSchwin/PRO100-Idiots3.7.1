@@ -1,12 +1,17 @@
 extends Sprite2D
 
-const CHIP = preload("uid://bq2tjqfvbfp66")
-const CHIP_FLAT = preload("uid://v46e445efr86")
+@export var pickup: CharacterBody2D
+const SPRITES: Dictionary[int, Array] = {
+	 1: [preload("uid://b5022d7lf84as"),preload("uid://bkglgr5wjd4d5")],
+	 5: [preload("uid://b5022d7lf84as"),preload("uid://bkglgr5wjd4d5")],
+	25: [preload("uid://dk51gvedgb15o"),preload("uid://e1m5o4r0dhdv")],
+	50: [preload("uid://djdeaw52m60wp"),preload("uid://b2pxpbwjs0pu")],
+}
 
 @export var character_body: CharacterBody2D
 
 func _physics_process(_delta: float) -> void:
 	if character_body.is_on_floor():
-		texture = CHIP_FLAT
+		texture = SPRITES.get(pickup.Chips)[1]
 	else:
-		texture = CHIP
+		texture = SPRITES.get(pickup.Chips)[0]

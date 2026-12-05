@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dao10fqgq3kmw" path="res://Game/Actions/BullRush/bull_rush_action.tscn" id="3_lj2qu"]
 [ext_resource type="Texture2D" uid="uid://bfc53tpdw64uh" path="res://Game/Entities/Enemy/SentrySam/sentry_sam.png" id="4_66daw"]
 [ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="5_d2sq8"]
-[ext_resource type="PackedScene" uid="uid://c1rkstxtmg15w" path="res://Game/Entities/Pickup/ChipPickup/chip_pickup.tscn" id="6_lj2qu"]
+[ext_resource type="PackedScene" uid="uid://c1rkstxtmg15w" path="res://Game/Entities/Pickup/ChipPickup/chip_pickup_1.tscn" id="6_lj2qu"]
 [ext_resource type="PackedScene" uid="uid://b0eji0dga2jjx" path="res://Game/Entities/Pickup/HealthPickup/health_pickup.tscn" id="7_66daw"]
 
 [sub_resource type="Resource" id="Resource_66daw"]

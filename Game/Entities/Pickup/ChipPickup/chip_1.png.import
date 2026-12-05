@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://v46e445efr86"
-path="res://.godot/imported/chip_flat.png-facfe85f429eaff9cdee3061d0139254.ctex"
+uid="uid://b5022d7lf84as"
+path="res://.godot/imported/chip_1.png-08ff2a9193ea6d94cf48983f0ae46584.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game/Entities/Pickup/ChipPickup/chip_flat.png"
-dest_files=["res://.godot/imported/chip_flat.png-facfe85f429eaff9cdee3061d0139254.ctex"]
+source_file="res://Game/Entities/Pickup/ChipPickup/chip_1.png"
+dest_files=["res://.godot/imported/chip_1.png-08ff2a9193ea6d94cf48983f0ae46584.ctex"]
 
 [params]
 
