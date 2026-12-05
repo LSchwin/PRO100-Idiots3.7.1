@@ -5,7 +5,7 @@ using System.Linq;
 
 public partial class Entity : CharacterBody2D
 {
-    private Random rand = new();
+    private static Random rand = new();
 
     [Export]
     public ETeam Team { get; set; } = ETeam.None;
@@ -57,7 +57,7 @@ public partial class Entity : CharacterBody2D
     } = 0;
 
     [Export]
-    Dictionary<PackedScene, float> drops = [];
+    Godot.Collections.Dictionary<PackedScene, float> drops = [];
     public Timer iTimer;
 
     public override void _Ready()
@@ -110,47 +110,7 @@ public partial class Entity : CharacterBody2D
     protected void DropItems()
     {
         // Chips
-        if (NumChips != 0)
-        {
-            int chipsLeft = NumChips;
-
-            // Add 50 chips
-            while (chipsLeft >= 50)
-            {
-                Node2D drop = (Node2D)GD.Load<PackedScene>("uid://cuvgbnnq7kq8n").Instantiate();
-                GetTree().CurrentScene.AddChild(drop);
-                drop.GlobalPosition = GlobalPosition;
-                ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
-                chipsLeft -= 50;
-            }
-            // Add 25 chips
-            while (chipsLeft >= 25)
-            {
-                Node2D drop = (Node2D)GD.Load<PackedScene>("uid://2ttyobaa1ubn").Instantiate();
-                GetTree().CurrentScene.AddChild(drop);
-                drop.GlobalPosition = GlobalPosition;
-                ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
-                chipsLeft -= 25;
-            }
-            // Add 5 chips
-            while (chipsLeft >= 5)
-            {
-                Node2D drop = (Node2D)GD.Load<PackedScene>("uid://c4me1a5lsyooq").Instantiate();
-                GetTree().CurrentScene.AddChild(drop);
-                drop.GlobalPosition = GlobalPosition;
-                ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
-                chipsLeft -= 5;
-            }
-            // Add 1 chips
-            while (chipsLeft >= 1)
-            {
-                Node2D drop = (Node2D) GD.Load<PackedScene>("uid://c1rkstxtmg15w").Instantiate();
-                GetTree().CurrentScene.AddChild(drop);
-                drop.GlobalPosition = GlobalPosition;
-                ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
-                chipsLeft -= 1;
-            }
-        }
+        if (NumChips != 0) PopChips(CreateChips(NumChips), GlobalPosition);
         // Item drops
         if (MaxDrops <= 0 || drops.Count <= 0) return;
         int dropped = 0;
@@ -158,7 +118,7 @@ public partial class Entity : CharacterBody2D
         {
             if (rand.NextDouble() < drops.ElementAt(i).Value)
             {
-                Node2D drop = (Node2D) drops.ElementAt(i).Key.Instantiate();
+                Node2D drop = (Node2D)drops.ElementAt(i).Key.Instantiate();
                 GetTree().CurrentScene.AddChild(drop);
                 drop.GlobalPosition = GlobalPosition;
                 ((Pickup)drop)?.Velocity = new(rand.Next(250) - 125, -250);
@@ -182,6 +142,62 @@ public partial class Entity : CharacterBody2D
         else
         {
             return false;
+        }
+    }
+
+    public static List<Node2D> CreateChips(int value)
+    {
+        List<Node2D> chips = [];
+        while (value >= 50)
+        {
+            Node2D chip = (Node2D)GD.Load<PackedScene>("uid://cuvgbnnq7kq8n").Instantiate();
+            chips.Add(chip);
+            value -= 50;
+        }
+        // Add 25 chips
+        while (value >= 25)
+        {
+            Node2D chip = (Node2D)GD.Load<PackedScene>("uid://2ttyobaa1ubn").Instantiate();
+            chips.Add(chip);
+            value -= 25;
+        }
+        // Add 5 chips
+        while (value >= 5)
+        {
+            Node2D chip = (Node2D)GD.Load<PackedScene>("uid://c4me1a5lsyooq").Instantiate();
+            chips.Add(chip);
+            value -= 5;
+        }
+        // Add 1 chips
+        while (value >= 1)
+        {
+            Node2D chip = (Node2D)GD.Load<PackedScene>("uid://c1rkstxtmg15w").Instantiate();
+            chips.Add(chip);
+            value -= 1;
+        }
+        return chips;
+    }
+
+    /// <summary>
+    /// Pops and spawns chips from a given list at a given position.
+    /// Pass a global position, otherwise things might get quirky. (I think.)
+    /// </summary>
+    /// <param name="chips">The list of chips (Node2Ds) to pop</param>
+    /// <param name="spawnPosition">The (global) position to pop the chips from</param>
+    public static void PopChips(List<Node2D> chips, Vector2 spawnPosition = default)
+    {
+        Node scene = (Engine.GetMainLoop() is SceneTree) ? ((SceneTree)Engine.GetMainLoop()).CurrentScene : null;
+        if (scene is null)
+        {
+            GD.PrintErr("The scene is not real.\nWhat");
+            return;
+        }
+
+        foreach (Node2D chip in chips)
+        {
+            ((Pickup)chip)?.Velocity = new(rand.Next(250) - 125, -250);
+            chip.GlobalPosition = spawnPosition;
+            scene.AddChild(chip);
         }
     }
 

@@ -23,6 +23,10 @@ public partial class Artillerist : Enemy
     }
     protected override void ProcessMovement(double delta)
     {
+        if (IsTakingKb)
+        {
+            State = EEnemyState.Knockback;
+        }
         switch (State)
         {
             case EEnemyState.Idle:
@@ -66,6 +70,8 @@ public partial class Artillerist : Enemy
                 }
                 break;
             case EEnemyState.Attack:
+                break;
+            case EEnemyState.Knockback:
                 break;
             case EEnemyState.Death:
                 break;

@@ -17,11 +17,14 @@ public partial class NifeNeal : Enemy
 
     protected override void ProcessMovement(double delta)
     {
+        if (IsTakingKb)
+        {
+            State = EEnemyState.Knockback;
+        }
         switch (State)
         {
             case EEnemyState.Idle:
             case EEnemyState.Wander:
-                Velocity = Velocity.Normalized() * chaseSpeed;
                 foreach (Node2D body in WallBumpArea.GetOverlappingBodies())
                 {
                     if (body is TileMapLayer)
@@ -33,9 +36,11 @@ public partial class NifeNeal : Enemy
                 break;
             case EEnemyState.Chase:
                 if (target is null) break;
-                Velocity = (new Vector2(GlobalPosition.DirectionTo(target.GlobalPosition).X, 0.0f)) * chaseSpeed;
+                Velocity = (new Vector2(GlobalPosition.DirectionTo(target.GlobalPosition).X * chaseSpeed, Velocity.Y));
                 break;
             case EEnemyState.Attack:
+                break;
+            case EEnemyState.Knockback:
                 break;
             case EEnemyState.Death:
                 break;

@@ -109,6 +109,10 @@ public partial class Enemy : Character
 
     protected virtual void ProcessMovement(double delta)
     {
+        if (IsTakingKb)
+        {
+            State = EEnemyState.Knockback;
+        }
         switch (State)
         {
             case EEnemyState.Idle:
@@ -118,6 +122,8 @@ public partial class Enemy : Character
             case EEnemyState.Chase:
                 break;
             case EEnemyState.Attack:
+                break;
+            case EEnemyState.Knockback:
                 break;
             case EEnemyState.Death:
                 break;
@@ -145,6 +151,8 @@ public partial class Enemy : Character
     {
         if (body is Player && State != EEnemyState.Idle)
         {
+            if (!body.IsInsideTree()) return;
+
             TransitionToState(EEnemyState.Wander);
             IdleTimer.Start();
         }

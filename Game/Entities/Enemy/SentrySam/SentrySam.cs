@@ -20,6 +20,10 @@ public partial class SentrySam : Enemy
     }
     protected override void ProcessMovement(double delta)
     {
+        if (IsTakingKb)
+        {
+            State = EEnemyState.Knockback;
+        }
         switch (State)
         {
             case EEnemyState.Idle:
@@ -38,6 +42,8 @@ public partial class SentrySam : Enemy
                 }
                 break;
             case EEnemyState.Attack:
+                break;
+            case EEnemyState.Knockback:
                 break;
             case EEnemyState.Death:
                 break;
