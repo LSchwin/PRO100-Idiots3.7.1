@@ -54,16 +54,19 @@ public partial class Entity : CharacterBody2D
             iTimer.WaitTime = ITime;
             iTimer.Timeout += () => MakeNotInvincible();
         }
+        model = GetNode<CanvasGroup>("Model");
     }
 
     public override void _Process(double delta)
     {
         MoveAndSlide();
+        ProcessMaterial((float)delta);
     }
 
     /// <returns>True if the entity dies due to taking damage, false otherwise</returns>
     public virtual bool TakeDamage(int damage)
     {
+        flash = 1.0f;
         if (canDamage)
         {
             if (ITime > 0.05)
@@ -118,5 +121,14 @@ public partial class Entity : CharacterBody2D
         {
             return false;
         }
+    }
+
+
+    protected CanvasGroup model;
+    protected float flash = 0.0f;
+    protected void ProcessMaterial(float delta)
+    {
+        model.SetInstanceShaderParameter("flash", flash);
+        flash = LerpHelperCS.Lerp(flash, 0.0f, 8.0f, delta);
     }
 }

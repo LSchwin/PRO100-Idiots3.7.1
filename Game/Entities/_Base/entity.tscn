@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://bes04ve1kf7ca"]
 
 [ext_resource type="Script" uid="uid://dy7uycee5w25d" path="res://Game/Entities/_Base/Entity.cs" id="1_5l82k"]
+[ext_resource type="Shader" uid="uid://c1cxd6ojtn1o8" path="res://Assets/Shaders/entity.gdshader" id="2_423tj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qi3tb"]
+shader = ExtResource("2_423tj")
 
 [node name="Entity" type="CharacterBody2D" unique_id=1282068283]
 collision_layer = 0
@@ -8,6 +12,8 @@ collision_mask = 4
 script = ExtResource("1_5l82k")
 
 [node name="Model" type="CanvasGroup" parent="." unique_id=794789529]
+material = SubResource("ShaderMaterial_qi3tb")
+instance_shader_parameters/flash = 0.0
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1544639454]
 

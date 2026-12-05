@@ -101,7 +101,7 @@ public partial class Player : Character
 
     public override void _Process(double delta)
     {
-        MoveAndSlide();
+		base._Process(delta);
     }
 
 	public override void _PhysicsProcess(double delta)
@@ -552,6 +552,7 @@ public partial class Player : Character
             GD.Print($"ow ({GameCS.Instance.Health})");
 			EmitSignal(SignalName.GetHit);
 			WorldCameraCS.AddShake();
+			flash = 1.0f;
 		}
         return GameCS.Instance.Health == 0;
     }
