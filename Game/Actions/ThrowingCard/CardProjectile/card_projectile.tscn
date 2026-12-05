@@ -29,6 +29,7 @@ MoveSpeed = 500
 sprite_frames = SubResource("SpriteFrames_vpv7x")
 
 [node name="DamageArea" parent="." index="1" unique_id=1713322864]
+KnockbackForce = 250.0
 Damage = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=302365528]

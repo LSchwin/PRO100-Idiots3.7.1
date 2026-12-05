@@ -9,6 +9,8 @@ public partial class Projectile : CharacterBody2D
     public bool CanDespawn = true;
     [Export]
     public float Duration = 1.0f;
+    [Export]
+    public Character CharacterOwner;
 
     public Direction Direction;
     private Timer lifespan; 
@@ -22,6 +24,7 @@ public partial class Projectile : CharacterBody2D
         base._Ready();
         lifespan = GetNode<Timer>("Lifespan");
         damageArea = GetNode<DamageArea>("DamageArea");
+        damageArea.CharacterOwner = this.CharacterOwner;
         damageArea.Team = Team;
         damageArea.Hit += Damage;
         damageArea.Collide += Collide;

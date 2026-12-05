@@ -38,6 +38,7 @@ public partial class ProjectileAction : Action
             ProjectileInst.Direction = direction;
             ProjectileInst.Position = GlobalPosition;
             ProjectileInst.Team = Team;
+            ProjectileInst.CharacterOwner = (Character)entityOwner;
             AddChild(ProjectileInst);
         }
     }
