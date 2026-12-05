@@ -2,6 +2,7 @@ using Godot;
 using Godot.Collections;
 using System;
 using System.Linq;
+using System.Collections.Generic;
 
 public partial class Entity : CharacterBody2D
 {
