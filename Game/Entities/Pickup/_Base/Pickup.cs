@@ -4,6 +4,8 @@ using System.Threading.Tasks;
 
 public partial class Pickup : WorldObject
 {
+    public enum Type { Misc, Chip, Card, Healing }
+    [Export] public Type PickupType = Type.Misc;
     [Export] public int Chips { get; private set; } = 0;
     [Export] public CardResource Card { get; set; }
     [Export] public int HealthChange { get; private set; } = 0;

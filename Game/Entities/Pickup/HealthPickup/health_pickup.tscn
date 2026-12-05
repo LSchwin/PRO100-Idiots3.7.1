@@ -10,6 +10,7 @@ size = Vector2(22, 10)
 radius = 12.0
 
 [node name="HealthPickup0" unique_id=1282068283 instance=ExtResource("1_b14oi")]
+PickupType = 3
 HealthChange = 25
 
 [node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1957876901]

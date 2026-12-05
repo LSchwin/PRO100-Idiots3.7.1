@@ -26,42 +26,64 @@ position = Vector2(147, 527)
 position = Vector2(687, 527)
 
 [node name="ChipPickup0" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=1282068283 instance=ExtResource("2_qc10h")]
-position = Vector2(524, 110)
+position = Vector2(524, 58)
+NumDrops = null
+drops = Array[PackedScene]([])
 
 [node name="ChipPickup1" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="1" unique_id=589474221 instance=ExtResource("2_qc10h")]
-position = Vector2(535, 98)
+position = Vector2(524, 63)
 Chips = 25
+NumDrops = null
+drops = Array[PackedScene]([])
 
 [node name="ChipPickup2" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="2" unique_id=1727754591 instance=ExtResource("2_qc10h")]
-position = Vector2(557, 102)
+position = Vector2(524, 69)
 Chips = 25
+NumDrops = null
+drops = Array[PackedScene]([])
 
 [node name="ChipPickup3" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="3" unique_id=1658383919 instance=ExtResource("2_qc10h")]
-position = Vector2(553, 84)
+position = Vector2(524, 75)
 Chips = 25
+NumDrops = null
+drops = Array[PackedScene]([])
 
 [node name="ChipPickup4" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="4" unique_id=542210116 instance=ExtResource("2_qc10h")]
-position = Vector2(514, 81)
+position = Vector2(524, 81)
 Chips = 5
+NumDrops = null
+drops = Array[PackedScene]([])
 
 [node name="ChipPickup5" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="5" unique_id=1156474770 instance=ExtResource("2_qc10h")]
-position = Vector2(541, 82)
+position = Vector2(524, 99)
+NumDrops = null
+drops = Array[PackedScene]([])
 
 [node name="ChipPickup6" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="6" unique_id=1968144020 instance=ExtResource("2_qc10h")]
-position = Vector2(512, 100)
+position = Vector2(524, 105)
 Chips = 5
+NumDrops = null
+drops = Array[PackedScene]([])
 
 [node name="ChipPickup7" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="7" unique_id=1687794127 instance=ExtResource("2_qc10h")]
-position = Vector2(528, 89)
+position = Vector2(524, 87)
 Chips = 5
+NumDrops = null
+drops = Array[PackedScene]([])
 
 [node name="ChipPickup8" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="8" unique_id=1351033198 instance=ExtResource("2_qc10h")]
-position = Vector2(501, 88)
+position = Vector2(524, 46)
+NumDrops = null
+drops = Array[PackedScene]([])
 
 [node name="ChipPickup9" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="9" unique_id=905161992 instance=ExtResource("2_qc10h")]
-position = Vector2(510, 75)
+position = Vector2(524, 52)
 Chips = 25
+NumDrops = null
+drops = Array[PackedScene]([])
 
 [node name="ChipPickup10" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="10" unique_id=389118412 instance=ExtResource("2_qc10h")]
-position = Vector2(536, 71)
+position = Vector2(524, 93)
 Chips = 50
+NumDrops = null
+drops = Array[PackedScene]([])
