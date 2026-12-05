@@ -8,6 +8,8 @@ public partial class GameCS : Node
 {
     public static GameCS Instance { get; private set; }
 
+    public Dictionary<string, CardResource> cards = new Dictionary<string, CardResource>();
+
     public Player Player;
     public GDArray deck = new GDArray();
     public GDArray hand = new GDArray();
@@ -39,17 +41,48 @@ public partial class GameCS : Node
     public override void _Ready()
     {
         Instance = this;
-        var passive = GD.Load<CardResource>("uid://d1hdj7c0phhqv");
-        var active = GD.Load<CardResource>("uid://cibfkthvglfax");
-        var firework = GD.Load<CardResource>("uid://kxen5jasll2d");
-        var bullRush = GD.Load<CardResource>("uid://csw812i0ufjnr");
-        var briars = GD.Load<CardResource>("uid://r3fpqxgdni51");
+        cards = FetchCards();
+        var firework = cards["Firework"];
+        var bullRush = cards["Bull Rush"];
+        var briars = cards["Briars"];
 
         AddToDeck(firework);
         MoveToHand(firework);
         AddToDeck(bullRush);
         MoveToHand(bullRush);
-        //AddToDeck(briars);
+        AddToDeck(briars);
+    }
+
+    public static Dictionary<string, CardResource> FetchCards()
+    {
+        var dict = new Dictionary<string, CardResource>();
+        string activesPath = "res://Game/Cards/Actives/";
+        string passivesPath = "res://Game/Cards/Passives/";
+        foreach (var file in ResourceLoader.ListDirectory(activesPath))
+        {
+            var resource = GD.Load<CardResource>(activesPath + file);
+            if (resource != null)
+            {
+                dict.Add(resource.Name, resource);
+            }
+        }
+        foreach (var file in ResourceLoader.ListDirectory(passivesPath))
+        {
+            var resource = GD.Load<CardResource>(passivesPath + file);
+            if (resource != null)
+            {
+                dict.Add(resource.Name, resource);
+            }
+        }
+        foreach (var card in dict)
+        {
+            GD.Print(card);
+        }
+        return dict;
+    }
+    public Dictionary<string, CardResource> GetAllCards()
+    {
+        return cards;
     }
 
     public static GDArray GetDeck()

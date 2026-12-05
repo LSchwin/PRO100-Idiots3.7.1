@@ -9,6 +9,7 @@ script = ExtResource("1_agpvw")
 Action = ExtResource("1_yn7r4")
 Name = "Firework"
 Description = "Throw a small firework that explodes on impact."
+Type = 2
 Texture = ExtResource("2_3kfj7")
 BaseCooldown = 1.0
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"
