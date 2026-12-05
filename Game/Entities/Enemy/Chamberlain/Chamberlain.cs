@@ -21,6 +21,10 @@ public partial class Chamberlain : Enemy
 
     protected override void ProcessMovement(double delta)
     {
+        if (IsTakingKb)
+        {
+            State = EEnemyState.Knockback;
+        }
         switch (State)
         {
             case EEnemyState.Idle:
@@ -41,6 +45,8 @@ public partial class Chamberlain : Enemy
             case EEnemyState.Attack:
                 break;
             case EEnemyState.Death:
+                break;
+            case EEnemyState.Knockback:
                 break;
         }
         Velocity += new Vector2(0.0f, 2400.0f) * new Vector2((float)delta, (float)delta);
@@ -76,6 +82,7 @@ public partial class Chamberlain : Enemy
         Direction dir = (targetDir.Normalized().Dot(Vector2.Up) >= 0.5) ? Direction.Up : (targetDir.X < 0) ? Direction.Left : Direction.Right;
         KnifeSwing meleeInst = meleeScene.Instantiate<KnifeSwing>();
         meleeInst.Team = ETeam.Enemy;
+        meleeInst.entityOwner = this;
         meleeInst.Scale = new Vector2(1.2f, 1.2f);
         AddChild(meleeInst);
         meleeInst.Attack(dir);

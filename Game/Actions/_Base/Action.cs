@@ -33,6 +33,7 @@ public partial class Action : Node2D
         if (FindChild("DamageArea") != null)
         {
             GetNode<DamageArea>("DamageArea").Team = this.Team;
+            GetNode<DamageArea>("DamageArea").CharacterOwner = (Character)entityOwner;
         }
         if (FindChild("Sprite") != null)
         {

@@ -7,6 +7,7 @@ public enum EEnemyState
     Wander,
     Chase,
     Attack,
-    Death
+    Death,
+    Knockback
 
 }

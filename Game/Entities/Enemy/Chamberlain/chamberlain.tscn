@@ -54,7 +54,8 @@ visible = false
 [node name="CollisionShape2D" parent="SightArea" index="0" unique_id=850450221]
 shape = SubResource("CircleShape2D_q34li")
 
-[node name="DamageArea" parent="." index="5" unique_id=1713322864]
+[node name="DamageArea" parent="." index="5" unique_id=1713322864 node_paths=PackedStringArray("CharacterOwner")]
+CharacterOwner = NodePath("..")
 Damage = 3
 
 [node name="Collision" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=1236644828]

@@ -65,6 +65,7 @@ public partial class Player : Character
 		Fall,
 		WallCling,
 		WallJump,
+		Knockback,
 	}
 
 	public override void _Ready()
@@ -105,7 +106,8 @@ public partial class Player : Character
 
 	public override void _PhysicsProcess(double delta)
 	{
-		ProcessMovement(delta);
+        base._PhysicsProcess(delta);
+        ProcessMovement(delta);
 		ProcessAtk(delta);
 		ProcessAnims(delta);
 		ProcessInteracting();
@@ -182,7 +184,11 @@ public partial class Player : Character
 
         NewVelocity = ProcessJump(delta, NewVelocity);
         NewVelocity = ProcessWallCling(delta, NewVelocity);
-        
+
+		if (IsTakingKb)
+		{
+			CurrState = States.Knockback;
+		}
 
         switch (CurrState)
 		{
@@ -210,6 +216,7 @@ public partial class Player : Character
 				NewVelocity.Y = NewVelocity.Y / 1.25f;
 				break;
 			case States.WallJump:
+			case States.Knockback:
                 break;
 
             default:
@@ -459,6 +466,7 @@ public partial class Player : Character
 		sprite.Animation = "melee_attack";
         KnifeSwing SwingInst = knifeSwingScene.Instantiate<KnifeSwing>();
 		SwingInst.Team = ETeam.Player;
+		SwingInst.entityOwner = this;
 		AddChild(SwingInst);
         SwingInst.Attack(direction);
 
@@ -472,6 +480,7 @@ public partial class Player : Character
         canThrow = false;
         ThrowingCard throwingCardInst = throwingCardScene.Instantiate<ThrowingCard>();
 		throwingCardInst.Team = ETeam.Player;
+		throwingCardInst.entityOwner = this;
         AddChild(throwingCardInst);
         throwingCardInst.Attack(direction);
 

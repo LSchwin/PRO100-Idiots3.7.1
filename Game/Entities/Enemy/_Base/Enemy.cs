@@ -71,6 +71,7 @@ public partial class Enemy : Character
     }
     public override void _PhysicsProcess(double delta)
     {
+        base._PhysicsProcess(delta);
         stateText.Text = "State: " + State;
         hpText.Text = "HP: " + Health;
         velocityText.Text = $"Velocity: ({Velocity.X}, {Velocity.Y})";

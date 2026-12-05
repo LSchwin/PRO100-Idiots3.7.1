@@ -4,13 +4,14 @@ using System;
 
 public partial class DamageArea : Area2D
 {
-    public override void _Ready()
-    {
-        Area2D area = GetNode<Area2D>(".");
-    }
-
+    [Export]
+    public float KnockbackForce = 500.0f;
+    [Export]
+    public float KnockbackDurration = 0.2f;
     [Export]
     public ETeam Team { get; set; } = ETeam.None;
+    [Export]
+    public Character CharacterOwner;
 
 
     [Export]
@@ -33,6 +34,11 @@ public partial class DamageArea : Area2D
         }
     }
 
+    public override void _Ready()
+    {
+        Area2D area = GetNode<Area2D>(".");
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         Node2DArray bodies = GetOverlappingBodies();
@@ -48,20 +54,39 @@ public partial class DamageArea : Area2D
             if (entity is null) continue;
             if (Team == ETeam.None || Team != entity.Team)
             {
-                // Damage colliding entity if not on same team
-                EmitSignal(SignalName.Hit);
-                NumPierces = (NumPierces <= 0) ? NumPierces : NumPierces - 1;
-                if (entity.TakeDamage(Damage))
-                {
-                    entity.Die();
-                }
-                if (NumPierces == 0)
-                {
-                    QueueFree();
-                }
+                DealDamage(entity);
             }
         }
 
+    }
+
+    private void DealDamage(Entity entity)
+    {
+        // Damage colliding entity if not on same team
+        EmitSignal(SignalName.Hit);
+        if(entity is Character)
+        {
+            DealKnockback((Character)entity);
+        }
+        NumPierces = (NumPierces <= 0) ? NumPierces : NumPierces - 1;
+        if (entity.TakeDamage(Damage))
+        {
+            entity.Die();
+        }
+        if (NumPierces == 0)
+        {
+            QueueFree();
+        }
+    }
+
+    private void DealKnockback(Character character)
+    {
+        if (CharacterOwner != null)
+        {
+            Vector2 knockbackDir = (character.GlobalPosition - CharacterOwner.GlobalPosition).Normalized();
+            character.ApplyKnockback(knockbackDir, KnockbackForce, KnockbackDurration);
+            //GD.Print(knockbackDir);
+        }
     }
 
     [Signal]

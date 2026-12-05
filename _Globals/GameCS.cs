@@ -49,7 +49,7 @@ public partial class GameCS : Node
         MoveToHand(firework);
         AddToDeck(bullRush);
         MoveToHand(bullRush);
-        AddToDeck(briars);
+        //AddToDeck(briars);
     }
 
     public static GDArray GetDeck()
