@@ -39,7 +39,10 @@ func open() -> void:
 	await spawn_cards(GameCS.deck, GameCS.hand)
 	select_row()
 
+var closing := false
 func close() -> void:
+	if closing: return
+	closing = true
 	if fade_tween: fade_tween.kill()
 	fade_tween = create_tween()
 	fade_tween.tween_property($CanvasGroup, "self_modulate:a", 0.0, 0.333)
