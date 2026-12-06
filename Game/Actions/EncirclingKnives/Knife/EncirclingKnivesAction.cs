@@ -35,6 +35,7 @@ public partial class EncirclingKnivesAction : PassiveAction
                 currKnife.GlobalPosition = GlobalPosition;
                 float knifeOffset = i;
                 currKnife.GlobalPosition += new Vector2((float)Math.Cos(theta + (knifeOffset)), (float)Math.Sin(theta + knifeOffset)) * Distance;
+                currKnife.Rotation = new Vector2((float)Math.Cos(theta + (knifeOffset)), (float)Math.Sin(theta + knifeOffset)).Angle();
             }
         }
         if(knives.GetChildCount() == 0 && !respawning)

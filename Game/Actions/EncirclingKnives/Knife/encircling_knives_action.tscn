@@ -6,7 +6,7 @@
 [node name="EncirclingKnivesAction" unique_id=1376775862 instance=ExtResource("1_1aduk")]
 script = ExtResource("2_x0gq7")
 Distance = 75.0
-SpeedMult = 3.0
+SpeedMult = 2.5
 RespawnTime = 0.5
 Team = 1
 
