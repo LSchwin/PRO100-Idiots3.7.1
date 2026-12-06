@@ -52,7 +52,7 @@ public partial class Player : Character
 	private float direction;
 	private float sprintDir;
 	private int currentCard = 1;
-	private bool deckOpen = false;
+	private bool inUI = false;
 
     private BriarsAction testBriars;
 	States CurrState = States.Idle;
@@ -106,6 +106,11 @@ public partial class Player : Character
         if (Dead) return;
 
         base._Process(delta);
+
+		if (IsInstanceValid(deckLayer) || SelectorCS.IsActive())
+			inUI = true;
+		else
+			inUI = false;
     }
 
 	public override void _PhysicsProcess(double delta)
@@ -146,7 +151,10 @@ public partial class Player : Character
             return;
         }
 
-        direction = Input.GetAxis("left", "right");
+		if (!inUI)
+			direction = Input.GetAxis("left", "right");
+		else
+			direction = 0.0f;
 		if(direction != 0)
 			sprintDir = direction;
 
@@ -162,10 +170,10 @@ public partial class Player : Character
 			else
 				CurrState = States.Walk;
         }
-        if (Input.IsActionJustPressed("dash") && canDash)
+        if ((Input.IsActionJustPressed("dash") && canDash) && !inUI)
             Dash();
 
-        if (Input.IsActionJustReleased("dash") && isSprinting)
+        if ((Input.IsActionJustReleased("dash") && isSprinting) || inUI)
             isSprinting = false;
 
         if (Velocity.X > 0)
@@ -255,6 +263,8 @@ public partial class Player : Character
 		{
 			NewVelocity.Y += Gravity * d;
 		}
+
+		if (inUI) return NewVelocity;
 
 		// Coyote time
 		if (!canJump && IsOnFloor())
@@ -373,6 +383,8 @@ public partial class Player : Character
     public delegate void CardSelectedEventHandler(CardResource card);
     private async Task ProcessAtk(double delta)
 	{
+		if (inUI) return;
+
         Direction AtkDir = GetPlayerDirection();
 
         if (Input.IsActionJustPressed("knife_attack") && canAttack)
@@ -632,20 +644,15 @@ public partial class Player : Character
 
 	public void ToggleDeck()
 	{
-		if (!deckOpen)
+		if (!IsInstanceValid(deckLayer))
 		{
-			deckOpen = true;
             PackedScene MenuScene = GD.Load<PackedScene>("uid://bpr258jbccsna");
 			deckLayer = MenuScene.Instantiate<CanvasLayer>();
 			AddChild(deckLayer);
         }
 		else
 		{
-			if (deckLayer != null)
-			{
-				deckOpen = false;
-				deckLayer.Call("close");
-			}
+			deckLayer.Call("close");
 		}
 	}
 }

@@ -19,6 +19,9 @@ func _process(delta: float) -> void:
 func _process_selecting(delta: float) -> void:
 	var prev := current
 	var current_button: Variant = buttons[current]
+	if !current_button:
+		buttons = []
+		return
 	var target_position: Vector2 = current_button.get_selector_placement()
 	sprite.global_position = LerpHelper.lv2(sprite.global_position, target_position, 24.0, delta)
 	

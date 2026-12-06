@@ -19,23 +19,26 @@ func _process(delta: float) -> void:
 	deck_anchor.position.y = LerpHelper.lf(deck_anchor.position.y, -current_row * 32.0, 16.0, delta)
 	
 	if selected_card: return
-	if Input.is_action_just_pressed("menu_up"):
-		var row := current_row - 1
-		if row < 0:
-			row = deck_buttons.size()-1
-		select_row(row)
-	elif Input.is_action_just_pressed("menu_down"):
-		var row := current_row + 1
-		if row >= deck_buttons.size():
-			row = 0
-		select_row(row)
+	if deck_buttons.size() > 1:
+		if Input.is_action_just_pressed("menu_up"):
+			var row := current_row - 1
+			if row < 0:
+				row = deck_buttons.size()-1
+			select_row(row)
+		elif Input.is_action_just_pressed("menu_down"):
+			var row := current_row + 1
+			if row >= deck_buttons.size():
+				row = 0
+			select_row(row)
 
 
 var fade_tween: Tween
 func open() -> void:
 	if fade_tween: fade_tween.kill()
 	fade_tween = create_tween()
-	fade_tween.tween_property($CanvasGroup, "self_modulate:a", 1.0, 0.333)
+	fade_tween.tween_property($CanvasGroup, "self_modulate:a", 1.0, 0.15)
+	fade_tween.parallel().tween_property($CanvasGroup/Top, "position:y", 0, 0.15).from(-64)
+	fade_tween.parallel().tween_property($CanvasGroup/Bottom, "position:y", 324.0, 0.15).from(368+108)
 	await spawn_cards(GameCS.deck, GameCS.hand)
 	select_row()
 
@@ -49,7 +52,9 @@ func close() -> void:
 	Selector.disable()
 	if fade_tween: fade_tween.kill()
 	fade_tween = create_tween()
-	fade_tween.tween_property($CanvasGroup, "self_modulate:a", 0.0, 0.333)
+	fade_tween.tween_property($CanvasGroup, "self_modulate:a", 0.0, 0.15)
+	fade_tween.parallel().tween_property($CanvasGroup/Top, "position:y", -64, 0.15)
+	fade_tween.parallel().tween_property($CanvasGroup/Bottom, "position:y", 324.0+108, 0.15)
 	await fade_tween.finished
 	queue_free()
 

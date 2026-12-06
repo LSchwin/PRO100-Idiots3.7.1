@@ -1,7 +1,9 @@
 shader_type canvas_item;
 
-uniform sampler2D SCREEN_TEXTURE : hint_screen_texture;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_nearest, source_color;
+global uniform sampler2D dissolve_texture : filter_nearest, source_color;
 instance uniform float flash = 0.0;
+instance uniform float dissolve = 0.0;
 varying vec4 modulate;
 
 void vertex() {
@@ -10,6 +12,15 @@ void vertex() {
 
 void fragment() {
 	vec4 color = texture(SCREEN_TEXTURE, SCREEN_UV);
+	
+	// Flash
 	color.rgb += vec3(flash);
-	COLOR = color * modulate;
+	color *= modulate;
+	
+	// Dissolve
+	float d = texture(dissolve_texture, SCREEN_UV).r;
+	color -= floor(dissolve + d);
+	
+	// Finish
+	COLOR = color;
 }

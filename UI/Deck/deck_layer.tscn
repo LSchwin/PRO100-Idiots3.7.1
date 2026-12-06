@@ -10,7 +10,18 @@ script = ExtResource("1_co2qh")
 [node name="Shade" type="ColorRect" parent="CanvasGroup" unique_id=1368325222]
 offset_right = 768.0
 offset_bottom = 432.0
-color = Color(0, 0, 0, 0.2)
+color = Color(0, 0, 0, 0.4)
+
+[node name="Top" type="ColorRect" parent="CanvasGroup" unique_id=1642782508]
+offset_right = 768.0
+offset_bottom = 108.0
+color = Color(0.36074692, 0.2784093, 0.07016479, 0.5)
+
+[node name="Bottom" type="ColorRect" parent="CanvasGroup" unique_id=2029711292]
+offset_top = 324.0
+offset_right = 768.0
+offset_bottom = 432.0
+color = Color(0.36074692, 0.2784093, 0.07016479, 0.5)
 
 [node name="CardSpawnPoint" type="Node2D" parent="CanvasGroup" unique_id=793931646]
 position = Vector2(384, 96)

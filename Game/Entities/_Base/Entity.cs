@@ -62,7 +62,7 @@ public partial class Entity : CharacterBody2D
     Godot.Collections.Dictionary<PackedScene, float> drops = [];
 
     [Export]
-    public float DeathFadeOutTime = 0.4f;
+    public float DeathFadeOutTime = 0.6f;
 
     public Timer iTimer;
 
@@ -78,7 +78,7 @@ public partial class Entity : CharacterBody2D
         AddCollisionExceptions();
     }
 
-    private async Task AddCollisionExceptions()
+    protected virtual async Task AddCollisionExceptions()
     {
         await DelaysCS.Frame();
         await DelaysCS.Frame();
@@ -95,6 +95,8 @@ public partial class Entity : CharacterBody2D
 
     public override void _Process(double delta)
     {
+        if (Dead) return;
+
         MoveAndSlide();
         ProcessMaterial((float)delta);
     }
@@ -133,7 +135,9 @@ public partial class Entity : CharacterBody2D
         Dead = true;
         DropItems();
         Tween tween = CreateTween();
-        tween.TweenProperty(model, "modulate:a", 0.0f, DeathFadeOutTime);
+        tween.TweenProperty(model, "modulate:a", 0.0f, DeathFadeOutTime).SetTrans(Tween.TransitionType.Expo);
+        tween.Parallel().TweenProperty(model, "instance_shader_parameters/dissolve", 1.0f, DeathFadeOutTime);
+        tween.Parallel().TweenProperty(model, "instance_shader_parameters/flash", 0.0f, DeathFadeOutTime * 0.5f);
         foreach (Node child in GetChildren())
             child.ProcessMode = ProcessModeEnum.Disabled;
         tween.TweenCallback(Callable.From(QueueFree));
