@@ -50,6 +50,7 @@ public partial class EncirclingKnivesAction : PassiveAction
         {
             PackedScene knifeScene = GD.Load<PackedScene>("uid://cla88i1fmo6dl");
             Knife knifeInst = knifeScene.Instantiate<Knife>();
+            knifeInst.SetTeam(this.Team);
             knives.AddChild(knifeInst);
         }
         respawning = false;

@@ -9,14 +9,6 @@ public partial class Knife : Character
         base._Ready();
         canTakeKb = false;
         sprite = GetNode<Sprite2D>("Model/Sprite");
-        if(Team is ETeam.Enemy)
-        {
-            SetCollisionLayerValue(2, true);
-        }
-        else
-        {
-            SetCollisionLayerValue(1, true);
-        }
     }
 
     public override bool TakeDamage(int damage)
@@ -38,5 +30,19 @@ public partial class Knife : Character
             GD.Print($"I need healing!!!!!!!! ({Health})");
         }
         return Health == 0;
+    }
+
+    public void SetTeam(ETeam team)
+    {
+        GetNode<DamageArea>("DamageArea").Team = team;
+        this.Team = team;
+        if (Team is ETeam.Enemy)
+        {
+            SetCollisionLayerValue(2, true);
+        }
+        else
+        {
+            SetCollisionLayerValue(1, true);
+        }
     }
 }
