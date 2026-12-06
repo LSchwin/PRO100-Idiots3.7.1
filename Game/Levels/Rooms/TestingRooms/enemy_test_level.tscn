@@ -22,7 +22,6 @@ tile_set = ExtResource("3_fkynn")
 [node name="Chamberlain" parent="Enemies" unique_id=2002048278 instance=ExtResource("5_fkynn")]
 position = Vector2(198, 101)
 Health = 1
-drops = Dictionary[PackedScene, float]({})
 
 [node name="Artillerist" parent="Enemies" unique_id=1282068283 instance=ExtResource("5_r0dqm")]
 position = Vector2(-275, 42)

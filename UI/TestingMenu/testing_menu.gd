@@ -18,7 +18,7 @@ func _on_btn_ui_testing_pressed() -> void:
 		i += 1
 	GameCS.MoveToHand(preload("uid://kxen5jasll2d"))
 	GameCS.AddToDeck(preload("uid://csw812i0ufjnr"))
-	GameCS.AddToDeck(preload("uid://daks7s8x1sfyv"))
+	GameCS.AddToDeck(preload("uid://b20akkabfe0ti"))
 	# TESTING Ends here.
 	Scenes.swap("Deck Layer")
 

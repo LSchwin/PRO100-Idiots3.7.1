@@ -45,12 +45,14 @@ public partial class GameCS : Node
         var firework = cards["Firework"];
         var bullRush = cards["Bull Rush"];
         var briars = cards["Briars"];
+        var encirclingKnives = cards["Encircling Knives"];
 
         AddToDeck(firework);
         MoveToHand(firework);
         AddToDeck(bullRush);
         MoveToHand(bullRush);
         AddToDeck(briars);
+        AddToDeck(encirclingKnives);
     }
 
     public static Dictionary<string, CardResource> FetchCards()
