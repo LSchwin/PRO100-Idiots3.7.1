@@ -39,6 +39,8 @@ public partial class Pickup : WorldObject
 
     public override void _PhysicsProcess(double delta)
     {
+        if (Dead) return;
+
         base._PhysicsProcess(delta);
 
         if (!HasGravity) return;
@@ -60,7 +62,7 @@ public partial class Pickup : WorldObject
             }
         }
 
-        QueueFree();
+        Die();
     }
 
     public virtual void InteractableHovered()

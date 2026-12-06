@@ -67,10 +67,14 @@ public partial class Enemy : Character
 
     public override void _Process(double delta)
     {
+        if (Dead) return;
+
         base._Process(delta);
     }
     public override void _PhysicsProcess(double delta)
     {
+        if (Dead) return;
+
         base._PhysicsProcess(delta);
         stateText.Text = "State: " + State;
         hpText.Text = "HP: " + Health;

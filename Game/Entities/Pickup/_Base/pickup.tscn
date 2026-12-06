@@ -7,10 +7,13 @@
 [node name="Pickup" unique_id=1282068283 instance=ExtResource("1_vaxoj")]
 collision_mask = 1
 script = ExtResource("2_s0dwq")
+PickupType = 0
 Chips = 0
 Card = null
+HealthChange = 0
 HasGravity = true
 LootScore = 0
+DeathFadeOutTime = 0.1
 
 [node name="Interactable" parent="." index="3" unique_id=1170872593 instance=ExtResource("3_bmuqh")]
 Text = "Pick up"

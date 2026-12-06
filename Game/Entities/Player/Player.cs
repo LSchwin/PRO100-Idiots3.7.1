@@ -103,11 +103,15 @@ public partial class Player : Character
 
     public override void _Process(double delta)
     {
-		base._Process(delta);
+        if (Dead) return;
+
+        base._Process(delta);
     }
 
 	public override void _PhysicsProcess(double delta)
 	{
+        if (Dead) return;
+
         base._PhysicsProcess(delta);
         ProcessMovement(delta);
 		ProcessAtk(delta);
@@ -547,6 +551,8 @@ public partial class Player : Character
 	public delegate void GetHitEventHandler();
 	public override bool TakeDamage(int damage)
     {
+        if (Dead) return false;
+
         if (canDamage)
         {
             if (ITime > 0.05)

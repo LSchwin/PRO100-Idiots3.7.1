@@ -59,6 +59,10 @@ public partial class Entity : CharacterBody2D
 
     [Export]
     Godot.Collections.Dictionary<PackedScene, float> drops = [];
+
+    [Export]
+    public float DeathFadeOutTime = 0.4f;
+
     public Timer iTimer;
 
     public override void _Ready()
@@ -81,6 +85,8 @@ public partial class Entity : CharacterBody2D
     /// <returns>True if the entity dies due to taking damage, false otherwise</returns>
     public virtual bool TakeDamage(int damage)
     {
+        if (Dead) return false;
+
         flash = 1.0f;
         if (canDamage)
         {
@@ -102,10 +108,18 @@ public partial class Entity : CharacterBody2D
         GD.Print("i-frames ran out");
     }
 
+    public bool Dead { get; private set; } = false;
     public virtual void Die()
     {
+        if (Dead) return;
+
+        Dead = true;
         DropItems();
-        QueueFree();
+        Tween tween = CreateTween();
+        tween.TweenProperty(model, "modulate:a", 0.0f, DeathFadeOutTime);
+        foreach (Node child in GetChildren())
+            child.ProcessMode = ProcessModeEnum.Disabled;
+        tween.TweenCallback(Callable.From(QueueFree));
     }
 
     protected void DropItems()

@@ -43,6 +43,10 @@ var closing := false
 func close() -> void:
 	if closing: return
 	closing = true
+	for row in deck_buttons:
+		for btn in row:
+			btn.unhover()
+	Selector.disable()
 	if fade_tween: fade_tween.kill()
 	fade_tween = create_tween()
 	fade_tween.tween_property($CanvasGroup, "self_modulate:a", 0.0, 0.333)
