@@ -105,7 +105,11 @@ public partial class Player : Character
 
     public override void _Process(double delta)
     {
-        if (Dead) return;
+        if (Dead) 
+		{ 
+			ScenesCS.Swap("Main Menu");
+			GameCS.ResetStats();
+        };
 
         base._Process(delta);
 
