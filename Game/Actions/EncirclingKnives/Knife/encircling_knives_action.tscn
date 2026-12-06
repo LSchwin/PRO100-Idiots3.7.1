@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dtvap3oy5btsh"]
+
+[ext_resource type="PackedScene" uid="uid://c3gn3gvhm3m1m" path="res://Game/Actions/_Base/passive_action.tscn" id="1_1aduk"]
+[ext_resource type="Script" uid="uid://bhymbn5jscl5i" path="res://Game/Actions/EncirclingKnives/Knife/EncirclingKnivesAction.cs" id="2_x0gq7"]
+
+[node name="EncirclingKnivesAction" unique_id=1376775862 instance=ExtResource("1_1aduk")]
+script = ExtResource("2_x0gq7")
+Distance = 75.0
+SpeedMult = 3.0
+RespawnTime = 0.5
+
+[node name="Knives" type="Node2D" parent="." index="0" unique_id=1818660233]
+
+[node name="RespawnTimer" type="Timer" parent="." index="1" unique_id=335704884]
+one_shot = true
