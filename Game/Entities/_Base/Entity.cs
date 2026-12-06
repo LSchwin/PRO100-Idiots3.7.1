@@ -216,6 +216,20 @@ public partial class Entity : CharacterBody2D
         }
     }
 
+    /// <summary>
+    /// Pops and spawns chips from a given list at a given node.
+    /// </summary>
+    /// <param name="chips">The list of chips (Node2Ds) to pop</param>
+    /// <param name="parent">The parent to put the chips as children of</param>
+    public static void PopChips(List<Node2D> chips, Node2D parent)
+    {
+        foreach (Node2D chip in chips)
+        {
+            ((Pickup)chip)?.Velocity = new(rand.Next(250) - 125, -250);
+            chip.GlobalPosition = parent.GlobalPosition;
+            parent.AddChild(chip);
+        }
+    }
 
     protected CanvasGroup model;
     protected float flash = 0.0f;
