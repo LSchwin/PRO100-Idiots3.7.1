@@ -29,7 +29,7 @@ public partial class EncirclingKnivesAction : PassiveAction
         theta -= (float)delta * SpeedMult;
         for(int i = 0; i < AmntOfKnives; i++)
         {
-            if (knives.GetChild(i) != null)
+            if (knives.GetChildCount() > i && knives.GetChild(i) != null)
             {
                 Knife currKnife = (Knife)knives.GetChild(i);
                 currKnife.GlobalPosition = GlobalPosition;
