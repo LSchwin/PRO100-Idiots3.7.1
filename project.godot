@@ -62,6 +62,11 @@ folder_colors={
 "res://_Globals/": "gray"
 }
 
+[global_group]
+
+DoNotCollide_1=""
+DoNotCollide_0=""
+
 [gui]
 
 common/auto_focus_strategy=1

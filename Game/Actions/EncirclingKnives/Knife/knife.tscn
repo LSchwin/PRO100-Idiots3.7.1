@@ -11,7 +11,7 @@ size = Vector2(11, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7uijj"]
 size = Vector2(11, 20)
 
-[node name="Knife" unique_id=1282068283 instance=ExtResource("1_or8sf")]
+[node name="Knife" unique_id=1282068283 groups=["DoNotCollide_0"] instance=ExtResource("1_or8sf")]
 collision_layer = 4
 script = ExtResource("2_85hym")
 Team = 1

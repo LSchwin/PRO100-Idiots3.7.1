@@ -23,18 +23,11 @@ public partial class Pickup : WorldObject
 
     public override void _Ready()
     {
-        base._Ready();
-
         GetNode<Interactable>("Interactable").Hovered += InteractableHovered;
         GetNode<Interactable>("Interactable").Unhovered += InteractableUnhovered;
         GetNode<Interactable>("Interactable").Interacted += Interacted;
-        AddCollisionException();
-    }
 
-    private async Task AddCollisionException()
-    {
-        await DelaysCS.Frame();
-        AddCollisionExceptionWith(GameCS.Instance.Player);
+        base._Ready();
     }
 
     public override void _PhysicsProcess(double delta)

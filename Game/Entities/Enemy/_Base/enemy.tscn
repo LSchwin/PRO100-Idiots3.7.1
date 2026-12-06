@@ -6,12 +6,16 @@
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5l82k"]
 
-[node name="Enemy" unique_id=1282068283 instance=ExtResource("1_tnwx4")]
+[node name="Enemy" unique_id=1282068283 groups=["DoNotCollide_1"] instance=ExtResource("1_tnwx4")]
 collision_layer = 2
 collision_mask = 6
 script = ExtResource("2_g4m3r")
 Actions = Array[PackedScene]([])
-State = 0
+EnemyScore = 0
+IsSwarmable = false
+BaseSpawnWeight = 0
+SpawnWeight = 0
+StopWhenAttacking = false
 Team = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]

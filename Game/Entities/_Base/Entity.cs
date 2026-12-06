@@ -1,8 +1,9 @@
 using Godot;
 using Godot.Collections;
 using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 public partial class Entity : CharacterBody2D
 {
@@ -74,6 +75,22 @@ public partial class Entity : CharacterBody2D
             iTimer.Timeout += () => MakeNotInvincible();
         }
         model = GetNode<CanvasGroup>("Model");
+        AddCollisionExceptions();
+    }
+
+    private async Task AddCollisionExceptions()
+    {
+        await DelaysCS.Frame();
+        await DelaysCS.Frame();
+        foreach (string group in GetGroups())
+        {
+            if (!group.Contains("DoNotCollide")) continue;
+            foreach (Node node in GetTree().GetNodesInGroup(group))
+            {
+                if (node != this)
+                    AddCollisionExceptionWith(node);
+            }
+        }
     }
 
     public override void _Process(double delta)

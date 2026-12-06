@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://btf5o8fxhguib" path="res://Game/Entities/Pickup/_Base/Pickup.cs" id="2_s0dwq"]
 [ext_resource type="PackedScene" uid="uid://df6y63o58t3df" path="res://Game/Interactable/_Base/interactable.tscn" id="3_bmuqh"]
 
-[node name="Pickup" unique_id=1282068283 instance=ExtResource("1_vaxoj")]
+[node name="Pickup" unique_id=1282068283 groups=["DoNotCollide_0"] instance=ExtResource("1_vaxoj")]
 collision_mask = 1
 script = ExtResource("2_s0dwq")
 PickupType = 0
