@@ -183,6 +183,9 @@ JumpHeight = 48000.0
 Gravity = 2400.0
 DashMultiplier = 4.5
 AmntOfWallJumps = 3
+DashTime = 0.2
+DashCooldown = 0.3
+AmntOfDashGhosts = 4
 Team = 1
 ITime = 0.5
 DeathFadeOutTime = 1.25
@@ -203,10 +206,7 @@ shape = SubResource("RectangleShape2D_gtx54")
 target_position = Vector2(25, 0)
 collide_with_areas = true
 
-[node name="DashGhostTimer" type="Timer" parent="." index="3" unique_id=1633923856]
-wait_time = 0.05
-
-[node name="Hurtbox" type="Area2D" parent="." index="4" unique_id=20074463]
+[node name="Hurtbox" type="Area2D" parent="." index="3" unique_id=20074463]
 collision_layer = 4
 collision_mask = 4
 
@@ -214,7 +214,7 @@ collision_mask = 4
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_1du5w")
 
-[node name="StateText" type="RichTextLabel" parent="." index="5" unique_id=911650247]
+[node name="StateText" type="RichTextLabel" parent="." index="4" unique_id=911650247]
 offset_left = -76.0
 offset_top = -45.0
 offset_right = 76.0
@@ -222,7 +222,7 @@ offset_bottom = -16.0
 text = "State: Idle"
 horizontal_alignment = 1
 
-[node name="HPText" type="RichTextLabel" parent="." index="6" unique_id=1985854018]
+[node name="HPText" type="RichTextLabel" parent="." index="5" unique_id=1985854018]
 offset_left = -76.0
 offset_top = -35.0
 offset_right = 76.0
@@ -230,7 +230,7 @@ offset_bottom = -6.0
 text = "HP: AUGHAGAHGHG"
 horizontal_alignment = 1
 
-[node name="JumpTimers" type="Node" parent="." index="7" unique_id=6647378]
+[node name="JumpTimers" type="Node" parent="." index="6" unique_id=6647378]
 
 [node name="JumpBuffer" type="Timer" parent="JumpTimers" index="0" unique_id=1104183159]
 wait_time = 0.2
@@ -252,12 +252,12 @@ one_shot = true
 wait_time = 0.1
 one_shot = true
 
-[node name="PassiveActions" type="Node2D" parent="." index="9" unique_id=1587226737]
+[node name="PassiveActions" type="Node2D" parent="." index="8" unique_id=1587226737]
 
-[node name="PlayerLayer" parent="." index="10" unique_id=1490481541 node_paths=PackedStringArray("player") instance=ExtResource("5_5028t")]
+[node name="PlayerLayer" parent="." index="9" unique_id=1490481541 node_paths=PackedStringArray("player") instance=ExtResource("5_5028t")]
 player = NodePath("..")
 
-[node name="WallDetect" type="Area2D" parent="." index="11" unique_id=2096168771]
+[node name="WallDetect" type="Area2D" parent="." index="10" unique_id=2096168771]
 position = Vector2(-12.5, 2)
 collision_layer = 0
 

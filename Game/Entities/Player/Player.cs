@@ -15,6 +15,12 @@ public partial class Player : Character
 	public float DashMultiplier = 4.5f;
 	[Export]
 	public int AmntOfWallJumps = 3;
+	[Export]
+	public float DashTime = 0.2f;
+	[Export]
+	public float DashCooldown = 0.3f;
+	[Export]
+	public int AmntOfDashGhosts = 4;
 	private int currWallJumps;
 
 	private AnimatedSprite2D sprite;
@@ -22,7 +28,6 @@ public partial class Player : Character
 	private Area2D wallDetect;
 	private RichTextLabel stateText;
 	private RichTextLabel hpText;
-	private Timer dashGhostTimer;
 	private Timer jumpBufferTimer;
 	private Timer coyoteTimeTimer;
 	private Timer jumpCooldownTimer;
@@ -54,7 +59,6 @@ public partial class Player : Character
 	private int currentCard = 1;
 	private bool inUI = false;
 
-    private BriarsAction testBriars;
 	States CurrState = States.Idle;
 
 	enum States
@@ -76,7 +80,6 @@ public partial class Player : Character
 		hurtbox = GetNode<Area2D>("Hurtbox");
 		stateText = GetNode<RichTextLabel>("StateText");
 		hpText = GetNode<RichTextLabel>("HPText");
-		dashGhostTimer = GetNode<Timer>("DashGhostTimer");
 		jumpBufferTimer = GetNode<Timer>("JumpTimers/JumpBuffer");
 		coyoteTimeTimer = GetNode<Timer>("JumpTimers/CoyoteTime");
 		jumpCooldownTimer = GetNode<Timer>("JumpTimers/JumpCooldown");
@@ -85,7 +88,6 @@ public partial class Player : Character
 		wallDetect = GetNode<Area2D>("WallDetect");
 		interactor = GetNode<RayCast2D>("Interactor");
 
-        dashGhostTimer.Timeout += () => InstanceGhost();
 		coyoteTimeTimer.Timeout += () => canJump = false;
         jumpBufferTimer.Timeout += () => willJump = false;
 		jumpCooldownTimer.Timeout += () => jumpOffCooldown = true;
@@ -516,19 +518,29 @@ public partial class Player : Character
 		hurtbox.SetDeferred("monitoring", false);
 		canDash = false;
 		IsDashing = true;
-		dashGhostTimer.Start();
-        await DelaysCS.Wait(0.2f);
+		SpawnDashGhosts();
+        await DelaysCS.Wait(DashTime);
         IsDashing = false;
-        dashGhostTimer.Stop();
         if (Input.IsActionPressed("dash"))
 		{
             isSprinting = true;
         }
         hurtbox.SetDeferred("monitoring", true);
-        await DelaysCS.Wait(0.2f);
+        await DelaysCS.Wait(DashCooldown);
 		canDash = true;
     }
 
+	private async Task SpawnDashGhosts()
+	{
+		for(int i = 0; i < AmntOfDashGhosts; i++)
+		{
+			await DelaysCS.Wait(DashTime / AmntOfDashGhosts);
+			InstanceGhost();
+		}
+	}
+
+	[Signal]
+	public delegate void DashGhostSpawnEventHandler();
 	private void InstanceGhost()
 	{
 		PackedScene scene = GD.Load<PackedScene>("uid://cpu6bpre70y1m");
@@ -536,6 +548,7 @@ public partial class Player : Character
 		inst.FlipH = FacingRight;
 		AddSibling(inst);
 		inst.Position = Position;
+		EmitSignal(SignalName.DashGhostSpawn);
 	}
 
 	private Direction GetPlayerDirection(bool atkWhileGrounded = false)

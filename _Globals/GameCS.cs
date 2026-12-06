@@ -48,7 +48,7 @@ public partial class GameCS : Node
         var encirclingKnives = cards["Encircling Knives"];
 
         AddToDeck(firework);
-        MoveToHand(firework);
+        //MoveToHand(firework);
         AddToDeck(bullRush);
         MoveToHand(bullRush);
         AddToDeck(briars);
