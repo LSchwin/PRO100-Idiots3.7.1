@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://ctkp53i4y7vtk"]
+
+[ext_resource type="PackedScene" uid="uid://df6y63o58t3df" path="res://Game/Interactable/_Base/interactable.tscn" id="1_6ach6"]
+[ext_resource type="Shader" uid="uid://cnm5khtw23o68" path="res://Assets/Shaders/window.gdshader" id="2_b1ouk"]
+[ext_resource type="Texture2D" uid="uid://b5quu1oln0ok0" path="res://Game/Interactable/ExitWindow/window.png" id="2_urigy"]
+[ext_resource type="Texture2D" uid="uid://dxsgl6s45lmap" path="res://Game/Interactable/ExitWindow/background.png" id="3_u0cwc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8bidq"]
+shader = ExtResource("2_b1ouk")
+shader_parameter/background_texture = ExtResource("3_u0cwc")
+shader_parameter/parallax = Vector2(1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urigy"]
+atlas = ExtResource("2_urigy")
+region = Rect2(132, 0, 66, 98)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b1ouk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urigy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1ouk"]
+atlas = ExtResource("2_urigy")
+region = Rect2(0, 0, 66, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0cwc"]
+atlas = ExtResource("2_urigy")
+region = Rect2(66, 0, 66, 98)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8bidq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1ouk")
+}],
+"loop": 1,
+"name": &"broken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0cwc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="ExitWindow0" unique_id=1170872593 instance=ExtResource("1_6ach6")]
+
+[node name="Background" type="AnimatedSprite2D" parent="." index="1" unique_id=223790477]
+material = SubResource("ShaderMaterial_8bidq")
+sprite_frames = SubResource("SpriteFrames_b1ouk")
+
+[node name="Window" type="AnimatedSprite2D" parent="." index="2" unique_id=725332021]
+sprite_frames = SubResource("SpriteFrames_8bidq")
+autoplay = "default"
