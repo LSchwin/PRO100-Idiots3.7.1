@@ -680,13 +680,14 @@ public partial class Player : Character
 
 	public void ToggleDeck()
 	{
-		if (!IsInstanceValid(deckLayer))
+		if (!IsInstanceValid(deckLayer) && !SelectorCS.IsActive())
 		{
             PackedScene MenuScene = GD.Load<PackedScene>("uid://bpr258jbccsna");
 			deckLayer = MenuScene.Instantiate<CanvasLayer>();
 			AddChild(deckLayer);
+			deckLayer.Call("open");
         }
-		else
+		else if (IsInstanceValid(deckLayer))
 		{
 			deckLayer.Call("close");
 		}

@@ -54,21 +54,34 @@ offset_right = 767.0
 offset_bottom = 433.0
 script = ExtResource("1_sjbyo")
 
+[node name="Title" type="RichTextLabel" parent="." unique_id=2047148489]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 768.0
+offset_bottom = 172.0
+theme_override_colors/default_color = Color(0.6392157, 0.101960786, 0.3764706, 1)
+theme_override_fonts/normal_font = ExtResource("2_l6b62")
+theme_override_font_sizes/normal_font_size = 96
+bbcode_enabled = true
+text = "[wave]Get Ready To Rob!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Buttons" type="Node" parent="." unique_id=817905393 node_paths=PackedStringArray("buttons")]
 script = ExtResource("2_tq152")
 buttons = [NodePath("BtnStart"), NodePath("BtnReset"), NodePath("BtnBackToMenu")]
 
 [node name="BtnStart" parent="Buttons" unique_id=1432803026 instance=ExtResource("1_x5yf0")]
 custom_minimum_size = Vector2(90, 24)
-offset_left = 81.0
-offset_top = 199.0
-offset_right = -592.5
-offset_bottom = -209.0
+offset_left = 166.0
+offset_top = 190.0
+offset_right = -507.5
+offset_bottom = -218.0
 scale = Vector2(2, 2)
 text = "Invade Manor"
 color_default = Color(0, 0, 0, 0)
-color_hover = Color(0.85, 0.64529175, 0.12749998, 0)
-color_text_hover = Color(0.5890774, 0.67258775, 0.98708993, 1)
+color_hover = Color(0, 0, 0, 0)
+color_text_hover = Color(0.3372549, 0.85490197, 0.85490197, 1)
 metadata/_edit_group_ = true
 
 [node name="Background" parent="Buttons/BtnStart" index="0" unique_id=428066948]
@@ -82,15 +95,15 @@ horizontal_alignment = 0
 
 [node name="BtnReset" parent="Buttons" unique_id=1808450487 instance=ExtResource("1_x5yf0")]
 custom_minimum_size = Vector2(110, 24)
-offset_left = 103.0
-offset_top = 267.0
-offset_right = -549.5
-offset_bottom = -141.0
+offset_left = 196.0
+offset_top = 238.0
+offset_right = -456.5
+offset_bottom = -170.0
 scale = Vector2(2, 2)
 text = "Reset Your Run"
 color_default = Color(0, 0, 0, 0)
-color_hover = Color(0.85, 0.64529175, 0.12749998, 0)
-color_text_hover = Color(0.5890774, 0.67258775, 0.98708993, 1)
+color_hover = Color(0, 0, 0, 0)
+color_text_hover = Color(0.3372549, 0.85490197, 0.85490197, 1)
 metadata/_edit_group_ = true
 
 [node name="Background" parent="Buttons/BtnReset" index="0" unique_id=428066948]
@@ -103,15 +116,15 @@ text = "Reset Your Run"
 horizontal_alignment = 0
 
 [node name="BtnBackToMenu" parent="Buttons" unique_id=633236648 instance=ExtResource("1_x5yf0")]
-offset_left = 130.0
-offset_top = 331.0
-offset_right = -503.5
-offset_bottom = -77.0
+offset_left = 231.0
+offset_top = 286.0
+offset_right = -402.5
+offset_bottom = -122.0
 scale = Vector2(2, 2)
 text = "Back to Main Menu"
 color_default = Color(0, 0, 0, 0)
-color_hover = Color(0.85, 0.64529175, 0.12749998, 0)
-color_text_hover = Color(0.5890774, 0.67258775, 0.98708993, 1)
+color_hover = Color(0, 0, 0, 0)
+color_text_hover = Color(0.3372549, 0.85490197, 0.85490197, 1)
 metadata/_edit_group_ = true
 
 [node name="Background" parent="Buttons/BtnBackToMenu" index="0" unique_id=428066948]
@@ -123,24 +136,12 @@ offset_right = 134.5
 text = "Back to Main Menu"
 horizontal_alignment = 0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2047148489]
-layout_mode = 0
-offset_left = -9.0
-offset_top = -30.0
-offset_right = 759.0
-offset_bottom = 132.0
-theme_override_fonts/normal_font = ExtResource("2_l6b62")
-theme_override_font_sizes/normal_font_size = 96
-bbcode_enabled = true
-text = "[wave][rainbow freq=0.01 val=0.5 sat=0.8 speed=5.0]Get Ready To Rob!"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Diamond" type="Sprite2D" parent="." unique_id=766057334]
-position = Vector2(544.5, 186.00002)
+position = Vector2(590.00006, 228.99998)
 rotation = 0.2617994
 scale = Vector2(2, 2)
 texture = ExtResource("6_gtpno")
+metadata/_edit_group_ = true
 
 [node name="SpriteGlint0" type="AnimatedSprite2D" parent="Diamond" unique_id=529957116]
 sprite_frames = SubResource("SpriteFrames_y035q")
@@ -160,10 +161,30 @@ autoplay = "default"
 script = ExtResource("7_6ty8v")
 dist = 16
 
-[node name="FindThis" type="Sprite2D" parent="." unique_id=2145894784]
-position = Vector2(562.5, 228)
+[node name="FindThis" type="Sprite2D" parent="Diamond" unique_id=2145894784]
+position = Vector2(11.084015, 17.217941)
+rotation = -0.2617994
+scale = Vector2(0.50000006, 0.50000006)
 texture = ExtResource("6_wfkio")
+metadata/_edit_group_ = true
 
+[node name="Stats" type="RichTextLabel" parent="." unique_id=378979595]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 299.0
+offset_right = 328.0
+offset_bottom = 432.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Max Health: 50
+Health: 50
+Chips: 0
+Cards: 0"
+scroll_active = false
+vertical_alignment = 1
+
+[connection signal="pressed" from="Buttons/BtnStart" to="." method="_on_btn_start_pressed"]
+[connection signal="pressed" from="Buttons/BtnReset" to="." method="_on_btn_reset_pressed"]
+[connection signal="pressed" from="Buttons/BtnBackToMenu" to="." method="_on_btn_back_to_menu_pressed"]
 [connection signal="animation_finished" from="Diamond/SpriteGlint0" to="Diamond/SpriteGlint0" method="_on_animation_finished"]
 [connection signal="animation_finished" from="Diamond/SpriteGlint1" to="Diamond/SpriteGlint1" method="_on_animation_finished"]
 [connection signal="animation_finished" from="Diamond/SpriteGlint2" to="Diamond/SpriteGlint2" method="_on_animation_finished"]

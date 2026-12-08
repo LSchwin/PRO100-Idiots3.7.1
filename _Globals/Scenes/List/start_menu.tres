@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SceneResource" format=3 uid="uid://dsbcppk743cjl"]
+
+[ext_resource type="PackedScene" uid="uid://b10abho2euhv" path="res://UI/StartMenu/start_menu.tscn" id="1_gqg5c"]
+[ext_resource type="Script" uid="uid://cyjko2wchlffu" path="res://_Globals/Scenes/scene_resource.gd" id="2_08ysy"]
+
+[resource]
+script = ExtResource("2_08ysy")
+scene_name = "Start Menu"
+scene_packed = ExtResource("1_gqg5c")
+metadata/_custom_type_script = "uid://cyjko2wchlffu"
