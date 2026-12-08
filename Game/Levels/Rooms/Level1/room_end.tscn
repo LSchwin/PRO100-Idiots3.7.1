@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ll8isa8qur8o" path="res://Game/Levels/Rooms/Base/Room.tscn" id="1_om07b"]
 [ext_resource type="PackedScene" uid="uid://x433ht7p26ot" path="res://Game/Entities/Pickup/DiamondPickup/diamond_pickup.tscn" id="2_dex3m"]
 [ext_resource type="PackedScene" uid="uid://ctkp53i4y7vtk" path="res://Game/Interactable/ExitWindow/exit_window.tscn" id="3_kqbqx"]
+[ext_resource type="PackedScene" uid="uid://baojxacg276wf" path="res://Game/Entities/Player/player.tscn" id="4_olarp"]
 
 [node name="RoomEnd" unique_id=604999735 instance=ExtResource("1_om07b")]
 
@@ -26,3 +27,6 @@ position = Vector2(240, 196)
 
 [node name="ExitWindow2" parent="." index="7" unique_id=1411080 instance=ExtResource("3_kqbqx")]
 position = Vector2(496, 196)
+
+[node name="Player" parent="." index="8" unique_id=544152785 instance=ExtResource("4_olarp")]
+position = Vector2(84, 317)

@@ -52,14 +52,14 @@ public partial class Interactable : Area2D
     [Signal] public delegate void UnhoveredEventHandler();
     [Signal] public delegate void UnhoveredSelfEventHandler();
 
-	public void Hover()
+	public virtual void Hover()
 	{
 		EmitSignal(SignalName.Hovered);
 		//EmitSignal(SignalName.HoveredSelf, this);
 		IsHovered = true;
 	}
 
-	public void Unhover()
+	public virtual void Unhover()
 	{
         EmitSignal(SignalName.Unhovered);
         //EmitSignal(SignalName.UnhoveredSelf, this);
@@ -68,7 +68,7 @@ public partial class Interactable : Area2D
 
     [Signal] public delegate void InteractedEventHandler();
 	[Signal] public delegate void InteractedSelfEventHandler(Interactable self);
-    public void Interact()
+    public virtual void Interact()
 	{
 		EmitSignal(SignalName.Interacted);
 		//EmitSignal(SignalName.InteractedSelf, this);

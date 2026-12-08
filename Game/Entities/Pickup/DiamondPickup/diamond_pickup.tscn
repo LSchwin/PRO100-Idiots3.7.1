@@ -51,10 +51,13 @@ radius = 15.0
 [node name="DiamondPickup" unique_id=1282068283 instance=ExtResource("1_6atjv")]
 script = ExtResource("2_rfvnc")
 
-[node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=440810909]
+[node name="Model" parent="." index="0" unique_id=794789529]
+instance_shader_parameters/dissolve = 0.0
+
+[node name="Sprite" type="Sprite2D" parent="Model" index="0" unique_id=440810909]
 texture = ExtResource("2_bs6h0")
 
-[node name="SpriteGlint" type="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="1" unique_id=1613300570]
+[node name="SpriteGlint" type="AnimatedSprite2D" parent="Model" index="1" unique_id=1613300570]
 sprite_frames = SubResource("SpriteFrames_t76t8")
 autoplay = "default"
 frame = 3
@@ -65,7 +68,12 @@ dist = 16
 [node name="Collision" parent="." index="1" unique_id=1544639454]
 shape = SubResource("CapsuleShape2D_rfvnc")
 
-[node name="Collision" type="CollisionShape2D" parent="Interactable" parent_id_path=PackedInt32Array(1170872593) index="1" unique_id=786391091]
+[node name="Interactable" parent="." index="3" unique_id=1170872593]
+position = Vector2(0, -13)
+Text = "[rainbow]Steal"
+
+[node name="Collision" type="CollisionShape2D" parent="Interactable" index="1" unique_id=786391091]
+position = Vector2(0, 13)
 shape = SubResource("CircleShape2D_08tpu")
 
 [connection signal="animation_finished" from="Model/SpriteGlint" to="Model/SpriteGlint" method="_on_animation_finished"]

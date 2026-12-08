@@ -8,7 +8,7 @@ public partial class Pickup : WorldObject
     [Export] public Type PickupType = Type.Misc;
     [Export] public int Chips { get; private set; } = 0;
     [Export] public CardResource Card { get; set; }
-    [Export] public int HealthChange { get; private set; } = 0;
+    [Export] public int HealthChange { get; set; } = 0;
     [Export] public bool HasGravity { get; private set; } = true;
     [Export]
     public int LootScore

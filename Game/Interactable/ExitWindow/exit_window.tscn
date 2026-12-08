@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://ctkp53i4y7vtk"]
 
 [ext_resource type="PackedScene" uid="uid://df6y63o58t3df" path="res://Game/Interactable/_Base/interactable.tscn" id="1_6ach6"]
+[ext_resource type="Script" uid="uid://ccs54lhakk86k" path="res://Game/Interactable/ExitWindow/ExitWindow.cs" id="2_8bidq"]
 [ext_resource type="Shader" uid="uid://cnm5khtw23o68" path="res://Assets/Shaders/window.gdshader" id="2_b1ouk"]
 [ext_resource type="Texture2D" uid="uid://b5quu1oln0ok0" path="res://Game/Interactable/ExitWindow/window.png" id="2_urigy"]
 [ext_resource type="Texture2D" uid="uid://dxsgl6s45lmap" path="res://Game/Interactable/ExitWindow/background.png" id="3_u0cwc"]
+[ext_resource type="Texture2D" uid="uid://b1y8j3c2gxsj2" path="res://Game/Interactable/ExitWindow/pieces.png" id="6_pi2cc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8bidq"]
 shader = ExtResource("2_b1ouk")
@@ -52,7 +54,23 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u0cwc"]
+radius = 30.0
+height = 92.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8bidq"]
+size = Vector2(60, 30)
+
 [node name="ExitWindow0" unique_id=1170872593 instance=ExtResource("1_6ach6")]
+z_index = -1
+collision_mask = 5
+script = ExtResource("2_8bidq")
+Text = "[rainbow]Escape"
+
+[node name="Label" parent="." index="0" unique_id=2133339578]
+offset_top = -56.0
+offset_bottom = -16.0
+text = "[rainbow]Escape"
 
 [node name="Background" type="AnimatedSprite2D" parent="." index="1" unique_id=223790477]
 material = SubResource("ShaderMaterial_8bidq")
@@ -61,3 +79,46 @@ sprite_frames = SubResource("SpriteFrames_b1ouk")
 [node name="Window" type="AnimatedSprite2D" parent="." index="2" unique_id=725332021]
 sprite_frames = SubResource("SpriteFrames_8bidq")
 autoplay = "default"
+
+[node name="Collision0" type="CollisionShape2D" parent="." index="3" unique_id=1129891635]
+shape = SubResource("CapsuleShape2D_u0cwc")
+
+[node name="Collision1" type="CollisionShape2D" parent="." index="4" unique_id=307923991]
+position = Vector2(0, 31)
+shape = SubResource("RectangleShape2D_8bidq")
+
+[node name="Pieces" type="Node2D" parent="." index="5" unique_id=161295359]
+visible = false
+modulate = Color(1, 1, 1, 0.67)
+
+[node name="Piece0" type="Sprite2D" parent="Pieces" index="0" unique_id=890099197]
+texture = ExtResource("6_pi2cc")
+region_enabled = true
+region_rect = Rect2(0, 0, 60, 92)
+
+[node name="Piece1" type="Sprite2D" parent="Pieces" index="1" unique_id=1478947144]
+texture = ExtResource("6_pi2cc")
+region_enabled = true
+region_rect = Rect2(60, 0, 60, 92)
+
+[node name="Piece2" type="Sprite2D" parent="Pieces" index="2" unique_id=1953537209]
+texture = ExtResource("6_pi2cc")
+region_enabled = true
+region_rect = Rect2(120, 0, 60, 92)
+
+[node name="Piece3" type="Sprite2D" parent="Pieces" index="3" unique_id=1496504016]
+texture = ExtResource("6_pi2cc")
+region_enabled = true
+region_rect = Rect2(180, 0, 60, 92)
+
+[node name="Piece4" type="Sprite2D" parent="Pieces" index="4" unique_id=525315935]
+texture = ExtResource("6_pi2cc")
+region_enabled = true
+region_rect = Rect2(240, 0, 60, 92)
+
+[node name="Piece5" type="Sprite2D" parent="Pieces" index="5" unique_id=1531944695]
+texture = ExtResource("6_pi2cc")
+region_enabled = true
+region_rect = Rect2(300, 0, 60, 92)
+
+[connection signal="area_entered" from="." to="." method="OnAreaEntered"]
