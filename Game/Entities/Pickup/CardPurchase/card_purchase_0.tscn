@@ -5,5 +5,6 @@
 
 [node name="CardPurchase0" unique_id=1282068283 instance=ExtResource("1_0utto")]
 script = ExtResource("2_crbtr")
+Cost = 20
 
 [editable path="Interactable"]

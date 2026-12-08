@@ -19,7 +19,7 @@ layout_mode = 0
 offset_right = 128.0
 offset_bottom = 24.0
 mouse_filter = 2
-color = Color(0.4117647, 0.4117647, 0.4117647, 1)
+color = Color(0.25, 0.25, 0.25, 1)
 
 [node name="Label" type="RichTextLabel" parent="." unique_id=1229452719]
 layout_mode = 0

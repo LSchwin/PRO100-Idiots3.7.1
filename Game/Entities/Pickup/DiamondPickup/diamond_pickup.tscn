@@ -22,7 +22,7 @@ region = Rect2(10, 0, 5, 5)
 atlas = ExtResource("3_rfvnc")
 region = Rect2(15, 0, 5, 5)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_t76t8"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_rfvnc"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -57,11 +57,21 @@ instance_shader_parameters/dissolve = 0.0
 [node name="Sprite" type="Sprite2D" parent="Model" index="0" unique_id=440810909]
 texture = ExtResource("2_bs6h0")
 
-[node name="SpriteGlint" type="AnimatedSprite2D" parent="Model" index="1" unique_id=1613300570]
-sprite_frames = SubResource("SpriteFrames_t76t8")
+[node name="SpriteGlint0" type="AnimatedSprite2D" parent="Model" index="1" unique_id=815560289]
+sprite_frames = SubResource("SpriteFrames_rfvnc")
 autoplay = "default"
-frame = 3
-frame_progress = 1.0
+script = ExtResource("4_08tpu")
+dist = 16
+
+[node name="SpriteGlint1" type="AnimatedSprite2D" parent="Model" index="2" unique_id=1739227827]
+sprite_frames = SubResource("SpriteFrames_rfvnc")
+autoplay = "default"
+script = ExtResource("4_08tpu")
+dist = 16
+
+[node name="SpriteGlint2" type="AnimatedSprite2D" parent="Model" index="3" unique_id=1027755904]
+sprite_frames = SubResource("SpriteFrames_rfvnc")
+autoplay = "default"
 script = ExtResource("4_08tpu")
 dist = 16
 
@@ -76,4 +86,6 @@ Text = "[rainbow]Steal"
 position = Vector2(0, 13)
 shape = SubResource("CircleShape2D_08tpu")
 
-[connection signal="animation_finished" from="Model/SpriteGlint" to="Model/SpriteGlint" method="_on_animation_finished"]
+[connection signal="animation_finished" from="Model/SpriteGlint0" to="Model/SpriteGlint0" method="_on_animation_finished"]
+[connection signal="animation_finished" from="Model/SpriteGlint1" to="Model/SpriteGlint1" method="_on_animation_finished"]
+[connection signal="animation_finished" from="Model/SpriteGlint2" to="Model/SpriteGlint2" method="_on_animation_finished"]

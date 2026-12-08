@@ -24,6 +24,7 @@ func _process_selecting(delta: float) -> void:
 		return
 	var target_position: Vector2 = current_button.get_selector_placement()
 	sprite.global_position = LerpHelper.lv2(sprite.global_position, target_position, 24.0, delta)
+	sprite.scale = LerpHelper.lv2(sprite.scale, current_button.scale, 24.0, delta)
 	
 	# Moving selector
 	var up := "menu_up"

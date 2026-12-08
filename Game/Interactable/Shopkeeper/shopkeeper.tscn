@@ -34,6 +34,7 @@ script = ExtResource("2_o4sd3")
 LinesGreeting = Array[String](["Greetings."])
 LinesSpeak = Array[String](["Hello.", "Please don't talk to me.", "I am trying to sleep.", "..."])
 LinesPurchase = Array[String](["Thank you for your patronage.", "(Sigh...)", "Great."])
+Text = "Talk"
 
 [node name="Label" parent="." index="0" unique_id=2133339578]
 visible = true
@@ -46,6 +47,8 @@ text = "Talk"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="1" unique_id=792104051]
 z_index = -1
 sprite_frames = SubResource("SpriteFrames_wyhr8")
+autoplay = "default"
+frame_progress = 0.70864266
 
 [node name="Dialogue" type="RichTextLabel" parent="." index="2" unique_id=1186879823]
 visible = false

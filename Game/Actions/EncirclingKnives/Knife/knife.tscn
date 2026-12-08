@@ -29,6 +29,7 @@ shape = SubResource("RectangleShape2D_bycn3")
 
 [node name="DamageArea" parent="." index="3" unique_id=1713322864 node_paths=PackedStringArray("CharacterOwner") instance=ExtResource("3_7uijj")]
 KnockbackForce = 0.0
+KnockbackDurration = 0.0
 Team = 1
 CharacterOwner = NodePath("..")
 Damage = 1

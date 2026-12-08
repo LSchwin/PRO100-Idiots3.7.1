@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://b10abho2euhv"]
+
+[ext_resource type="Script" uid="uid://bqfooqvchben8" path="res://UI/StartMenu/start_menu.gd" id="1_sjbyo"]
+[ext_resource type="PackedScene" uid="uid://dps3y1we7nxv6" path="res://UI/UIButton/ui_button.tscn" id="1_x5yf0"]
+[ext_resource type="FontFile" uid="uid://8vlqsmtheggr" path="res://Assets/Fonts/OldeTome.ttf" id="2_l6b62"]
+[ext_resource type="Script" uid="uid://du7rbubtw0rx" path="res://UI/UIButtonSelection/ui_button_selection.gd" id="2_tq152"]
+[ext_resource type="Texture2D" uid="uid://cdhj1pmljj732" path="res://Game/Entities/Pickup/DiamondPickup/diamond.png" id="6_gtpno"]
+[ext_resource type="Texture2D" uid="uid://dlmtxm4pe8j3i" path="res://Game/Entities/Pickup/ChipPickup/glint.png" id="6_rdjw6"]
+[ext_resource type="Texture2D" uid="uid://de22pp67331rt" path="res://UI/StartMenu/find_this.png" id="6_wfkio"]
+[ext_resource type="Script" uid="uid://bco5ytsagbucw" path="res://Game/Entities/Pickup/ChipPickup/chip_glint.gd" id="7_6ty8v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lp8ed"]
+atlas = ExtResource("6_rdjw6")
+region = Rect2(0, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kybiq"]
+atlas = ExtResource("6_rdjw6")
+region = Rect2(5, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eodu3"]
+atlas = ExtResource("6_rdjw6")
+region = Rect2(10, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whoiu"]
+atlas = ExtResource("6_rdjw6")
+region = Rect2(15, 0, 5, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y035q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lp8ed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kybiq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eodu3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whoiu")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="StartMenu" type="Control" unique_id=824762598]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = 767.0
+offset_bottom = 433.0
+script = ExtResource("1_sjbyo")
+
+[node name="Buttons" type="Node" parent="." unique_id=817905393 node_paths=PackedStringArray("buttons")]
+script = ExtResource("2_tq152")
+buttons = [NodePath("BtnStart"), NodePath("BtnReset"), NodePath("BtnBackToMenu")]
+
+[node name="BtnStart" parent="Buttons" unique_id=1432803026 instance=ExtResource("1_x5yf0")]
+custom_minimum_size = Vector2(90, 24)
+offset_left = 81.0
+offset_top = 199.0
+offset_right = -592.5
+offset_bottom = -209.0
+scale = Vector2(2, 2)
+text = "Invade Manor"
+color_default = Color(0, 0, 0, 0)
+color_hover = Color(0.85, 0.64529175, 0.12749998, 0)
+color_text_hover = Color(0.5890774, 0.67258775, 0.98708993, 1)
+metadata/_edit_group_ = true
+
+[node name="Background" parent="Buttons/BtnStart" index="0" unique_id=428066948]
+offset_right = 94.5
+color = Color(0, 0, 0, 0)
+
+[node name="Label" parent="Buttons/BtnStart" index="1" unique_id=1229452719]
+offset_right = 94.5
+text = "Invade Manor"
+horizontal_alignment = 0
+
+[node name="BtnReset" parent="Buttons" unique_id=1808450487 instance=ExtResource("1_x5yf0")]
+custom_minimum_size = Vector2(110, 24)
+offset_left = 103.0
+offset_top = 267.0
+offset_right = -549.5
+offset_bottom = -141.0
+scale = Vector2(2, 2)
+text = "Reset Your Run"
+color_default = Color(0, 0, 0, 0)
+color_hover = Color(0.85, 0.64529175, 0.12749998, 0)
+color_text_hover = Color(0.5890774, 0.67258775, 0.98708993, 1)
+metadata/_edit_group_ = true
+
+[node name="Background" parent="Buttons/BtnReset" index="0" unique_id=428066948]
+offset_right = 115.5
+color = Color(0, 0, 0, 0)
+
+[node name="Label" parent="Buttons/BtnReset" index="1" unique_id=1229452719]
+offset_right = 115.5
+text = "Reset Your Run"
+horizontal_alignment = 0
+
+[node name="BtnBackToMenu" parent="Buttons" unique_id=633236648 instance=ExtResource("1_x5yf0")]
+offset_left = 130.0
+offset_top = 331.0
+offset_right = -503.5
+offset_bottom = -77.0
+scale = Vector2(2, 2)
+text = "Back to Main Menu"
+color_default = Color(0, 0, 0, 0)
+color_hover = Color(0.85, 0.64529175, 0.12749998, 0)
+color_text_hover = Color(0.5890774, 0.67258775, 0.98708993, 1)
+metadata/_edit_group_ = true
+
+[node name="Background" parent="Buttons/BtnBackToMenu" index="0" unique_id=428066948]
+offset_right = 134.5
+color = Color(0, 0, 0, 0)
+
+[node name="Label" parent="Buttons/BtnBackToMenu" index="1" unique_id=1229452719]
+offset_right = 134.5
+text = "Back to Main Menu"
+horizontal_alignment = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2047148489]
+layout_mode = 0
+offset_left = -9.0
+offset_top = -30.0
+offset_right = 759.0
+offset_bottom = 132.0
+theme_override_fonts/normal_font = ExtResource("2_l6b62")
+theme_override_font_sizes/normal_font_size = 96
+bbcode_enabled = true
+text = "[wave][rainbow freq=0.01 val=0.5 sat=0.8 speed=5.0]Get Ready To Rob!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Diamond" type="Sprite2D" parent="." unique_id=766057334]
+position = Vector2(544.5, 186.00002)
+rotation = 0.2617994
+scale = Vector2(2, 2)
+texture = ExtResource("6_gtpno")
+
+[node name="SpriteGlint0" type="AnimatedSprite2D" parent="Diamond" unique_id=529957116]
+sprite_frames = SubResource("SpriteFrames_y035q")
+autoplay = "default"
+script = ExtResource("7_6ty8v")
+dist = 16
+
+[node name="SpriteGlint1" type="AnimatedSprite2D" parent="Diamond" unique_id=1902421331]
+sprite_frames = SubResource("SpriteFrames_y035q")
+autoplay = "default"
+script = ExtResource("7_6ty8v")
+dist = 16
+
+[node name="SpriteGlint2" type="AnimatedSprite2D" parent="Diamond" unique_id=1349087607]
+sprite_frames = SubResource("SpriteFrames_y035q")
+autoplay = "default"
+script = ExtResource("7_6ty8v")
+dist = 16
+
+[node name="FindThis" type="Sprite2D" parent="." unique_id=2145894784]
+position = Vector2(562.5, 228)
+texture = ExtResource("6_wfkio")
+
+[connection signal="animation_finished" from="Diamond/SpriteGlint0" to="Diamond/SpriteGlint0" method="_on_animation_finished"]
+[connection signal="animation_finished" from="Diamond/SpriteGlint1" to="Diamond/SpriteGlint1" method="_on_animation_finished"]
+[connection signal="animation_finished" from="Diamond/SpriteGlint2" to="Diamond/SpriteGlint2" method="_on_animation_finished"]
+
+[editable path="Buttons/BtnStart"]
+[editable path="Buttons/BtnReset"]
+[editable path="Buttons/BtnBackToMenu"]
