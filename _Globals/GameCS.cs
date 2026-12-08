@@ -41,6 +41,7 @@ public partial class GameCS : Node
 	public float CardCooldownMod { get; set; } = 1.0f;
 	public float TakenKnockbackMult { get; set { field = (value < 0) ? 0 : value; } } = 1.0f;
 	public float InflictedKnockbackMult { get; set { field = (value < 0) ? 0 : value; } } = 1.0f;
+	public bool TreasureCollected = false;
 
 
 	// Called when the node enters the scene tree for the first time.
