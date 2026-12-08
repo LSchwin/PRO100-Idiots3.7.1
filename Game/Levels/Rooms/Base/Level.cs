@@ -360,7 +360,7 @@ public partial class Level : Node2D
         {
             connectionList.Shuffle();
                 
-            GD.Print($"shuffle result: {connectionList.First().First().direction}");
+            //GD.Print($"shuffle result: {connectionList.First().First().direction}");
 
             if ((connectionList.First().First().direction == Room.ConnectDirection.Up) ||
                 (connectionList.First().First().direction == Room.ConnectDirection.Down)) { break; }
@@ -408,11 +408,6 @@ public partial class Level : Node2D
                 }
             } while(iterating);
         }
-    }
-
-    public void Populate()
-    {
-
     }
 
 	private void SpawnEnemies()
@@ -478,7 +473,7 @@ public partial class Level : Node2D
             {
                 if (Room.IsInstanceValid(room))
                 {
-                    tempScore += 1;
+                    if (room.enemyNode.GetChildCount() > 0) tempScore += 1;
                 }
             }
             branch.branchEnemyScore = tempScore;
@@ -494,7 +489,7 @@ public partial class Level : Node2D
             {
                 if (Room.IsInstanceValid(room))
                 {
-                    tempScore += 2;
+                    if (room.lootNode.GetChildCount() > 0) tempScore += 2;
                 }
             }
             branch.branchLootScore = tempScore;
@@ -506,6 +501,7 @@ public partial class Level : Node2D
         foreach (var branch in allBranches)
         {
             GD.Print("Start Branch");
+            int branchAttempts = 0;
 
             do
             {
@@ -514,9 +510,14 @@ public partial class Level : Node2D
                     var pickupType = GetRandomPickupType();
                     if (pickupType == Pickup.Type.Misc) continue;
                     var spawner = GetRandomLootSpawner(branch.rooms.ElementAt(i));
-                    if (spawner != null) PlacePickup(pickupType, spawner, branch);
+                    if (spawner != null)
+                    {
+                        PlacePickup(pickupType, spawner, branch);
+                    }
                     if (branch.branchLootScore < 0) break;
                 }
+                branchAttempts++;
+                if (branchAttempts == 100) break;
             } while (branch.branchLootScore > 0);
         }
 

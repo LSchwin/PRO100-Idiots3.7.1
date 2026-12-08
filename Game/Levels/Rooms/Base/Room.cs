@@ -78,12 +78,17 @@ public partial class Room : Node2D
 	public List<Connection> connectionsUp = new List<Connection>();
 	public List<Connection> connectionsDown = new List<Connection>();
 
+	public Node enemyNode;
+	public Node lootNode;
 
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
 	{
 		connectionLayer = GetNode<TileMapLayer>("ConnectionTileMapLayer");
 		decorLayer = GetNode<TileMapLayer>("TileMapLayer");
+
+		enemyNode = GetNode("Enemies");
+		lootNode = GetNode("Loot");
 
         rect = decorLayer.GetUsedRect();
 		rect.Size *= 32;
