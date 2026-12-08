@@ -1,9 +1,11 @@
 using Godot;
 using Godot.Collections;
+using Godot.NativeInterop;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using static Level;
 using static Room;
 using static System.Net.Mime.MediaTypeNames;
 using BranchRoomTypeArray = Godot.Collections.Array<Godot.Collections.Array<Room.RoomType>>;
@@ -58,6 +60,15 @@ public partial class Level : Node2D
     [Export]
     int numBranches = 0;
 
+    [Export]
+    int CardLootCost = 1;
+
+    [Export]
+    int HealLootCost = 1;
+
+    [Export]
+    int ChipLootCost = 1;
+
     public List<Branch> allBranches = new List<Branch>(); 
     List<Room> allRooms = new List<Room>();
 
@@ -90,6 +101,7 @@ public partial class Level : Node2D
         DeleteAllOpenConnections();
         ConfigureRoomScores();
         SpawnEnemies();
+        SpawnLoot();
         //GD.Print($"{allRooms.Count}");
     }
 
@@ -171,8 +183,9 @@ public partial class Level : Node2D
                                     cr.Size = createdRoom.rect.Size;
                                     cr.GlobalPosition = createdRoom.GlobalPosition;
                                     var color = new Color(0, 0.5f, 0f, 0.25f);
-                                    color.H += roomList.Count * 0.01f;
+                                    color.H += roomList.Count * 0.02f;
                                     cr.Color = color;
+                                    cr.ZIndex = -5;
 
                                     break;
                                 }
@@ -453,6 +466,7 @@ public partial class Level : Node2D
     private void ConfigureRoomScores()
     {
         SetBranchEnemyScores();
+        SetBranchLootScores();
     }
 
     private void SetBranchEnemyScores()
@@ -473,12 +487,143 @@ public partial class Level : Node2D
 
     private void SetBranchLootScores()
     {
-
+        foreach (var branch in allBranches)
+        {
+            int tempScore = 0;
+            foreach (var room in branch.rooms)
+            {
+                if (Room.IsInstanceValid(room))
+                {
+                    tempScore += 2;
+                }
+            }
+            branch.branchLootScore = tempScore;
+        }
     }
 
     private void SpawnLoot()
     {
+        foreach (var branch in allBranches)
+        {
+            GD.Print("Start Branch");
 
+            do
+            {
+                for (int i = branch.rooms.Count - 1; i > 0; i--)
+                {
+                    var pickupType = GetRandomPickupType();
+                    if (pickupType == Pickup.Type.Misc) continue;
+                    var spawner = GetRandomLootSpawner(branch.rooms.ElementAt(i));
+                    if (spawner != null) PlacePickup(pickupType, spawner, branch);
+                    if (branch.branchLootScore < 0) break;
+                }
+            } while (branch.branchLootScore > 0);
+        }
+
+        GD.Print("Fin With Loot");
+    }
+
+    private void PlacePickup(Pickup.Type pickupType, Node2D spawner, Branch branch)
+    {
+        switch (pickupType)
+        {
+            case Pickup.Type.Card:
+                var cardType = GetRandomCardType();
+                var listAllCards = GameCS.Instance.GetAllCards().Values.ToList();
+                var allSpecifiedCards = listAllCards.Where(c => c.Type == cardType);
+                var randomNum = GD.RandRange(0, allSpecifiedCards.Count() - 1);
+                if (randomNum != -1 && (allSpecifiedCards.Count() != 0))
+                {
+                    var chosenCard = allSpecifiedCards.ElementAt(randomNum);
+                    var cardPickupScene = GD.Load<PackedScene>("uid://cmr7obaxcatw4");
+                    var cardPickup = cardPickupScene.Instantiate<Pickup>();
+                    cardPickup.Card = chosenCard;
+                    cardPickup.PickupType = pickupType;
+                    spawner.AddChild(cardPickup);
+                    branch.branchLootScore -= CardLootCost;
+                }
+                break;
+
+            case Pickup.Type.Healing:
+                var healScene = GD.Load<PackedScene>("uid://b0eji0dga2jjx");
+                var healItem = healScene.Instantiate<Pickup>();
+                SetRandomHealValue(healItem);
+                spawner.AddChild(healItem);
+                branch.branchLootScore -= HealLootCost;
+                break;
+
+            case Pickup.Type.Chip:
+                var randChipValue = GD.RandRange(1, 25);
+                Entity.PopChips(Entity.CreateChips(randChipValue), spawner);
+                branch.branchLootScore -= ChipLootCost;
+                break;
+        }
+    }
+
+    private void SetRandomHealValue(Pickup healItem)
+    {
+        var randNum = GD.RandRange(1, 100);
+        if (randNum <= 2)
+        {
+            healItem.HealthChange = 99999;
+        }
+        else
+        {
+            healItem.HealthChange = GameCS.Instance.MaxHealth / 5;
+        }
+    }
+
+    private CardResource.CardType GetRandomCardType()
+    {
+        int randomNum = GD.RandRange(1, 100);
+        if (randomNum <= 20)
+        {
+            return CardResource.CardType.DoubleSided;
+        }
+        else if (randomNum <= 50)
+        {
+            return CardResource.CardType.Passive;
+        }
+        else
+        {
+            return CardResource.CardType.Active;
+        }
+    }
+
+    private Node2D GetRandomLootSpawner(Room room)
+    {
+        var lootSpawnerLayer = room.GetNode<Node2D>("Loot");
+        var lootSpawners = lootSpawnerLayer.GetChildren();
+
+        lootSpawners.Shuffle();
+        foreach (var spawner in lootSpawners)
+        {
+            if (spawner.GetChildren().Count != 0) continue;
+            return (Node2D)spawner;
+        }
+
+        return null;
+    }
+
+    private Pickup.Type GetRandomPickupType()
+    {
+        int randomNum = GD.RandRange(1, 100);
+        if (randomNum <= 4)
+        {
+            return Pickup.Type.Card;
+        }
+        else if (randomNum <= 10)
+        {
+            return Pickup.Type.Healing;
+        }
+        else if (randomNum <= 50)
+        {
+            return Pickup.Type.Chip;
+        }
+        else
+        {
+            return Pickup.Type.Misc;
+        }
     }
 
     private void EraseConnection(Room room, Connection connection, Vector2I tileCoordinates)

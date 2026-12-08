@@ -28,6 +28,8 @@ AvailableRooms = Dictionary[int, Array]({
 5: Array[PackedScene]([])
 })
 numBranches = 4
+CardLootCost = 12
+HealLootCost = 8
 
 [node name="Player" parent="." unique_id=1282068283 instance=ExtResource("3_gnqda")]
 position = Vector2(177, 202)
