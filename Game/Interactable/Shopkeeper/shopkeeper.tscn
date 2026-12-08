@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bjuxe07k7autp"]
+
+[ext_resource type="PackedScene" uid="uid://df6y63o58t3df" path="res://Game/Interactable/_Base/interactable.tscn" id="1_qgm3i"]
+[ext_resource type="Texture2D" uid="uid://disnw2iqisc03" path="res://Game/Interactable/Shopkeeper/shopkeeper_0.png" id="2_icg1a"]
+[ext_resource type="Script" uid="uid://d3ql48b8edwhh" path="res://Game/Interactable/Shopkeeper/Shopkeeper.cs" id="2_o4sd3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4sd3"]
+atlas = ExtResource("2_icg1a")
+region = Rect2(0, 0, 32, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw4li"]
+atlas = ExtResource("2_icg1a")
+region = Rect2(32, 0, 32, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wyhr8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4sd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kw4li")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rmtdw"]
+radius = 7.0
+
+[node name="Shopkeeper" unique_id=1170872593 instance=ExtResource("1_qgm3i")]
+script = ExtResource("2_o4sd3")
+LinesGreeting = Array[String](["Greetings."])
+LinesSpeak = Array[String](["Hello.", "Please don't talk to me.", "I am trying to sleep.", "..."])
+LinesPurchase = Array[String](["Thank you for your patronage.", "(Sigh...)", "Great."])
+
+[node name="Label" parent="." index="0" unique_id=2133339578]
+visible = true
+offset_left = -164.0
+offset_top = -49.0
+offset_right = 156.0
+offset_bottom = -9.0
+text = "Talk"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="1" unique_id=792104051]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_wyhr8")
+
+[node name="Dialogue" type="RichTextLabel" parent="." index="2" unique_id=1186879823]
+visible = false
+offset_left = -296.0
+offset_top = -96.0
+offset_right = -13.0
+offset_bottom = -7.0
+theme_override_constants/outline_size = 2
+text = "Hello."
+horizontal_alignment = 2
+vertical_alignment = 2
+visible_characters_behavior = 1
+
+[node name="Collision" type="CollisionShape2D" parent="." index="3" unique_id=2110315137]
+position = Vector2(-5, 0)
+shape = SubResource("CapsuleShape2D_rmtdw")
+
+[connection signal="Interacted" from="." to="." method="Speak"]
