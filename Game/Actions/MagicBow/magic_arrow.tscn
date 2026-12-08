@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bd0dp3gpdpmj1"]
+
+[ext_resource type="PackedScene" uid="uid://qalfv67jdq2v" path="res://Game/Actions/_Base/_ProjectileAction/_Projectile/projectile.tscn" id="1_f0egq"]
+[ext_resource type="Texture2D" uid="uid://bhh5pg86png8d" path="res://Game/Actions/MagicBow/MagicArrow.png" id="2_lauyt"]
+[ext_resource type="Script" uid="uid://ba32f3488ltmy" path="res://Game/Actions/MagicBow/MagicArrow.cs" id="2_x035w"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x035w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lauyt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2e8lr"]
+size = Vector2(48, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bx73l"]
+size = Vector2(43, 7)
+
+[node name="MagicArrow" unique_id=1603718596 instance=ExtResource("1_f0egq")]
+script = ExtResource("2_x035w")
+MoveSpeed = 700
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1250045358]
+sprite_frames = SubResource("SpriteFrames_x035w")
+
+[node name="DamageArea" parent="." index="1" unique_id=1713322864]
+Damage = 5
+NumPierces = 10000
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=2066234375]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_2e8lr")
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=1972887306]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_bx73l")

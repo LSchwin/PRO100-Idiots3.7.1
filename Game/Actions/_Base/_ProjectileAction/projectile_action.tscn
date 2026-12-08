@@ -8,3 +8,6 @@ script = ExtResource("2_dousb")
 ProjectileUID = ""
 
 [node name="Cooldown" type="Timer" parent="." index="1" unique_id=1365135257]
+
+[node name="ChargeUp" parent="." index="2" unique_id=993208908]
+one_shot = true

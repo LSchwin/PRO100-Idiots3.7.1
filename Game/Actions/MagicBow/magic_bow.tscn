@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://c4om7iwonojq4"]
+
+[ext_resource type="PackedScene" uid="uid://b3p4f1203pfkx" path="res://Game/Actions/_Base/_ProjectileAction/projectile_action.tscn" id="1_w3qu8"]
+[ext_resource type="Script" uid="uid://cejchsmagalua" path="res://Game/Actions/MagicBow/MagicBow.cs" id="2_bx73l"]
+[ext_resource type="Texture2D" uid="uid://cxo3h1lux4cfw" path="res://Game/Actions/MagicBow/MagicBow-Sheet.png" id="3_3wt4e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vwol"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fi8qs"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwuif"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cioxv"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aswvw"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fuxl0"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pymeu"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5yhw3"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scbsq"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iydmo"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkkcq"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldisp"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m73h2"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjmq0"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(832, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11ly6"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(896, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r0ywe"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnhf6"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_niqb7"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pg6o6"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85v7b"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v0bya"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vwol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fi8qs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwuif")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cioxv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aswvw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fuxl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pymeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5yhw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scbsq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iydmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkkcq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldisp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m73h2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjmq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11ly6")
+}],
+"loop": 0,
+"name": &"BowCharge",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r0ywe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnhf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_niqb7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pg6o6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85v7b")
+}],
+"loop": 0,
+"name": &"BowFire",
+"speed": 15.0
+}]
+
+[node name="MagicBow" unique_id=1122220393 instance=ExtResource("1_w3qu8")]
+script = ExtResource("2_bx73l")
+ProjectileUID = "uid://bd0dp3gpdpmj1"
+Lifespan = 7.0
+ChargeUpTime = 1.0
+
+[node name="BowSprite" type="AnimatedSprite2D" parent="." index="3" unique_id=677664185]
+sprite_frames = SubResource("SpriteFrames_v0bya")
+animation = &"BowCharge"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2napystf7hie"]
+
+[ext_resource type="PackedScene" uid="uid://c4om7iwonojq4" path="res://Game/Actions/MagicBow/magic_bow.tscn" id="1_1toqe"]
+[ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="1_6mqb2"]
+
+[resource]
+script = ExtResource("1_6mqb2")
+Action = ExtResource("1_1toqe")
+Name = "Magic Bow"
+Description = "Summons a magic bow that shoots an arrow that pierces infinitley"
+metadata/_custom_type_script = "uid://qkw8vi0mpkh3"
