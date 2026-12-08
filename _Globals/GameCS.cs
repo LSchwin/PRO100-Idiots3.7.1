@@ -54,11 +54,14 @@ public partial class GameCS : Node
 		var encirclingKnives = cards["Encircling Knives"];
 		var stonewall = cards["Stonewall"];
 		var rapidFire = cards["Rapid Fire"];
+		var magicBow = cards["Magic Bow"];
 
 		AddToDeck(firework);
 		MoveToHand(firework);
-		AddToDeck(bullRush);
-		MoveToHand(bullRush);
+		//AddToDeck(bullRush);
+		//MoveToHand(bullRush);
+		//AddToDeck(magicBow);
+		//MoveToHand(magicBow);
 		//AddToDeck(briars);
 		//AddToDeck(encirclingKnives);
 		AddToDeck(stonewall);
@@ -247,6 +250,14 @@ public partial class GameCS : Node
 		Instance.Health = Instance.MaxHealth;
 		Instance.Atk = Instance.BaseAtk;
 		Instance.AtkCooldown = Instance.BaseAtkCooldown;
+		foreach(CardResource card in GetHand())
+		{
+			RemoveFromHand(card);
+		}
+		foreach(CardResource card in GetDeck())
+		{
+			RemoveFromDeck(card);
+		}
 	}
 
 	public static float GetCardCooldownMod() => Instance.CardCooldownMod;
