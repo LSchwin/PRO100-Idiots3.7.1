@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SceneResource" format=3 uid="uid://sw32334aul7f"]
+
+[ext_resource type="PackedScene" uid="uid://j6kme4868r24" path="res://Game/Levels/Level/Manor/Manor.tscn" id="1_dqdew"]
+[ext_resource type="Script" uid="uid://cyjko2wchlffu" path="res://_Globals/Scenes/scene_resource.gd" id="2_0sbip"]
+
+[resource]
+script = ExtResource("2_0sbip")
+scene_name = "Manor Level"
+scene_packed = ExtResource("1_dqdew")
+metadata/_custom_type_script = "uid://cyjko2wchlffu"

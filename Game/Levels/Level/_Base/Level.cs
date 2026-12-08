@@ -87,7 +87,7 @@ public partial class Level : Node2D
         allBranches.Add(mainBranch);
 
         ColorRect cr = new ColorRect();
-        AddChild(cr);
+        room1.AddChild(cr);
         cr.Size = room1.rect.Size;
         cr.GlobalPosition = room1.GlobalPosition;
         var color = new Color(0, 0.5f, 0f, 0.25f);
@@ -188,7 +188,7 @@ public partial class Level : Node2D
                                     allRooms.Add(oldRoom);
 
                                     ColorRect cr = new ColorRect();
-                                    AddChild(cr);
+                                    createdRoom.AddChild(cr);
                                     cr.Size = createdRoom.rect.Size;
                                     cr.GlobalPosition = createdRoom.GlobalPosition;
                                     var color = new Color(0, 0.5f, 0f, 0.25f);
