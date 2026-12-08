@@ -87,6 +87,8 @@ public partial class Room : Node2D
 		connectionLayer = GetNode<TileMapLayer>("ConnectionTileMapLayer");
 		decorLayer = GetNode<TileMapLayer>("TileMapLayer");
 
+		connectionLayer.Hide();
+
 		enemyNode = GetNode("Enemies");
 		lootNode = GetNode("Loot");
 
