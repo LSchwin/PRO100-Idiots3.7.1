@@ -68,11 +68,11 @@ region = Rect2(896, 0, 64, 64)
 atlas = ExtResource("3_3wt4e")
 region = Rect2(0, 64, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jnhf6"]
-atlas = ExtResource("3_3wt4e")
-region = Rect2(64, 64, 64, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_niqb7"]
+atlas = ExtResource("3_3wt4e")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bx73l"]
 atlas = ExtResource("3_3wt4e")
 region = Rect2(128, 64, 64, 64)
 
@@ -141,10 +141,10 @@ animations = [{
 "texture": SubResource("AtlasTexture_r0ywe")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jnhf6")
+"texture": SubResource("AtlasTexture_niqb7")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_niqb7")
+"texture": SubResource("AtlasTexture_bx73l")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pg6o6")
@@ -160,9 +160,9 @@ animations = [{
 [node name="MagicBow" unique_id=1122220393 instance=ExtResource("1_w3qu8")]
 script = ExtResource("2_bx73l")
 ProjectileUID = "uid://bd0dp3gpdpmj1"
-Lifespan = 7.0
+Lifespan = 6.0
 ChargeUpTime = 1.0
 
 [node name="BowSprite" type="AnimatedSprite2D" parent="." index="3" unique_id=677664185]
 sprite_frames = SubResource("SpriteFrames_v0bya")
-animation = &"BowCharge"
+animation = &"BowFire"

@@ -19,15 +19,11 @@ public partial class MagicBow : ProjectileAction
         if (!bowSprite.IsPlaying() && currentAnim == 1)
         {
             Fire(direcFacing);
-        }else if(!bowSprite.IsPlaying() && currentAnim == 2)
-        {
-            //Despawn();
         }
     }
 
     public override void Attack(Direction direc)
     {
-        GD.Print(chargingUp);
         if (!chargingUp)
         {
             ChargeBow(direc);
