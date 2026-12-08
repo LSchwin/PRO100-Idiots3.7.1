@@ -12,4 +12,5 @@ Passive = {
 }
 Name = "Test Passive"
 Description = "A passive card for testing."
+Type = 1
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"

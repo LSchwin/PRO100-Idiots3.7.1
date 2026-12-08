@@ -16,14 +16,14 @@ public abstract partial class Character : Entity
             Velocity = Knockback;
         }
     }
-    public async Task ApplyKnockback(Vector2 direc, float force, float duration)
+    public virtual async Task ApplyKnockback(Vector2 direc, float force, float duration)
     {
         if (canTakeKb)
         {
             if (!IsTakingKb)
             {
-                Velocity = new Vector2(0, 0);
                 Knockback = direc * force;
+                Velocity = new Vector2(Knockback.X, Velocity.Y);
                 IsTakingKb = true;
                 await DelaysCS.Wait(duration);
                 IsTakingKb = false;

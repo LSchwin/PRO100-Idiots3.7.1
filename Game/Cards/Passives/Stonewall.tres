@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://my4mu18ximcp"]
+
+[ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="1_l3smh"]
+
+[resource]
+script = ExtResource("1_l3smh")
+Passive = {
+"inflictedKnockback": 1.75,
+"takenKnockback": 0.5
+}
+Name = "Stonewall"
+Description = "Reduces knockback you take and increases knockback taken by enemies."
+Type = 1
+metadata/_custom_type_script = "uid://qkw8vi0mpkh3"

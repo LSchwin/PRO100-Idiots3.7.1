@@ -7,5 +7,6 @@
 script = ExtResource("1_cf3oq")
 PassiveAction = ExtResource("1_yf75x")
 Name = "Briars"
+Description = "Deal damage to nearby enemies whenever you get hit."
 Type = 1
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"

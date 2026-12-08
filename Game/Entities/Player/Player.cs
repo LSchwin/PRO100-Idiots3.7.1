@@ -478,10 +478,18 @@ public partial class Player : Character
 			Direction atkDir = GetPlayerDirection();
 			card.OnCooldown = true;
 			Action atkInst = card.GetAction().Instantiate<Action>();
-			atkInst.SetActionOwner((Player)this);
+		
+            atkInst.SetActionOwner((Player)this);
 			atkInst.Team = ETeam.Player;
 			AddChild(atkInst);
+
+            if (FindChild("DamageArea") != null)
+            {
+                atkInst.GetNode<DamageArea>("DamageArea").KnockbackDurration *= GameCS.Instance.InflictedKnockbackMult;
+                atkInst.GetNode<DamageArea>("DamageArea").KnockbackForce *= GameCS.Instance.InflictedKnockbackMult;
+            }
             atkInst.Attack(atkDir);
+
 			EmitSignal(SignalName.CardUsed, card);
 			await DelaysCS.Wait(card.BaseCooldown);
 			card.OnCooldown = false;
@@ -494,9 +502,13 @@ public partial class Player : Character
 		isAtking = true;
 		sprite.Animation = "melee_attack";
         KnifeSwing SwingInst = knifeSwingScene.Instantiate<KnifeSwing>();
+
 		SwingInst.Team = ETeam.Player;
 		SwingInst.entityOwner = this;
 		AddChild(SwingInst);
+
+        SwingInst.GetNode<DamageArea>("DamageArea").KnockbackForce *= GameCS.Instance.InflictedKnockbackMult;
+        GD.Print(SwingInst.GetNode<DamageArea>("DamageArea").KnockbackForce + " knockback");
         SwingInst.Attack(direction);
 
         await DelaysCS.Wait(GameCS.Instance.AtkCooldown);
@@ -508,9 +520,16 @@ public partial class Player : Character
 	{
         canThrow = false;
         ThrowingCard throwingCardInst = throwingCardScene.Instantiate<ThrowingCard>();
-		throwingCardInst.Team = ETeam.Player;
+
+        throwingCardInst.Team = ETeam.Player;
 		throwingCardInst.entityOwner = this;
         AddChild(throwingCardInst);
+
+        if (FindChild("DamageArea") != null)
+        {
+            throwingCardInst.GetNode<DamageArea>("DamageArea").KnockbackDurration *= GameCS.Instance.InflictedKnockbackMult;
+            throwingCardInst.GetNode<DamageArea>("DamageArea").KnockbackForce *= GameCS.Instance.InflictedKnockbackMult;
+        }
         throwingCardInst.Attack(direction);
 
         await DelaysCS.Wait(GameCS.Instance.AtkCooldown);
@@ -671,5 +690,10 @@ public partial class Player : Character
 		{
 			deckLayer.Call("close");
 		}
+	}
+
+	public override async Task ApplyKnockback(Vector2 direc, float force, float duration)
+	{
+		await base.ApplyKnockback(direc, force * GameCS.Instance.TakenKnockbackMult, duration * GameCS.Instance.TakenKnockbackMult);
 	}
 }

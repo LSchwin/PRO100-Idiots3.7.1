@@ -55,11 +55,11 @@ func refresh() -> void:
 	background.size -= Vector2(4,4)
 	background.position += Vector2(2,2)
 	
-	if card.Action and card.PassiveAction: # Both Active & Passive Action
+	if card.Type == 2: # Both Active & Passive Action
 		color_default = COLOR_ACTIVE_PASSIVE
 		color_hover = COLOR_ACTIVE_PASSIVE_HOVER
 		type_icon.texture = ICON_DIAMOND
-	elif card.Action: # Just Active
+	elif card.Type == 0: # Just Active
 		color_default = COLOR_ACTIVE
 		color_hover = COLOR_ACTIVE_HOVER
 		type_icon.texture = ICON_SPADE

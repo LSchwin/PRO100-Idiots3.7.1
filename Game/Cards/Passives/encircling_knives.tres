@@ -7,6 +7,6 @@
 script = ExtResource("1_cplyf")
 PassiveAction = ExtResource("1_ghmro")
 Name = "Encircling Knives"
-Description = "Summons a ring of knives that circle the player, dealing damage and blocking projectiles"
+Description = "Summons a ring of knives that circle the player, dealing damage and blocking projectiles."
 Type = 1
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"

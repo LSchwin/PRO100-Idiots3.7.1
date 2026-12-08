@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://baojxacg276wf" path="res://Game/Entities/Player/player.tscn" id="4_bycn3"]
 [ext_resource type="PackedScene" uid="uid://cuoa4h2ljtlb" path="res://Game/Entities/Enemy/Chamberlain/chamberlain.tscn" id="5_fkynn"]
 [ext_resource type="PackedScene" uid="uid://cr0yk4eradkd3" path="res://Game/Entities/Enemy/Artillerist/artillerist.tscn" id="5_r0dqm"]
+[ext_resource type="PackedScene" uid="uid://cfvea80lt7px1" path="res://Game/Entities/Enemy/Charlie/charlie_test.tscn" id="6_bycn3"]
 
 [node name="EnemyTestLevel" type="Node2D" unique_id=1499752467]
 script = ExtResource("1_rjkag")
@@ -21,13 +22,16 @@ tile_set = ExtResource("3_fkynn")
 
 [node name="Chamberlain" parent="Enemies" unique_id=2002048278 instance=ExtResource("5_fkynn")]
 position = Vector2(198, 101)
-Health = 1
+Health = 20
 
 [node name="Artillerist" parent="Enemies" unique_id=1282068283 instance=ExtResource("5_r0dqm")]
 position = Vector2(-275, 42)
 EnemyScore = 0
 Health = 1
 drops = Dictionary[PackedScene, float]({})
+
+[node name="CharlieTest" parent="Enemies" unique_id=1913118955 instance=ExtResource("6_bycn3")]
+position = Vector2(100, 99)
 
 [node name="Loot" type="Node2D" parent="." unique_id=1124457309]
 

@@ -6,7 +6,6 @@
 [node name="ThrowingCard" unique_id=1122220393 instance=ExtResource("1_ohitg")]
 script = ExtResource("2_vpv7x")
 ProjectileUID = "uid://xdmggv83i66l"
-Cooldown = 0.5
 
 [node name="Spawner" type="ColorRect" parent="." index="2" unique_id=151340687]
 offset_top = -3.0
