@@ -21,6 +21,6 @@ func set_card(_card: CardResource) -> void:
 
 func start_cooldown() -> void:
 	if not card: return
-	timer.start(card.BaseCooldown)
+	timer.start(card.BaseCooldown * GameCS.GetCardCooldownMod())
 	progress_bar.max_value = card.BaseCooldown
 	progress_bar.step = progress_bar.max_value / 16.0

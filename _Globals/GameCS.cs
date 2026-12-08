@@ -15,6 +15,7 @@ public partial class GameCS : Node
 	public GDArray hand = new GDArray();
 	public GDArray passiveActions = new GDArray();
 	public readonly float BaseAtkCooldown = 0.5f;
+	public readonly float BaseCardCooldown = 1.0f;
 	public readonly int BaseHealth = 50;
 	public readonly int BaseAtk = 5;
 	public readonly float BaseTakenKnockback = 1.0f;
@@ -37,6 +38,7 @@ public partial class GameCS : Node
 	} = 50;
 	public int Atk { get; set { field = (value < 0) ? 0 : value; } }
 	public float AtkCooldown { get; set { field = (value < 0) ? 0 : value; } } = 0.5f;
+	public float CardCooldownMod { get; set; } = 1.0f;
 	public float TakenKnockbackMult { get; set { field = (value < 0) ? 0 : value; } } = 1.0f;
 	public float InflictedKnockbackMult { get; set { field = (value < 0) ? 0 : value; } } = 1.0f;
 
@@ -51,6 +53,7 @@ public partial class GameCS : Node
 		var briars = cards["Briars"];
 		var encirclingKnives = cards["Encircling Knives"];
 		var stonewall = cards["Stonewall"];
+		var rapidFire = cards["Rapid Fire"];
 
 		AddToDeck(firework);
 		MoveToHand(firework);
@@ -59,6 +62,7 @@ public partial class GameCS : Node
 		//AddToDeck(briars);
 		//AddToDeck(encirclingKnives);
 		AddToDeck(stonewall);
+		AddToDeck(rapidFire);
 	}
 
 	public static Dictionary<string, CardResource> FetchCards()
@@ -176,6 +180,7 @@ public partial class GameCS : Node
 		int health = Instance.BaseHealth;
 		int atk = Instance.BaseAtk;
 		float cooldown = Instance.BaseAtkCooldown;
+		float cardCooldown = Instance.BaseCardCooldown;
 		float takenKnockback = Instance.BaseTakenKnockback;
 		float inflictedKnockback = Instance.BaseInflictedKnockback;
 
@@ -193,9 +198,9 @@ public partial class GameCS : Node
 			var dict = card.GetPassives();
 			if (dict.ContainsKey("attackMult")) atk = (int) Math.Round(atk * (float)dict["attackMult"]);
 			if (dict.ContainsKey("healthMult")) health = (int) Math.Round(health * (float)dict["healthMult"]);
-			if (dict.ContainsKey("takenKnockback")) takenKnockback *= (float)dict["takenKnockback"];
+            if (dict.ContainsKey("cardCooldown")) cardCooldown *= (float)dict["cardCooldown"];
+            if (dict.ContainsKey("takenKnockback")) takenKnockback *= (float)dict["takenKnockback"];
 			if (dict.ContainsKey("inflictedKnockback")) inflictedKnockback *= (float)dict["inflictedKnockback"];
-
 		}
 
 		// then special passive actions (e.g. briars)
@@ -224,6 +229,7 @@ public partial class GameCS : Node
 		}
 		Instance.Atk = atk;
 		Instance.AtkCooldown = cooldown;
+		Instance.CardCooldownMod = cardCooldown;
 		Instance.TakenKnockbackMult = takenKnockback;
 		Instance.InflictedKnockbackMult = inflictedKnockback;
 
@@ -231,7 +237,8 @@ public partial class GameCS : Node
 			$"\nhealth:{Instance.Health}/{Instance.MaxHealth}" +
 			$"\natk cooldown:{Instance.AtkCooldown}" +
 			$"\nknockback taken:{Instance.TakenKnockbackMult}" +
-			$"\nknockback dealt:{Instance.InflictedKnockbackMult}");
+			$"\nknockback dealt:{Instance.InflictedKnockbackMult}" +
+			$"\ncard cooldown mod:{Instance.CardCooldownMod}");
 	}
 
 	public static void ResetStats()
@@ -241,4 +248,7 @@ public partial class GameCS : Node
 		Instance.Atk = Instance.BaseAtk;
 		Instance.AtkCooldown = Instance.BaseAtkCooldown;
 	}
+
+	public static float GetCardCooldownMod() => Instance.CardCooldownMod;
+
 }

@@ -491,7 +491,7 @@ public partial class Player : Character
             atkInst.Attack(atkDir);
 
 			EmitSignal(SignalName.CardUsed, card);
-			await DelaysCS.Wait(card.BaseCooldown);
+			await DelaysCS.Wait(card.BaseCooldown * GameCS.Instance.CardCooldownMod);
 			card.OnCooldown = false;
 		}
     }
