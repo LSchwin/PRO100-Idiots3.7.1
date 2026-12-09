@@ -84,14 +84,14 @@ public partial class Level : Node2D
         mainBranch.rooms.Add(room1);
         allBranches.Add(mainBranch);
 
-        ColorRect cr = new ColorRect();
-        room1.AddChild(cr);
-        cr.Size = room1.rect.Size;
-        cr.GlobalPosition = room1.GlobalPosition;
-        var color = new Color(0, 0.5f, 0f, 0.25f);
-        color.H += mainBranch.rooms.Count * 0.02f;
-        cr.Color = color;
-        cr.ZIndex = -5;
+        //ColorRect cr = new ColorRect();
+        //room1.AddChild(cr);
+        //cr.Size = room1.rect.Size;
+        //cr.GlobalPosition = room1.GlobalPosition;
+        //var color = new Color(0, 0.5f, 0f, 0.25f);
+        //color.H += mainBranch.rooms.Count * 0.02f;
+        //cr.Color = color;
+        //cr.ZIndex = -5;
 
         Generate(mainBranch.rooms);
     }
@@ -185,14 +185,14 @@ public partial class Level : Node2D
                                     //GD.Print($"CreatedRoomID{createdRoom.GetInstanceId()}");
                                     allRooms.Add(oldRoom);
 
-                                    ColorRect cr = new ColorRect();
-                                    createdRoom.AddChild(cr);
-                                    cr.Size = createdRoom.rect.Size;
-                                    cr.GlobalPosition = createdRoom.GlobalPosition;
-                                    var color = new Color(0, 0.5f, 0f, 0.25f);
-                                    color.H += roomList.Count * 0.02f;
-                                    cr.Color = color;
-                                    cr.ZIndex = -5;
+                                    //ColorRect cr = new ColorRect();
+                                    //createdRoom.AddChild(cr);
+                                    //cr.Size = createdRoom.rect.Size;
+                                    //cr.GlobalPosition = createdRoom.GlobalPosition;
+                                    //var color = new Color(0, 0.5f, 0f, 0.25f);
+                                    //color.H += roomList.Count * 0.02f;
+                                    //cr.Color = color;
+                                    //cr.ZIndex = -5;
 
                                     break;
                                 }
