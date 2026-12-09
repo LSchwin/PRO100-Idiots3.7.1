@@ -506,6 +506,8 @@ public partial class Player : Character
 		SwingInst.Team = ETeam.Player;
 		SwingInst.entityOwner = this;
 		AddChild(SwingInst);
+		SwingInst.HitAction += () => HitKnockback(direction);
+		
 
         SwingInst.GetNode<DamageArea>("DamageArea").KnockbackForce *= GameCS.Instance.InflictedKnockbackMult;
         GD.Print(SwingInst.GetNode<DamageArea>("DamageArea").KnockbackForce + " knockback");
@@ -515,6 +517,14 @@ public partial class Player : Character
 		isAtking = false;
         canAttack = true;
     }
+
+	private void HitKnockback(Direction direc)
+	{
+		if(direc == Direction.Down)
+		{
+			Velocity = new(0, -500);
+		}
+	}
 
 	private async Task ThrowingCardAttack(Direction direction)
 	{

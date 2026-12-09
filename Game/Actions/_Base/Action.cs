@@ -27,6 +27,8 @@ public partial class Action : Node2D
     public ETeam Team { get; set; }
     // Team is set by the owner of the action
     // Remember to do that or else the action will damage the owner
+    [Signal]
+    public delegate void HitActionEventHandler();
 
     public override void _Ready()
     {
@@ -34,6 +36,7 @@ public partial class Action : Node2D
         {
             GetNode<DamageArea>("DamageArea").Team = this.Team;
             GetNode<DamageArea>("DamageArea").CharacterOwner = (Character)entityOwner;
+            GetNode<DamageArea>("DamageArea").Hit += () => EmitSignal(SignalName.HitAction);
         }
         if (FindChild("Sprite") != null)
         {

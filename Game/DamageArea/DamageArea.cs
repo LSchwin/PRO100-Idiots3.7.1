@@ -63,9 +63,9 @@ public partial class DamageArea : Area2D
     private void DealDamage(Entity entity)
     {
         // Damage colliding entity if not on same team
-        EmitSignal(SignalName.Hit);
         if(entity is Character)
         {
+            EmitSignal(SignalName.Hit);
             DealKnockback((Character)entity);
         }
         NumPierces = (NumPierces <= 0) ? NumPierces : NumPierces - 1;
