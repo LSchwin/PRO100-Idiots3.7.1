@@ -649,11 +649,18 @@ public partial class Level : Node2D
 
     private void EraseConnection(Room room, Connection connection, Vector2I tileCoordinates)
     {
-        //GD.Print("HEREEEREERERE" + room.decorLayer.GetCellTileData(connection.coordinatesLocal));
         room.decorLayer.EraseCell(connection.coordinatesLocal - tileCoordinates);
         room.decorLayer.EraseCell(connection.coordinatesLocal + tileCoordinates);
         room.decorLayer.EraseCell(connection.coordinatesLocal);
         room.connectionLayer.EraseCell(connection.coordinatesLocal);
+        if (tileCoordinates.X == 0)
+        {
+            room.decorLayer.SetCell(connection.coordinatesLocal, 0, new Vector2I(4, 0));
+        }
+        else
+        {
+            room.decorLayer.SetCell(connection.coordinatesLocal, 0, new Vector2I(1, 1));
+        }
     }
 
     /// <summary>
@@ -666,19 +673,17 @@ public partial class Level : Node2D
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 
-        int test = 0;
-        //GD.PrintRich("[color=GREEN]im so big and round");
+        //int test = 0;
         GD.Print($"allUsedRooms.Count = {allBranches.Count}");
         foreach(var roomList in allBranches)
         {
             GD.Print($"roomList.Count = {roomList.rooms.Count}");
             foreach (var room in roomList.rooms)
             {
-                GD.Print($"DELETED CONNECTIONS IN ROOM{test}");
-                test++;
+                //GD.Print($"DELETED CONNECTIONS IN ROOM{test}");
+                //test++;
                 foreach (var list in room.allConnections)
                 {
-                    //GD.Print($"list.Count = {list.Count}");
                     foreach (var connection in list)
                     {
                         if (!Room.IsInstanceValid(connection.connectedRoom) && connection.open)
@@ -688,7 +693,6 @@ public partial class Level : Node2D
 
                         if (connection.open)
                         {
-                            //GD.Print($"{connection.connectedRoom.Position}");
                             switch (connection.direction)
                             {
                                 case Room.ConnectDirection.Left:
