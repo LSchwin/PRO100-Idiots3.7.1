@@ -153,7 +153,7 @@ tile_set = ExtResource("2_tyh5v")
 tile_set = ExtResource("2_igbev")
 
 [node name="BackgroundTileMapLayer" type="TileMapLayer" parent="." unique_id=517852405]
-z_index = -1
+z_index = -5
 tile_set = SubResource("TileSet_s2msc")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=666185102]
