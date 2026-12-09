@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 			if row >= deck_buttons.size():
 				row = 0
 			select_row(row)
-	if Input.is_action_just_pressed("knife_attack") and not calling_card and not (Selector.is_active() or GameCS.GetDeck().size() >= 1):
+	if Input.is_action_just_pressed("knife_attack") and not calling_card:
 		if GameCS.hand.size() > 0:
 			var card: CardResource = GameCS.hand[GameCS.hand.size()-1]
 			GameCS.RemoveFromHand(card)

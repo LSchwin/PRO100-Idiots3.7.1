@@ -158,7 +158,7 @@ public partial class Player : Character
         }
 
 		if (!inUI)
-			direction = Input.GetAxis("left", "right");
+			direction = Mathf.Ceil(Input.GetAxis("left", "right"));
 		else
 			direction = 0.0f;
 		if(direction != 0)

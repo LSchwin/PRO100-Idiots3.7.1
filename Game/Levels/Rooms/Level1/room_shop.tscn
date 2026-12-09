@@ -24,22 +24,18 @@ tile_map_data = PackedByteArray("AAABAAIAAAABAAIAAAABAAMAAAABAAMAAAABAAQAAAABAAQ
 
 [node name="CardPurchase0" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=1282068283 instance=ExtResource("2_25c5d")]
 position = Vector2(208, 235)
-Cost = 0
 Card = ExtResource("3_yyta2")
 
 [node name="CardPurchase1" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="1" unique_id=689349312 instance=ExtResource("2_25c5d")]
 position = Vector2(272, 235)
-Cost = 0
 Card = ExtResource("3_yyta2")
 
 [node name="CardPurchase2" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="2" unique_id=195187270 instance=ExtResource("2_25c5d")]
 position = Vector2(336, 235)
-Cost = 0
 Card = ExtResource("3_yyta2")
 
 [node name="CardPurchase3" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="3" unique_id=1609186176 instance=ExtResource("2_25c5d")]
 position = Vector2(400, 235)
-Cost = 0
 Card = ExtResource("3_yyta2")
 
 [node name="Shopkeeper" parent="." index="5" unique_id=1170872593 instance=ExtResource("4_iacm3")]
@@ -62,6 +58,8 @@ vertical_alignment = 1
 
 [node name="GreetingArea" type="Area2D" parent="." index="7" unique_id=2085710761]
 position = Vector2(301, 223)
+collision_layer = 0
+monitorable = false
 
 [node name="Collision" type="CollisionShape2D" parent="GreetingArea" index="0" unique_id=446718285]
 position = Vector2(17, -10.5)
