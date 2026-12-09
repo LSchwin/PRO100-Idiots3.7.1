@@ -69,6 +69,6 @@ void fragment() {
 	noi3e = quantize(noi3e, 2.0);
 	noise.r = 1.0 - (noi3e.r + noi3e.g + noi3e.b) * 0.5;
 	noise.g =  1.0 - (no2se.r + no2se.g + no2se.b) * 0.5;
-	COLOR.rgb += noise.rgb;
+	COLOR.rgb += noise.rgb * 0.5;
 	COLOR *= modulate;
 }

@@ -447,7 +447,14 @@ public partial class Player : Character
 					sprite.Animation = "idle";
 					sprite.SpeedScale = 1;
 					break;
-
+				case States.WallCling:
+					sprite.Animation = "wall_cling";
+					sprite.SpeedScale = 1;
+					break;
+				case States.WallJump:
+					sprite.Animation = "idle";
+					sprite.SpeedScale = 1;
+					break;
 				default:
 					break;
 			}

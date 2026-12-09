@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b7kyy0k4u5eyh" path="res://Game/Entities/Player/melee_attack.png" id="4_70t3k"]
 [ext_resource type="Texture2D" uid="uid://b3axqsggdfkp3" path="res://Game/Entities/Player/walk.png" id="4_5028t"]
 [ext_resource type="PackedScene" uid="uid://s2hxq7ymanu2" path="res://UI/PlayerLayer/player_layer.tscn" id="5_5028t"]
+[ext_resource type="Texture2D" uid="uid://d4jansvv7d2je" path="res://Game/Entities/Player/wall_cling.png" id="6_87dig"]
 [ext_resource type="AudioStream" uid="uid://6e1oc6oncih0" path="res://Assets/Sounds/player-damage.wav" id="7_yptuu"]
 [ext_resource type="AudioStream" uid="uid://be2pk71k0sga4" path="res://Assets/Sounds/slash2.wav" id="8_87dig"]
 [ext_resource type="AudioStream" uid="uid://nqj3yflg6thr" path="res://Assets/Sounds/slash1.wav" id="9_uai14"]
@@ -90,6 +91,10 @@ region = Rect2(128, 0, 32, 32)
 atlas = ExtResource("4_5028t")
 region = Rect2(160, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4son"]
+atlas = ExtResource("6_87dig")
+region = Rect2(0, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_4njyg"]
 animations = [{
 "frames": [{
@@ -166,6 +171,14 @@ animations = [{
 "loop": 1,
 "name": &"walk",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4son")
+}],
+"loop": 1,
+"name": &"wall_cling",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtx54"]
@@ -200,7 +213,7 @@ instance_shader_parameters/dissolve = 0.0
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="Model" index="0" unique_id=1749627644]
 sprite_frames = SubResource("SpriteFrames_4njyg")
-animation = &"idle"
+animation = &"wall_cling"
 autoplay = "idle"
 
 [node name="Collision" parent="." index="1" unique_id=1544639454]
