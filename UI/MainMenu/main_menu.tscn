@@ -25,7 +25,7 @@ color = Color(0, 0, 0, 1)
 [node name="BackgroundSearchlight0" type="Polygon2D" parent="." unique_id=331817652 node_paths=PackedStringArray("others")]
 position = Vector2(-76.00001, -45.000004)
 rotation = 0.2617994
-color = Color(0.56078434, 0.4117647, 0.039215688, 0.2)
+color = Color(0.56, 0.41244, 0.039199997, 1)
 polygon = PackedVector2Array(1080, 400, 1295.3601, 74.266754, 0, 0)
 script = ExtResource("2_iyy2y")
 others = [NodePath("../BackgroundSearchlight1"), NodePath("../BackgroundSearchlight2")]
@@ -33,13 +33,13 @@ others = [NodePath("../BackgroundSearchlight1"), NodePath("../BackgroundSearchli
 [node name="BackgroundSearchlight1" type="Polygon2D" parent="." unique_id=518406144]
 position = Vector2(-76.00001, -45.000004)
 rotation = 0.2617994
-color = Color(0.56108564, 0.41140202, 0.03876, 0.5)
+color = Color(0.56, 0.41244, 0.039199997, 0.5882353)
 polygon = PackedVector2Array(1080, 400, 1295.3601, 74.266754, 0, 0)
 
 [node name="BackgroundSearchlight2" type="Polygon2D" parent="." unique_id=1679285606]
 position = Vector2(-76.00001, -45.000004)
 rotation = 0.2617994
-color = Color(0.56108564, 0.41140202, 0.03876, 0.5)
+color = Color(0.56, 0.41244, 0.039199997, 0.19607843)
 polygon = PackedVector2Array(1080, 400, 1295.3601, 74.266754, 0, 0)
 
 [node name="Title" type="RichTextLabel" parent="." unique_id=1922367028]

@@ -585,7 +585,7 @@ offset_left = 267.0
 offset_top = 276.0
 offset_right = 407.0
 offset_bottom = 300.0
-text = "BNHRL"
+text = "bnhrl"
 color_hover = Color(0.32441664, 0.255, 0.5, 1)
 metadata/_edit_group_ = true
 
@@ -595,7 +595,7 @@ offset_right = 140.0
 [node name="Label" parent="CreditsBnhrl" index="1" unique_id=1229452719]
 offset_left = 24.0
 offset_right = 164.0
-text = "BNHRL"
+text = "bnhrl"
 
 [node name="Icon" parent="CreditsBnhrl" index="2" unique_id=2056268851]
 texture = ExtResource("5_87nxd")
@@ -629,6 +629,11 @@ libraries/ = SubResource("AnimationLibrary_7a56r")
 libraries/Cellulizer = SubResource("AnimationLibrary_3iqm3")
 
 [connection signal="pressed" from="BtnMenu" to="." method="_on_btn_menu_pressed"]
+[connection signal="pressed" from="CreditsLSchwin" to="." method="_on_credits_l_schwin_pressed"]
+[connection signal="pressed" from="CreditsSoup" to="." method="_on_credits_soup_pressed"]
+[connection signal="pressed" from="CreditsCatjug" to="." method="_on_credits_catjug_pressed"]
+[connection signal="pressed" from="CreditsBnhrl" to="." method="_on_credits_bnhrl_pressed"]
+[connection signal="pressed" from="CreditsCellulizer" to="." method="_on_credits_cellulizer_pressed"]
 
 [editable path="CreditsLSchwin"]
 [editable path="CreditsSoup"]
