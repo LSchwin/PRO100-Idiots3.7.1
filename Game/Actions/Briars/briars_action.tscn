@@ -3,6 +3,70 @@
 [ext_resource type="PackedScene" uid="uid://c3gn3gvhm3m1m" path="res://Game/Actions/_Base/passive_action.tscn" id="1_lxuk6"]
 [ext_resource type="Script" uid="uid://bkh6fhq43ilyx" path="res://Game/Actions/Briars/BriarsAction.cs" id="2_4pnh6"]
 [ext_resource type="PackedScene" uid="uid://vvqotoj4crx" path="res://Game/Actions/Explosion/explosion.tscn" id="3_r6nxl"]
+[ext_resource type="Texture2D" uid="uid://iq26scgjedux" path="res://Game/Actions/Briars/briars_sheet.png" id="4_4pnh6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pnh6"]
+atlas = ExtResource("4_4pnh6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6nxl"]
+atlas = ExtResource("4_4pnh6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml67q"]
+atlas = ExtResource("4_4pnh6")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bs7m"]
+atlas = ExtResource("4_4pnh6")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48sl3"]
+atlas = ExtResource("4_4pnh6")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2rwh"]
+atlas = ExtResource("4_4pnh6")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ty7vq"]
+atlas = ExtResource("4_4pnh6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ty7vq"]
+animations = [{
+"frames": [{
+"duration": 0.1,
+"texture": null
+}, {
+"duration": 0.15,
+"texture": SubResource("AtlasTexture_4pnh6")
+}, {
+"duration": 0.15,
+"texture": SubResource("AtlasTexture_r6nxl")
+}, {
+"duration": 0.15,
+"texture": SubResource("AtlasTexture_ml67q")
+}, {
+"duration": 0.15,
+"texture": SubResource("AtlasTexture_1bs7m")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_48sl3")
+}, {
+"duration": 0.15,
+"texture": SubResource("AtlasTexture_e2rwh")
+}, {
+"duration": 0.15,
+"texture": SubResource("AtlasTexture_ty7vq")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"Trigger",
+"speed": 5.0
+}]
 
 [node name="BriarsAction" unique_id=1376775862 instance=ExtResource("1_lxuk6")]
 script = ExtResource("2_4pnh6")
@@ -11,3 +75,10 @@ damage = 1
 [node name="Explosion" parent="." index="0" unique_id=1025920924 instance=ExtResource("3_r6nxl")]
 Lifespan = 0.0
 ExplosionSize = 30.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." index="1" unique_id=676084013]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_ty7vq")
+animation = &"Trigger"
+frame = 8
+frame_progress = 1.0

@@ -7,10 +7,12 @@ public partial class BriarsAction : PassiveAction
     [Export]
     private int damage;
     private bool isActioning;
+    private AnimatedSprite2D sprite;
 
     public override void _Ready()
     {
         explosion = GetNode<Explosion>("Explosion");
+        sprite = GetNode<AnimatedSprite2D>("Sprite");
         explosion.SetDamage(damage);
     }
 
@@ -27,6 +29,7 @@ public partial class BriarsAction : PassiveAction
     {
         if (!isActioning)
         {
+            sprite.Play("Trigger");
             isActioning = true;
             explosion.team = Team;
             explosion.Explode();
