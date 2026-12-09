@@ -44,6 +44,8 @@ public partial class Pickup : WorldObject
 
     public virtual void Interacted()
     {
+        if (Dead) return;
+
         GameCS.Instance.Money += Chips;
         GameCS.Instance.Health += HealthChange;
         if (Card != null)

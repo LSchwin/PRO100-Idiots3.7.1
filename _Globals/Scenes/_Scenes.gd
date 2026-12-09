@@ -25,7 +25,7 @@ func fetch_scenes() -> Dictionary[String, PackedScene]:
 # Swapping
 func swap(scene: String, _fade_in := 0.25, _fade_out := 0.25) -> void:
 	if not scenes.has(scene):
-		push_warning("\"" + scene + "\" does not exist in our SCENES dictionary! (Add it in res://_Globals/Scenes/List/)")
+		push_warning("\"" + scene + "\" does not exist in our scenes dictionary! (Add it in res://_Globals/Scenes/List/)")
 		return
 	
 	Selector.disable()

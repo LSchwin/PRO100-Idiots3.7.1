@@ -3,15 +3,22 @@ using System;
 
 public partial class ExitWindow : Interactable
 {
-	bool broken = false;
+    [Export]
+	public bool Broken = false;
+
+    public override void _Ready()
+    {
+        base._Ready();
+        if (Broken) { GetNode<AnimatedSprite2D>("Window").Play("broken"); }
+    }
 
     public void OnAreaEntered(Area2D area)
     {
-        if (broken) return;
+        if (Broken) return;
         if (area is DamageArea) 
         {
             Vector2 direction = GlobalPosition.DirectionTo(area.GlobalPosition) * -1;
-            broken = true;
+            Broken = true;
             GetNode<AnimatedSprite2D>("Window").Play("broken");
 
             Node2D pieces = GetNode<Node2D>("Pieces");
@@ -28,21 +35,21 @@ public partial class ExitWindow : Interactable
 
     public override void Hover()
     {
-        if (!broken || !GameCS.Instance.TreasureCollected) return;
+        if (!Broken || !GameCS.Instance.TreasureCollected) return;
 
         base.Hover();
     }
 
     public override void Unhover()
     {
-        if (!broken || !GameCS.Instance.TreasureCollected) return;
+        if (!Broken || !GameCS.Instance.TreasureCollected) return;
 
         base.Unhover();
     }
 
     public override void Interact()
     {
-        if (!broken || !GameCS.Instance.TreasureCollected) return;
+        if (!Broken || !GameCS.Instance.TreasureCollected) return;
         GameCS.Instance.TreasureCollected = false;
         ScenesCS.Swap("Start Menu");
         base.Interact();

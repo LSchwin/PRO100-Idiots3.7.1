@@ -4,6 +4,15 @@ extends Control
 func _ready() -> void:
 	$Buttons.activate()
 	update_stats()
+	$Title.text = ["Get Ready To Rob!",
+				   "Hot Free Loot Near You!",
+				   "Eat the Rich",
+				   "It's Robbin' Time",
+				   "Quick, Easy Money",
+				   "[font_size=64]Prime Time For Crime Time",
+				   "Hello, I like money!",
+				   "[font_size=64]Insert Cash Or Select Payment Type",
+				  ].pick_random()
 
 @onready var stats: RichTextLabel = $Stats
 func update_stats() -> void:

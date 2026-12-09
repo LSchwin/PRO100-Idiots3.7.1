@@ -16,14 +16,14 @@ public partial class GameCS : Node
 	public GDArray passiveActions = new GDArray();
 	public readonly float BaseAtkCooldown = 0.5f;
 	public readonly float BaseCardCooldown = 1.0f;
-	public readonly int BaseHealth = 50;
+	public readonly int BaseHealth = 40;
 	public readonly int BaseAtk = 5;
 	public readonly float BaseTakenKnockback = 1.0f;
 	public readonly float BaseInflictedKnockback = 1.0f;
 
 	public float Notoriety { get; set { field = (value < 0.0f) ? 0.0f : value; } }
 	public int Money { get; set { field = (value < 0) ? 0 : value; } }
-	public int MaxHealth { get; set { field = (value < 0) ? 0 : value; } } = 50;
+	public int MaxHealth { get; set { field = (value < 0) ? 0 : value; } } = 40;
 	public int Health
 	{
 		get;
@@ -35,7 +35,7 @@ public partial class GameCS : Node
 					? 0
 					: value;
 		}
-	} = 50;
+	} = 40;
 	public int Atk { get; set { field = (value < 0) ? 0 : value; } }
 	public float AtkCooldown { get; set { field = (value < 0) ? 0 : value; } } = 0.5f;
 	public float CardCooldownMod { get; set; } = 1.0f;
@@ -57,16 +57,16 @@ public partial class GameCS : Node
 		var rapidFire = cards["Rapid Fire"];
 		var magicBow = cards["Magic Bow"];
 
-		AddToDeck(firework);
-		MoveToHand(firework);
+		//AddToDeck(firework);
+		//MoveToHand(firework);
 		//AddToDeck(bullRush);
 		//MoveToHand(bullRush);
 		//AddToDeck(magicBow);
 		//MoveToHand(magicBow);
 		//AddToDeck(briars);
 		//AddToDeck(encirclingKnives);
-		AddToDeck(stonewall);
-		AddToDeck(rapidFire);
+		//AddToDeck(stonewall);
+		//AddToDeck(rapidFire);
 	}
 
 	public static Dictionary<string, CardResource> FetchCards()

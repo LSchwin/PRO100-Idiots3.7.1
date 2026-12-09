@@ -24,6 +24,9 @@ func _on_btn_start_pressed() -> void:
 func _on_btn_settings_pressed() -> void:
 	Scenes.swap("Settings")
 
+func _on_btn_credits_pressed() -> void:
+	Scenes.swap("Credits")
+
 func _on_btn_quit_pressed() -> void:
 	Persistent.save_settings()
 	Selector.disable()

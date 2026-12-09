@@ -1,5 +1,19 @@
 [gd_scene format=3 uid="uid://j6kme4868r24"]
 
 [ext_resource type="PackedScene" uid="uid://cuxghuk5ns5q2" path="res://Game/Levels/Level/_Base/Level.tscn" id="1_44mnb"]
+[ext_resource type="PackedScene" uid="uid://crxiopac17plc" path="res://Game/Levels/Rooms/TestingRooms/TestRoom2.tscn" id="2_jjb7n"]
+[ext_resource type="PackedScene" uid="uid://cfhkbshutwp6j" path="res://Game/Levels/Rooms/TestingRooms/TestRoom3.tscn" id="3_mofp1"]
+[ext_resource type="PackedScene" uid="uid://0uvpi7lg3f3b" path="res://Game/Levels/Rooms/TestingRooms/ben_test_room.tscn" id="4_tbe04"]
+[ext_resource type="PackedScene" uid="uid://c0vnt2x2do4e2" path="res://Game/Levels/Rooms/TestingRooms/TestTreasureRoom.tscn" id="5_in6mj"]
+[ext_resource type="PackedScene" uid="uid://b2aucy4tr2vjc" path="res://Game/Levels/Rooms/Level1/room_end.tscn" id="6_prhiw"]
+[ext_resource type="PackedScene" uid="uid://bmku6b5tptm11" path="res://Game/Levels/Rooms/Level1/room_shop.tscn" id="7_mj8o5"]
 
 [node name="Level" unique_id=1729542830 instance=ExtResource("1_44mnb")]
+AvailableRooms = Dictionary[int, Array]({
+0: Array[PackedScene]([ExtResource("2_jjb7n"), ExtResource("3_mofp1"), ExtResource("4_tbe04")]),
+1: Array[PackedScene]([ExtResource("5_in6mj"), ExtResource("5_in6mj"), ExtResource("5_in6mj")]),
+2: Array[PackedScene]([]),
+3: Array[PackedScene]([ExtResource("6_prhiw")]),
+4: Array[PackedScene]([ExtResource("7_mj8o5")]),
+5: Array[PackedScene]([])
+})
