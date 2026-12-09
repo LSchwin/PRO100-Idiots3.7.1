@@ -5,29 +5,22 @@ using System.Threading.Tasks;
 public abstract partial class Character : Entity
 {
     public Vector2 Knockback;
-    public bool IsTakingKb = false;
-    protected bool canTakeKb = true;
+    [Export]
+    protected float knockbackMultiplier = 1.0f;
+    [Export]
+    protected float knockbackLerpSpeed = 16.0f;
 
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
-        if (IsTakingKb)
-        {
-            Velocity = Knockback;
-        }
+        Velocity += Knockback;
+        if (Knockback.Length() >= 2.0f)
+            Knockback = LerpHelperCS.Lerp(Knockback, Vector2.Zero, knockbackLerpSpeed, (float)delta);
+        else 
+            Knockback = Vector2.Zero;
     }
-    public virtual async Task ApplyKnockback(Vector2 direc, float force, float duration)
+    public virtual async Task ApplyKnockback(Vector2 direc, float force)
     {
-        if (canTakeKb)
-        {
-            if (!IsTakingKb)
-            {
-                Knockback = direc * force;
-                Velocity = new Vector2(Knockback.X, Velocity.Y);
-                IsTakingKb = true;
-                await DelaysCS.Wait(duration);
-                IsTakingKb = false;
-            }
-        }
+        Knockback = direc * force * 0.4f * knockbackMultiplier;
     }
 }

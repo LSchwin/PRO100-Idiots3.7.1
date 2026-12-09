@@ -28,17 +28,17 @@ public static class LerpHelperCS
     /// Linearly interpolates between two Vector2s, accounting for delta time.
     /// </summary>
     /// <returns>The in-between value.</returns>
-	public static float Lerp(Vector2 from, Vector2 to, float previousWeight, float delta)
+	public static Vector2 Lerp(Vector2 from, Vector2 to, float previousWeight, float delta)
     {
-        return (float)GDScriptClass().Call("lv2", from, to, previousWeight, delta);
+        return (Vector2)GDScriptClass().Call("lv2", from, to, previousWeight, delta);
     }
 
     /// <summary>
     /// Linearly interpolates between two Vector3s, accounting for delta time.
     /// </summary>
     /// <returns>The in-between value.</returns>
-	public static float Lerp(Vector3 from, Vector3 to, float previousWeight, float delta)
+	public static Vector3 Lerp(Vector3 from, Vector3 to, float previousWeight, float delta)
     {
-        return (float)GDScriptClass().Call("lv3", from, to, previousWeight, delta);
+        return (Vector3)GDScriptClass().Call("lv3", from, to, previousWeight, delta);
     }
 }

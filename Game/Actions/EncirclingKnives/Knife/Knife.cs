@@ -7,7 +7,6 @@ public partial class Knife : Character
     public override void _Ready()
     {
         base._Ready();
-        canTakeKb = false;
         sprite = GetNode<Sprite2D>("Model/Sprite");
     }
 

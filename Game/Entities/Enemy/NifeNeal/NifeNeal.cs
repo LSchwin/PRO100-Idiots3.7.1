@@ -17,10 +17,9 @@ public partial class NifeNeal : Enemy
 
     protected override void ProcessMovement(double delta)
     {
-        if (IsTakingKb)
-        {
+        if (Knockback.Length() >= 20.0f)
             State = EEnemyState.Knockback;
-        }
+
         switch (State)
         {
             case EEnemyState.Idle:

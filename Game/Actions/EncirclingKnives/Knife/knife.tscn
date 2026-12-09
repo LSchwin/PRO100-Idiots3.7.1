@@ -14,6 +14,8 @@ size = Vector2(11, 20)
 [node name="Knife" unique_id=1282068283 groups=["DoNotCollide_0"] instance=ExtResource("1_or8sf")]
 collision_layer = 4
 script = ExtResource("2_85hym")
+knockbackMultiplier = 0.0
+knockbackLerpSpeed = 16.0
 Team = 1
 Health = 3
 ITime = 0.5
@@ -29,7 +31,6 @@ shape = SubResource("RectangleShape2D_bycn3")
 
 [node name="DamageArea" parent="." index="3" unique_id=1713322864 node_paths=PackedStringArray("CharacterOwner") instance=ExtResource("3_7uijj")]
 KnockbackForce = 0.0
-KnockbackDurration = 0.0
 Team = 1
 CharacterOwner = NodePath("..")
 Damage = 1

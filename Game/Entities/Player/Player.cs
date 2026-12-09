@@ -210,10 +210,8 @@ public partial class Player : Character
         NewVelocity = ProcessJump(delta, NewVelocity);
         NewVelocity = ProcessWallCling(delta, NewVelocity);
 
-		if (IsTakingKb)
-		{
+        if (Knockback.Length() >= 20.0f)
 			CurrState = States.Knockback;
-		}
 
         switch (CurrState)
 		{
@@ -485,7 +483,6 @@ public partial class Player : Character
 
             if (FindChild("DamageArea") != null)
             {
-                atkInst.GetNode<DamageArea>("DamageArea").KnockbackDurration *= GameCS.Instance.InflictedKnockbackMult;
                 atkInst.GetNode<DamageArea>("DamageArea").KnockbackForce *= GameCS.Instance.InflictedKnockbackMult;
             }
             atkInst.Attack(atkDir);
@@ -520,10 +517,18 @@ public partial class Player : Character
 
 	private void HitKnockback(Direction direc)
 	{
-		if(direc == Direction.Down)
+		switch (direc)
 		{
-			Velocity = new(0, -500);
-		}
+			case Direction.Down:
+				ApplyKnockback(new(0, -1), 900.0f);
+				break;
+			case Direction.Right:
+                ApplyKnockback(new(-1, 0), 400.0f);
+                break;
+			case Direction.Left:
+                ApplyKnockback(new(1, 0), 400.0f);
+                break;
+        }
 	}
 
 	private async Task ThrowingCardAttack(Direction direction)
@@ -537,7 +542,6 @@ public partial class Player : Character
 
         if (FindChild("DamageArea") != null)
         {
-            throwingCardInst.GetNode<DamageArea>("DamageArea").KnockbackDurration *= GameCS.Instance.InflictedKnockbackMult;
             throwingCardInst.GetNode<DamageArea>("DamageArea").KnockbackForce *= GameCS.Instance.InflictedKnockbackMult;
         }
         throwingCardInst.Attack(direction);
@@ -703,8 +707,8 @@ public partial class Player : Character
 		}
 	}
 
-	public override async Task ApplyKnockback(Vector2 direc, float force, float duration)
+	public override async Task ApplyKnockback(Vector2 direc, float force)
 	{
-		await base.ApplyKnockback(direc, force * GameCS.Instance.TakenKnockbackMult, duration * GameCS.Instance.TakenKnockbackMult);
+		await base.ApplyKnockback(direc, force * GameCS.Instance.TakenKnockbackMult);
 	}
 }

@@ -51,6 +51,10 @@ public partial class Pickup : WorldObject
         if (Card != null)
         {
             GameCS.AddToDeck(Card);
+            if (GameCS.Instance.deck.Count < 3 && !GameCS.GetHand().Contains(Card))
+            {
+                GameCS.MoveToHand(Card);
+            }
         }
 
         Die();

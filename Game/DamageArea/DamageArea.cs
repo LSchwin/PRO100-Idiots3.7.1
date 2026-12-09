@@ -7,8 +7,6 @@ public partial class DamageArea : Area2D
     [Export]
     public float KnockbackForce = 500.0f;
     [Export]
-    public float KnockbackDurration = 0.2f;
-    [Export]
     public ETeam Team { get; set; } = ETeam.None;
     [Export]
     public Character CharacterOwner;
@@ -84,8 +82,7 @@ public partial class DamageArea : Area2D
         if (CharacterOwner != null)
         {
             Vector2 knockbackDir = (character.GlobalPosition - CharacterOwner.GlobalPosition).Normalized();
-            character.ApplyKnockback(knockbackDir, KnockbackForce, KnockbackDurration);
-            //GD.Print(knockbackDir);
+            character.ApplyKnockback(knockbackDir, KnockbackForce);
         }
     }
 
