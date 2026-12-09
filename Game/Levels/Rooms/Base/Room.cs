@@ -96,7 +96,6 @@ public partial class Room : Node2D
 		rect.Size *= 32;
 
 		SetConnections();
-
 	}
 
 

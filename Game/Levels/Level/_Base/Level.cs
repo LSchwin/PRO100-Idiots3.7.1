@@ -5,9 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using static Level;
 using static Room;
-using static System.Net.Mime.MediaTypeNames;
 using BranchRoomTypeArray = Godot.Collections.Array<Godot.Collections.Array<Room.RoomType>>;
 using Connection = Room.Connection;
 using PackedSceneArray = Godot.Collections.Array<Godot.PackedScene>;
@@ -357,7 +355,20 @@ public partial class Level : Node2D
                 return false;
             }
         }
-    
+
+        foreach (var branch in allBranches)
+        {
+            foreach (var room in branch.rooms)
+            {
+                if (room == newRoom || !Room.IsInstanceValid(room)) continue;
+                if (newRoom.rect.Intersects(room.rect))
+                {
+                    GD.Print("new:" + newRoom.rect + " old:" + room.rect);
+                    GD.PrintRich("[color=RED]FAILED");
+                    return false;
+                }
+            }
+        }
         
         return true;
     }
