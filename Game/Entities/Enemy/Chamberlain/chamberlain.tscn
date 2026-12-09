@@ -76,10 +76,10 @@ idleSpeed = 60
 chaseSpeed = 100
 EnemyScore = 1
 StopWhenAttacking = true
-Health = 35
+Health = 16
 ITime = 0.25
 MaxDrops = 1
-NumChips = 9
+NumChips = 5
 
 [node name="Model" parent="." index="0" unique_id=794789529]
 material = SubResource("ShaderMaterial_kktkq")

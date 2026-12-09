@@ -84,9 +84,9 @@ script = ExtResource("2_sheu2")
 chaseSpeed = 175
 Actions = Array[PackedScene]([ExtResource("3_sheu2")])
 EnemyScore = 1
-Health = 15
+Health = 6
 ITime = 0.15
-NumChips = 17
+NumChips = 3
 
 [node name="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
 sprite_frames = SubResource("SpriteFrames_sheu2")

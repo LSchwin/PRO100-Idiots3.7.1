@@ -192,7 +192,7 @@ AmntOfDashGhosts = 4
 knockbackMultiplier = 1.0
 knockbackLerpSpeed = 16.0
 Team = 1
-ITime = 0.5
+ITime = 0.8
 DeathFadeOutTime = 1.25
 
 [node name="Model" parent="." index="0" unique_id=794789529]

@@ -70,7 +70,7 @@ size = Vector2(51, 48)
 [node name="CharlieTest" unique_id=1282068283 instance=ExtResource("1_qbpfk")]
 script = ExtResource("2_o2amy")
 EnemyScore = 1
-Health = 8
+Health = 6
 ITime = 0.25
 NumChips = 1
 

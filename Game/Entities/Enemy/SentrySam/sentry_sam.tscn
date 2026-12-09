@@ -74,9 +74,9 @@ speed = 25
 avoidDistance = 175
 Actions = Array[PackedScene]([ExtResource("3_njtmq")])
 EnemyScore = 1
-Health = 20
+Health = 12
 ITime = 0.25
-NumChips = 3
+NumChips = 4
 
 [node name="Model" parent="." index="0" unique_id=794789529]
 material = SubResource("ShaderMaterial_m1dax")
