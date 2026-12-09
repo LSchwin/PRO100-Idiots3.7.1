@@ -651,7 +651,7 @@ public partial class Player : Character
 		}
     }
 
-	private void UpdatePassiveActions()
+	public void UpdatePassiveActions()
 	{
 		foreach(Node2D action in GetNode<Node2D>("PassiveActions").GetChildren())
 		{
