@@ -95,6 +95,10 @@ region = Rect2(160, 0, 32, 32)
 atlas = ExtResource("6_87dig")
 region = Rect2(0, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_baosx"]
+atlas = ExtResource("6_87dig")
+region = Rect2(32, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_4njyg"]
 animations = [{
 "frames": [{
@@ -175,6 +179,9 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a4son")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_baosx")
 }],
 "loop": 1,
 "name": &"wall_cling",
@@ -215,6 +222,7 @@ instance_shader_parameters/dissolve = 0.0
 sprite_frames = SubResource("SpriteFrames_4njyg")
 animation = &"wall_cling"
 autoplay = "idle"
+frame_progress = 0.73074913
 
 [node name="Collision" parent="." index="1" unique_id=1544639454]
 position = Vector2(0, 2)
