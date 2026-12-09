@@ -182,15 +182,18 @@ public partial class Player : Character
         if ((Input.IsActionJustReleased("dash") && isSprinting) || inUI)
             isSprinting = false;
 
+		if (direction > 0.0f)
+            sprite.FlipH = true;
+		else if (direction < 0.0f)
+			sprite.FlipH = false;
+
         if (Velocity.X > 0)
 		{
-			sprite.FlipH = true;
 			FacingRight = true;
 			wallDetect.Position = new Vector2(12.5f, 2);
 		} 
 		else if (Velocity.X < 0)
 		{
-			sprite.FlipH = false;
             FacingRight = false;
             wallDetect.Position = new Vector2(-12.5f, 2);
         }
@@ -520,8 +523,8 @@ public partial class Player : Character
 		switch (direc)
 		{
 			case Direction.Down:
-				ApplyKnockback(new(0, -1), 900.0f);
-				break;
+                Velocity = new(Velocity.X, -500);
+                break;
 			case Direction.Right:
                 ApplyKnockback(new(-1, 0), 400.0f);
                 break;
@@ -582,7 +585,7 @@ public partial class Player : Character
 	{
 		PackedScene scene = GD.Load<PackedScene>("uid://cpu6bpre70y1m");
         var inst = scene.Instantiate<Ghost>();
-		inst.FlipH = FacingRight;
+		inst.FlipH = sprite.FlipH;
 		AddSibling(inst);
 		inst.Position = Position;
 		EmitSignal(SignalName.DashGhostSpawn);
