@@ -183,20 +183,17 @@ public partial class Player : Character
             isSprinting = false;
 
 		if (direction > 0.0f)
-            sprite.FlipH = true;
-		else if (direction < 0.0f)
-			sprite.FlipH = false;
-
-        if (Velocity.X > 0)
 		{
 			FacingRight = true;
 			wallDetect.Position = new Vector2(12.5f, 2);
-		} 
-		else if (Velocity.X < 0)
+			sprite.FlipH = true;
+		}
+		else if (direction < 0.0f)
 		{
             FacingRight = false;
             wallDetect.Position = new Vector2(-12.5f, 2);
-        }
+            sprite.FlipH = false;
+		}
 
 		if (!IsOnFloor() && !IsDashing && !isSprinting)
 		{
