@@ -22,4 +22,4 @@ func _on_credits_bnhrl_pressed() -> void:
 	OS.shell_open("https://bnhrl.itch.io/")
 
 func _on_credits_cellulizer_pressed() -> void:
-	OS.shell_open("https://itch.io/profile/chiefcuptain")
+	OS.shell_open("https://cellulizer.itch.io/")
