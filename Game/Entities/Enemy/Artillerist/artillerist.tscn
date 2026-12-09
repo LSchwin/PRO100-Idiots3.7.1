@@ -6,6 +6,49 @@
 [ext_resource type="PackedScene" uid="uid://sara4ouoatq5" path="res://Game/Actions/ThrowingCard/throwing_card.tscn" id="3_g7ala"]
 [ext_resource type="Texture2D" uid="uid://vd3pl4nbb80" path="res://Game/Entities/Enemy/Artillerist/target.png" id="4_4wng5"]
 [ext_resource type="PackedScene" uid="uid://b0eji0dga2jjx" path="res://Game/Entities/Pickup/HealthPickup/health_pickup.tscn" id="5_7bsqf"]
+[ext_resource type="Shader" uid="uid://ndinj0p81oqy" path="res://Assets/Shaders/entity_placeholder.gdshader" id="5_h8a05"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_53gr1"]
+frequency = 0.0754
+domain_warp_enabled = true
+domain_warp_type = 2
+domain_warp_amplitude = 30.705
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_50oof"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_53gr1")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_53gr1"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kktkq"]
+noise_type = 5
+frequency = 0.0754
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_53gr1"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_kktkq")
+color_ramp = SubResource("Gradient_53gr1")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ssdip"]
+noise_type = 3
+frequency = 0.0754
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ygly6"]
+noise = SubResource("FastNoiseLite_ssdip")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mnni1"]
+shader = ExtResource("5_h8a05")
+shader_parameter/scroll_dir = Vector2(1, 1)
+shader_parameter/offset = Vector2(1, 1)
+shader_parameter/rotation = 0.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_50oof")
+shader_parameter/noise_twoxture = SubResource("NoiseTexture2D_ygly6")
+shader_parameter/noise_threexture = SubResource("NoiseTexture2D_53gr1")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4wng5"]
 animations = [{
@@ -36,16 +79,19 @@ drops = Dictionary[PackedScene, float]({
 ExtResource("5_7bsqf"): 0.05
 })
 
-[node name="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
+[node name="Model" parent="." index="0" unique_id=794789529]
+material = SubResource("ShaderMaterial_mnni1")
+
+[node name="AnimatedSprite2D" parent="Model" index="0" unique_id=1749627644]
 sprite_frames = SubResource("SpriteFrames_4wng5")
 
-[node name="LeftTarget" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="1" unique_id=1918858754]
+[node name="LeftTarget" type="Sprite2D" parent="Model" index="1" unique_id=1918858754]
 visible = false
 modulate = Color(1, 1, 1, 0.78431374)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_4wng5")
 
-[node name="RightTarget" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="2" unique_id=727852744]
+[node name="RightTarget" type="Sprite2D" parent="Model" index="2" unique_id=727852744]
 visible = false
 modulate = Color(1, 1, 1, 0.78431374)
 scale = Vector2(0.5, 0.5)
@@ -67,6 +113,9 @@ Damage = 2
 [node name="Collision" type="CollisionShape2D" parent="DamageArea" index="0" unique_id=853687920]
 position = Vector2(1, 1.5)
 shape = SubResource("RectangleShape2D_j12nw")
+
+[node name="AttackTimer" parent="." index="6" unique_id=1444643560]
+wait_time = 2.25
 
 [node name="AttackWindup" parent="." index="7" unique_id=539132553]
 wait_time = 0.25

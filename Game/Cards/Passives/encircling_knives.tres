@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="1_cplyf"]
 [ext_resource type="PackedScene" uid="uid://dtvap3oy5btsh" path="res://Game/Actions/EncirclingKnives/Knife/encircling_knives_action.tscn" id="1_ghmro"]
+[ext_resource type="Texture2D" uid="uid://btiaosiof76kv" path="res://Game/Actions/EncirclingKnives/Knife.png" id="2_b013q"]
 
 [resource]
 script = ExtResource("1_cplyf")
@@ -9,4 +10,5 @@ PassiveAction = ExtResource("1_ghmro")
 Name = "Encircling Knives"
 Description = "Summons a ring of knives that circle the player, dealing damage and blocking projectiles."
 Type = 1
+Texture = ExtResource("2_b013q")
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"

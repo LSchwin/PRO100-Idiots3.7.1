@@ -4,6 +4,49 @@
 [ext_resource type="Texture2D" uid="uid://bfc53tpdw64uh" path="res://Game/Entities/Enemy/SentrySam/sentry_sam.png" id="2_80feu"]
 [ext_resource type="Script" uid="uid://dibedp3mymueg" path="res://Game/Entities/Enemy/SentrySam/SentrySam.cs" id="2_njtmq"]
 [ext_resource type="PackedScene" uid="uid://b7lesglukwnks" path="res://Game/Actions/Firework/firework_action.tscn" id="3_njtmq"]
+[ext_resource type="Shader" uid="uid://ndinj0p81oqy" path="res://Assets/Shaders/entity_placeholder.gdshader" id="4_yy3d8"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_53gr1"]
+frequency = 0.0754
+domain_warp_enabled = true
+domain_warp_type = 2
+domain_warp_amplitude = 30.705
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_50oof"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_53gr1")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_53gr1"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kktkq"]
+noise_type = 5
+frequency = 0.0754
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_53gr1"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_kktkq")
+color_ramp = SubResource("Gradient_53gr1")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ssdip"]
+noise_type = 3
+frequency = 0.0754
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ygly6"]
+noise = SubResource("FastNoiseLite_ssdip")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m1dax"]
+shader = ExtResource("4_yy3d8")
+shader_parameter/scroll_dir = Vector2(1, 1)
+shader_parameter/offset = Vector2(1, 1)
+shader_parameter/rotation = 0.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_50oof")
+shader_parameter/noise_twoxture = SubResource("NoiseTexture2D_ygly6")
+shader_parameter/noise_threexture = SubResource("NoiseTexture2D_53gr1")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_njtmq"]
 animations = [{
@@ -31,15 +74,14 @@ speed = 25
 avoidDistance = 175
 Actions = Array[PackedScene]([ExtResource("3_njtmq")])
 EnemyScore = 1
-IsSwarmable = false
-BaseSpawnWeight = 0
-SpawnWeight = 0
-StopWhenAttacking = false
 Health = 20
 ITime = 0.25
 NumChips = 3
 
-[node name="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
+[node name="Model" parent="." index="0" unique_id=794789529]
+material = SubResource("ShaderMaterial_m1dax")
+
+[node name="AnimatedSprite2D" parent="Model" index="0" unique_id=1749627644]
 sprite_frames = SubResource("SpriteFrames_njtmq")
 
 [node name="Collision" parent="." index="1" unique_id=1544639454]

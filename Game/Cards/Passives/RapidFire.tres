@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://dmi0p4x8cwk3c"]
 
+[ext_resource type="Texture2D" uid="uid://dr3l2gqvyw3ct" path="res://Game/Cards/_Base/base.png" id="1_2xp07"]
 [ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="1_mwiav"]
 
 [resource]
@@ -12,4 +13,5 @@ Passive = {
 Name = "Rapid Fire"
 Description = "Decreases cooldown of all abilities, at the cost of max HP."
 Type = 1
+Texture = ExtResource("1_2xp07")
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"

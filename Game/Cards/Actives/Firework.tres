@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://qkw8vi0mpkh3" path="res://Game/Cards/_Base/CardResource.cs" id="1_agpvw"]
 [ext_resource type="PackedScene" uid="uid://b7lesglukwnks" path="res://Game/Actions/Firework/firework_action.tscn" id="1_yn7r4"]
-[ext_resource type="Texture2D" uid="uid://vsnuiggt1gd2" path="res://Game/Entities/Enemy/NifeNeal/nife_neal.png" id="2_3kfj7"]
 [ext_resource type="PackedScene" uid="uid://61nyxh41wapx" path="res://Game/Actions/ExplosiveDash/explosive_dash.tscn" id="2_4v11s"]
+[ext_resource type="Texture2D" uid="uid://c2al0cnlt0yl3" path="res://Game/Actions/Firework/Firework.png" id="3_4v11s"]
 
 [resource]
 script = ExtResource("1_agpvw")
@@ -12,6 +12,6 @@ PassiveAction = ExtResource("2_4v11s")
 Name = "Firework"
 Description = "Throw a small firework that explodes on impact."
 Type = 2
-Texture = ExtResource("2_3kfj7")
+Texture = ExtResource("3_4v11s")
 BaseCooldown = 1.0
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"
