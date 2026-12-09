@@ -68,8 +68,8 @@ script = ExtResource("2_8bidq")
 Text = "[rainbow]Escape"
 
 [node name="Label" parent="." index="0" unique_id=2133339578]
-offset_top = -56.0
-offset_bottom = -16.0
+offset_top = -88.0
+offset_bottom = -48.0
 text = "[rainbow]Escape"
 
 [node name="Background" type="AnimatedSprite2D" parent="." index="1" unique_id=223790477]

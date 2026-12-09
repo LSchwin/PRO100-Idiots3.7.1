@@ -28,22 +28,23 @@ public partial class ExitWindow : Interactable
 
     public override void Hover()
     {
-        if (!broken /*TODO || !GameCS.DiamondCollected*/) return;
+        if (!broken || !GameCS.Instance.TreasureCollected) return;
 
         base.Hover();
     }
 
     public override void Unhover()
     {
-        if (!broken /*TODO || !GameCS.DiamondCollected*/) return;
+        if (!broken || !GameCS.Instance.TreasureCollected) return;
 
         base.Unhover();
     }
 
     public override void Interact()
     {
-        if (!broken /*TODO || !GameCS.DiamondCollected*/) return;
-
+        if (!broken || !GameCS.Instance.TreasureCollected) return;
+        GameCS.Instance.TreasureCollected = false;
+        ScenesCS.Swap("Start Menu");
         base.Interact();
     }
 }

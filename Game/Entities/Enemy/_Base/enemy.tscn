@@ -53,6 +53,7 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallBumpArea" index="0" unique_id=1378477117]
 
 [node name="StateText" type="RichTextLabel" parent="." index="10" unique_id=184660495]
+visible = false
 offset_left = -76.0
 offset_top = -67.0
 offset_right = 76.0
@@ -61,6 +62,7 @@ text = "State: Idle"
 horizontal_alignment = 1
 
 [node name="HPText" type="RichTextLabel" parent="." index="11" unique_id=1137052055]
+visible = false
 offset_left = -76.0
 offset_top = -57.0
 offset_right = 76.0
@@ -69,6 +71,7 @@ text = "HP: AUGHAGAHGHG"
 horizontal_alignment = 1
 
 [node name="VelocityText" type="RichTextLabel" parent="." index="12" unique_id=1851692952]
+visible = false
 offset_left = -76.0
 offset_top = -47.0
 offset_right = 76.0

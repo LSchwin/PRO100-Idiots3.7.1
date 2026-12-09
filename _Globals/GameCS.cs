@@ -251,6 +251,7 @@ public partial class GameCS : Node
 		Instance.Health = Instance.MaxHealth;
 		Instance.Atk = Instance.BaseAtk;
 		Instance.AtkCooldown = Instance.BaseAtkCooldown;
+		Instance.TreasureCollected = false;
 		foreach(CardResource card in GetHand())
 		{
 			RemoveFromHand(card);

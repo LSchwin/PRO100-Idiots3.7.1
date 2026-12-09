@@ -8,6 +8,7 @@ public partial class DiamondPickup : Pickup
         CanvasLayer deckLayer = GD.Load<PackedScene>("uid://bpr258jbccsna").Instantiate<CanvasLayer>();
         GetTree().CurrentScene.AddChild(deckLayer);
         deckLayer.Call("open", true);
+        GameCS.Instance.TreasureCollected = true;
         
         Die();
     }

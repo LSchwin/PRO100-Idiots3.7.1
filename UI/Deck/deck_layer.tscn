@@ -41,7 +41,7 @@ position = Vector2(149, 271)
 [node name="LabelControls" type="RichTextLabel" parent="." unique_id=1913728775]
 offset_left = 6.0
 offset_top = 367.0
-offset_right = 237.0
+offset_right = 768.0
 offset_bottom = 433.0
 theme_override_font_sizes/normal_font_size = 32
 text = "Z - Select

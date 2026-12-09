@@ -53,7 +53,7 @@ func open(_calling_card := false, time_mult := 1.0) -> void:
 	if not calling_card:
 		await spawn_cards(GameCS.deck, GameCS.hand)
 	else:
-		$LabelControls.text = "Select a card to leave, and then escape!"
+		$LabelControls.text = "Select a card to leave behind, and then escape!"
 		var deck: Array = GameCS.deck
 		var hand: Array = GameCS.hand
 		deck.append_array(hand)
@@ -170,7 +170,7 @@ func card_selected(card_button: CardButton) -> void:
 	if calling_card:
 		Selector.disable()
 		if GameCS.hand.has(card_button.card): GameCS.RemoveFromHand(card_button.card)
-		else:                                 GameCS.RemoveFromDeck(card_button.card)
+		GameCS.RemoveFromDeck(card_button.card)
 		close()
 		return
 	

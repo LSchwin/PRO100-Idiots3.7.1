@@ -19,7 +19,7 @@ func _ready() -> void:
 
 
 func _on_btn_start_pressed() -> void:
-	Scenes.swap("Testing Menu")
+	Scenes.swap("Start Menu")
 
 func _on_btn_settings_pressed() -> void:
 	Scenes.swap("Settings")

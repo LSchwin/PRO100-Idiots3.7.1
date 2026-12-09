@@ -19,6 +19,8 @@ public partial class Enemy : Character
     protected Timer AttackTimer;
     protected Timer AttackWindup;
 
+    protected AnimatedSprite2D Sprite;
+
     [Export]
     protected Godot.Collections.Array<PackedScene> Actions = [];
 
@@ -49,6 +51,7 @@ public partial class Enemy : Character
         SightArea = GetNode<Area2D>("SightArea");
         SightAreaShape = SightArea.GetNode<CollisionShape2D>("CollisionShape2D");
         SightCast = GetNode<RayCast2D>("SightCast");
+        Sprite = GetNode<AnimatedSprite2D>("Model/AnimatedSprite2D");
         if (SightAreaShape is not null)
         {
             SightCast.TargetPosition = new Vector2(((CircleShape2D)SightAreaShape.Shape).Radius, 0);

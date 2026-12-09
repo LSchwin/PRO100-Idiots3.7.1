@@ -204,6 +204,7 @@ shape = SubResource("RectangleShape2D_gtx54")
 
 [node name="Interactor" type="RayCast2D" parent="." index="2" unique_id=518752198]
 target_position = Vector2(25, 0)
+hit_from_inside = true
 collide_with_areas = true
 
 [node name="Hurtbox" type="Area2D" parent="." index="3" unique_id=20074463]
@@ -215,6 +216,7 @@ position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_1du5w")
 
 [node name="StateText" type="RichTextLabel" parent="." index="4" unique_id=911650247]
+visible = false
 offset_left = -76.0
 offset_top = -45.0
 offset_right = 76.0
@@ -223,6 +225,7 @@ text = "State: Idle"
 horizontal_alignment = 1
 
 [node name="HPText" type="RichTextLabel" parent="." index="5" unique_id=1985854018]
+visible = false
 offset_left = -76.0
 offset_top = -35.0
 offset_right = 76.0

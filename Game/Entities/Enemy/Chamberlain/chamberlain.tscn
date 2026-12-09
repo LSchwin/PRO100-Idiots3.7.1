@@ -3,6 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://kjgmkdk472an" path="res://Game/Entities/Enemy/_Base/enemy.tscn" id="1_ttnvc"]
 [ext_resource type="Script" uid="uid://dt65it8ws2cue" path="res://Game/Entities/Enemy/Chamberlain/Chamberlain.cs" id="2_j46jg"]
 [ext_resource type="Texture2D" uid="uid://ppsrgprlbyp0" path="res://Game/Entities/Enemy/Chamberlain/chamberlain.png" id="2_xl7gt"]
+[ext_resource type="Shader" uid="uid://c1cxd6ojtn1o8" path="res://Assets/Shaders/entity.gdshader" id="3_j46jg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_co2qh"]
+shader = ExtResource("3_j46jg")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j46jg"]
 animations = [{
@@ -32,9 +36,6 @@ script = ExtResource("2_j46jg")
 idleSpeed = 60
 chaseSpeed = 100
 EnemyScore = 1
-IsSwarmable = false
-BaseSpawnWeight = 0
-SpawnWeight = 0
 StopWhenAttacking = true
 Health = 35
 ITime = 0.25
@@ -42,7 +43,7 @@ MaxDrops = 1
 NumChips = 9
 
 [node name="Model" parent="." index="0" unique_id=794789529]
-material = null
+material = SubResource("ShaderMaterial_co2qh")
 
 [node name="AnimatedSprite2D" parent="Model" index="0" unique_id=1749627644]
 sprite_frames = SubResource("SpriteFrames_j46jg")

@@ -74,6 +74,7 @@ public partial class NifeNeal : Enemy
     protected override void AttackAfterWindup()
     {
         if (target is null) return;
+        Sprite.Play("attack");
         TransitionToState(EEnemyState.Attack);
         Vector2 targetDir = GlobalPosition.DirectionTo(target.GlobalPosition);
         Direction dir = (targetDir.Normalized().Dot(Vector2.Up) >= 0.5) ? Direction.Up : (targetDir.X < 0) ? Direction.Left : Direction.Right;
@@ -82,5 +83,29 @@ public partial class NifeNeal : Enemy
         AddChild(SwingInst);
         SwingInst.Attack(dir);
         AttackTimer.Start();
+    }
+
+    protected override void ProcessAnims()
+    {
+        base.ProcessAnims();
+        if (Sprite.Animation == "attack") return;
+        if (Velocity.X != 0)
+        {
+            if (Velocity.X < 0)
+                Sprite.FlipH = true;
+            else if (Velocity.X > 0)
+                Sprite.FlipH = false;
+            Sprite.Play("move");
+        }
+        else
+        {
+            Sprite.Play("default");
+        }
+    }
+
+    public void OnSpriteAnimationFinished()
+    {
+        if (Sprite.Animation == "attack")
+            Sprite.Play("move");
     }
 }
