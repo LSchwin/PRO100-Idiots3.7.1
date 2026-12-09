@@ -67,6 +67,15 @@ public partial class Level : Node2D
     [Export]
     int ChipLootCost = 1;
 
+    [Export]
+    int CardChance = 1;
+
+    [Export]
+    int HealChance = 1;
+
+    [Export]
+    int ChipChance = 1;
+
     public List<Branch> allBranches = new List<Branch>(); 
     List<Room> allRooms = new List<Room>();
 
@@ -116,6 +125,10 @@ public partial class Level : Node2D
     {
         int iteration = 0;
 
+        ConnectDirection directionGoing = default;
+        int directionCount = 0;
+        int directionCountAttempts = 0;
+
         foreach (var roomType in orderOfRooms)
         {
             GD.PrintRich($"[color=PINK] RoomType:{roomType}");
@@ -131,6 +144,19 @@ public partial class Level : Node2D
                 ShuffleRoomListWithHorizontalWeight(ref prevRoomConnectionList);
                 foreach (var list in prevRoomConnectionList)
                 {
+                    if (iteration == 0 && list.Count > 0) directionGoing = list.First().direction;
+                    if (directionCount > 3)
+                    {
+                        if (directionCountAttempts > 20)
+                        {
+                            directionCount = 0;
+                            directionCountAttempts = 0;
+                            break;
+                        }
+                        directionCountAttempts++;
+                        continue;
+                    }
+                        
                     ConnectDirection direction = default;
                     if (list.Count > 0)
                     {
@@ -149,12 +175,9 @@ public partial class Level : Node2D
                             int randomNumber = GD.RandRange(0, roomArray.Count - 1);
                             var chosenRoom = roomArray.ElementAt(randomNumber);
 
-
                             Room createdRoom = chosenRoom.Instantiate<Room>();
                             AddChild(createdRoom);
                             roomList.Add(createdRoom);
-                            //GD.Print($"created room attempt: {createdRoom.SceneFilePath}");
-
 
                             List<Connection> newRoomConnections = default;
                             switch (oldRoom.goingTo)
@@ -181,9 +204,14 @@ public partial class Level : Node2D
                                     oldRoomConnection.connectedRoom = createdRoom;
                                     connection.connectedRoom = oldRoom;
                                     roomChosenSuccesfully = true;
-                                    //GD.PrintRich($"[color=PINK]Postion:{createdRoom.Position}");
-                                    //GD.Print($"CreatedRoomID{createdRoom.GetInstanceId()}");
                                     allRooms.Add(oldRoom);
+
+                                    if (iteration != 0 && directionGoing == oldRoomConnection.direction) directionCount++;
+                                    if (directionGoing != oldRoomConnection.direction)
+                                    {
+                                        directionGoing = oldRoomConnection.direction;
+                                        directionCount = 0;
+                                    }
 
                                     //ColorRect cr = new ColorRect();
                                     //createdRoom.AddChild(cr);
@@ -211,8 +239,6 @@ public partial class Level : Node2D
 
                 if (roomChosenSuccesfully) 
                 {
-                    //GD.Print($"Room created");
-                    GD.Print();
                     break;
                 }
                 else
@@ -221,14 +247,11 @@ public partial class Level : Node2D
 
                     if (previousRoom != startingRoom)
                     {
-                        //GD.PrintRich($"[color=TEAL]FIND ME. OLD {oldRoom.goingTo} {oldRoom.Position}  PREV {previousRoom.goingTo} {previousRoom.Position}");
-                    }
+                        directionGoing = default;
+                        directionCount = 0;
 
-                    if (previousRoom != startingRoom)
-                    {
                         roomList.Remove(previousRoom);
                         allRooms.Remove(previousRoom);
-                        //GD.Print($"PrevRoomID:{previousRoom.GetInstanceId()}");
                         previousRoom.QueueFree();
                     }
                     else { return false; }
@@ -629,15 +652,15 @@ public partial class Level : Node2D
     private Pickup.Type GetRandomPickupType()
     {
         int randomNum = GD.RandRange(1, 100);
-        if (randomNum <= 4)
+        if (randomNum <= CardChance)
         {
             return Pickup.Type.Card;
         }
-        else if (randomNum <= 10)
+        else if (randomNum <= HealChance)
         {
             return Pickup.Type.Healing;
         }
-        else if (randomNum <= 50)
+        else if (randomNum <= ChipChance)
         {
             return Pickup.Type.Chip;
         }

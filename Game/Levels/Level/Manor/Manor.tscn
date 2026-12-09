@@ -10,13 +10,18 @@
 [ext_resource type="PackedScene" uid="uid://cnykcq45bt66v" path="res://Game/Levels/Rooms/Level1/room_small_nd.tscn" id="6_tbe04"]
 [ext_resource type="PackedScene" uid="uid://cka8ne8pui051" path="res://Game/Levels/Rooms/Level1/room_loop.tscn" id="7_in6mj"]
 [ext_resource type="PackedScene" uid="uid://bmku6b5tptm11" path="res://Game/Levels/Rooms/Level1/room_shop.tscn" id="7_mj8o5"]
+[ext_resource type="PackedScene" uid="uid://cwroc0ayxnr3n" path="res://Game/Levels/Rooms/Level1/ManorWindowRoom.tscn" id="8_prhiw"]
 
 [node name="Level" unique_id=1729542830 instance=ExtResource("1_44mnb")]
 AvailableRooms = Dictionary[int, Array]({
-0: Array[PackedScene]([ExtResource("2_jjb7n"), ExtResource("3_mofp1"), ExtResource("4_tbe04"), ExtResource("6_in6mj"), ExtResource("6_tbe04"), ExtResource("7_in6mj")]),
+0: Array[PackedScene]([ExtResource("2_jjb7n"), ExtResource("3_mofp1"), ExtResource("4_tbe04"), ExtResource("6_in6mj"), ExtResource("6_tbe04"), ExtResource("7_in6mj"), ExtResource("8_prhiw")]),
 1: Array[PackedScene]([ExtResource("5_in6mj"), ExtResource("5_in6mj"), ExtResource("5_in6mj")]),
 2: Array[PackedScene]([]),
 3: Array[PackedScene]([ExtResource("6_prhiw")]),
 4: Array[PackedScene]([ExtResource("7_mj8o5")]),
 5: Array[PackedScene]([])
 })
+CardLootCost = 1
+CardChance = 15
+HealChance = 35
+ChipChance = 50
