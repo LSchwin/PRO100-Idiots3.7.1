@@ -37,12 +37,12 @@ public partial class MagicBow : ProjectileAction
         if (direc == Direction.Left)
         {
             bowSprite.FlipH = true;
-            bowSprite.Position = new(-48,0);
+            bowSprite.Position = new(-40,0);
             direcFacing = Direction.Left;
         }
         else
         {
-            bowSprite.Position = new(48, 0);
+            bowSprite.Position = new(40, 0);
             direcFacing = Direction.Right;
         }
         bowSprite.Play("BowCharge");
