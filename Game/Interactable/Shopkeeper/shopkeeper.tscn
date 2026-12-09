@@ -66,4 +66,7 @@ visible_characters_behavior = 1
 position = Vector2(-5, 0)
 shape = SubResource("CapsuleShape2D_rmtdw")
 
+[node name="SpeakCooldown" type="Timer" parent="." index="4" unique_id=783479562]
+
 [connection signal="Interacted" from="." to="." method="Speak"]
+[connection signal="timeout" from="SpeakCooldown" to="." method="OnSpeakCooldownTimeout"]

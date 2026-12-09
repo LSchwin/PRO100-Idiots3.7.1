@@ -26,11 +26,16 @@ public partial class Shopkeeper : Interactable
 		if (tween != null) tween.Kill();
 		tween = dialogue.CreateTween();
 		tween.TweenProperty(dialogue, "visible_characters", dialogue.Text.Length, dialogue.Text.Length * 0.01f).From(0);
-		await DelaysCS.Wait(1.9f);
-		dialogue.Hide();
+		GetNode<Timer>("SpeakCooldown").Start(1.9f);
 	}
 
-	public void OnBodyEnteredGreetingArea(Node body)
+	public void OnSpeakCooldownTimeout()
+	{
+        dialogue.Hide();
+    }
+
+
+    public void OnBodyEnteredGreetingArea(Node body)
 	{
 		if (body is Player) Greet();
 	}

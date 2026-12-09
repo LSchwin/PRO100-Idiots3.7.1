@@ -14,6 +14,7 @@ func _ready() -> void:
 			$CanvasGroup.self_modulate.a = 0.0
 
 func _process(delta: float) -> void:
+	if closing or opening: return
 	deck_anchor.position.y = LerpHelper.lf(deck_anchor.position.y, -current_row * 32.0, 16.0, delta)
 	
 	if selected_card: return
@@ -36,7 +37,9 @@ func _process(delta: float) -> void:
 
 
 var fade_tween: Tween
+var opening := false
 func open(_calling_card := false, time_mult := 1.0) -> void:
+	opening = true
 	deck_buttons = [[]]
 	hand_buttons = []
 	for child in deck_anchor.get_children():
@@ -58,6 +61,7 @@ func open(_calling_card := false, time_mult := 1.0) -> void:
 		var hand: Array = GameCS.hand
 		deck.append_array(hand)
 		await spawn_entire_deck(deck)
+	opening = false
 	select_row()
 
 var closing := false
@@ -133,12 +137,16 @@ func setup_hand_card(card: CardButton) -> void:
 	card.holder = null
 
 func place_card(card_button: CardButton, target_position: Vector2, delay := 0.0, time := 0.2) -> void:
-	await Delays.wait(delay)
+	if delay > 0.0:
+		await Delays.wait(delay)
 	card_button.target_position = target_position
 	if card_button.movement_tween: card_button.movement_tween.kill()
-	card_button.movement_tween = create_tween()
-	card_button.movement_tween.tween_property(card_button, "global_position", target_position, time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	await card_button.movement_tween.finished
+	if time > 0.0:
+		card_button.movement_tween = create_tween()
+		card_button.movement_tween.tween_property(card_button, "global_position", target_position, time).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		await card_button.movement_tween.finished
+	else:
+		card_button.global_position = target_position
 	card_button.z_index = 0
 #endregion spawning & placing
 

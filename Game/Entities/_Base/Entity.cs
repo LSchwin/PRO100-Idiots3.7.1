@@ -139,7 +139,6 @@ public partial class Entity : CharacterBody2D
         DropItems();
         Tween tween = CreateTween();
         tween.TweenProperty(model, "modulate:a", 0.0f, DeathFadeOutTime).SetTrans(Tween.TransitionType.Expo);
-        tween.Parallel().TweenProperty(model, "instance_shader_parameters/dissolve", 1.0f, DeathFadeOutTime);
         tween.Parallel().TweenProperty(model, "instance_shader_parameters/flash", 0.0f, DeathFadeOutTime * 0.5f);
         foreach (Node child in GetChildren())
             child.ProcessMode = ProcessModeEnum.Disabled;
