@@ -33,6 +33,7 @@ func _process(delta: float) -> void:
 		if GameCS.hand.size() > 0:
 			var card: CardResource = GameCS.hand[GameCS.hand.size()-1]
 			GameCS.RemoveFromHand(card)
+			GameCS.CardMovedToHand.emit(null)
 			open(false, 0.0)
 
 

@@ -42,8 +42,14 @@ func _on_player_card_used(card: CardResource) -> void:
 	card_cooldowns[index].start_cooldown()
 
 func _on_card_moved_to_hand(_card: CardResource) -> void:
-	for card in GameCS.GetHand():
-		card_cooldowns[GameCS.GetHand().find(card)].set_card(card)
+	if _card == null:
+		for cd in card_cooldowns:
+			var card := cd.card
+			if not GameCS.GetHand().has(card):
+				cd.set_card(null)
+	else:
+		for card in GameCS.GetHand():
+			card_cooldowns[GameCS.GetHand().find(card)].set_card(card)
 
 var card_selected: int = 0
 func _on_card_selected(index: int) -> void:
