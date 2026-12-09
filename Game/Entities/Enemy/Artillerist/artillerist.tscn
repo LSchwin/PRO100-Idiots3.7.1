@@ -114,5 +114,8 @@ Damage = 2
 position = Vector2(1, 1.5)
 shape = SubResource("RectangleShape2D_j12nw")
 
+[node name="AttackTimer" parent="." index="6" unique_id=1444643560]
+wait_time = 2.25
+
 [node name="AttackWindup" parent="." index="7" unique_id=539132553]
 wait_time = 0.25
