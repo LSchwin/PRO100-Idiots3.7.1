@@ -573,7 +573,6 @@ offset_right = 164.0
 text = "Eris (CatJug)"
 
 [node name="Icon" parent="CreditsCatjug" index="2" unique_id=2056268851]
-scale = Vector2(1, 0.7)
 texture = ExtResource("4_wix80")
 
 [node name="AnimationPlayer" parent="CreditsCatjug" index="3" unique_id=1396422933]
