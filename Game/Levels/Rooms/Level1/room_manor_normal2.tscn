@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://crxiopac17plc"]
 
-[ext_resource type="PackedScene" uid="uid://ll8isa8qur8o" path="res://Game/Levels/Rooms/Base/Room.tscn" id="1_mxgkp"]
-[ext_resource type="PackedScene" uid="uid://j4uim884cayx" path="res://Game/Levels/Rooms/Base/EnemySpawner.tscn" id="2_mjj4x"]
-[ext_resource type="PackedScene" uid="uid://epj488itjv3c" path="res://Game/Levels/Rooms/Base/LootSpawner.tscn" id="3_f7jne"]
+[ext_resource type="PackedScene" uid="uid://ll8isa8qur8o" path="res://Game/Levels/Rooms/Base/Room.tscn" id="1_drhpe"]
+[ext_resource type="PackedScene" uid="uid://j4uim884cayx" path="res://Game/Levels/Rooms/Base/EnemySpawner.tscn" id="2_baavu"]
+[ext_resource type="PackedScene" uid="uid://epj488itjv3c" path="res://Game/Levels/Rooms/Base/LootSpawner.tscn" id="3_8qlgx"]
 
-[node name="Room" unique_id=604999735 instance=ExtResource("1_mxgkp")]
+[node name="Room" unique_id=604999735 instance=ExtResource("1_drhpe")]
 connectionDirection = 2
 
 [node name="TileMapLayer" parent="." index="0" unique_id=1219841189]
@@ -17,17 +17,17 @@ tile_map_data = PackedByteArray("AAAAAAYAAAAAAAAAAAAKAAYAAAABAAAAAAAFAAAAAAACAAA
 [node name="BackgroundTileMapLayer" parent="." index="2" unique_id=517852405]
 tile_map_data = PackedByteArray("AAABAAEAAAAAAAAAAAABAAIAAAAAAAEAAAABAAMAAAAAAAIAAAABAAQAAAAAAAMAAAABAAUAAAAAAAQAAAABAAYAAAAAAAUAAAABAAcAAAAAAAYAAAABAAgAAAAAAAcAAAACAAEAAAABAAAAAAACAAIAAAABAAEAAAACAAMAAAABAAIAAAACAAQAAAABAAMAAAACAAUAAAABAAQAAAACAAYAAAABAAUAAAACAAcAAAABAAYAAAACAAgAAAABAAcAAAADAAEAAAACAAAAAAADAAIAAAACAAEAAAADAAMAAAACAAIAAAADAAQAAAACAAMAAAADAAUAAAACAAQAAAADAAYAAAACAAUAAAADAAcAAAACAAYAAAADAAgAAAACAAcAAAAEAAEAAAADAAAAAAAEAAIAAAADAAEAAAAEAAMAAAADAAIAAAAEAAQAAAADAAMAAAAEAAUAAAADAAQAAAAEAAYAAAADAAUAAAAEAAcAAAADAAYAAAAFAAEAAAAEAAAAAAAFAAIAAAAEAAEAAAAFAAMAAAAEAAIAAAAFAAQAAAAEAAMAAAAFAAUAAAAEAAQAAAAFAAYAAAAEAAUAAAAFAAcAAAAEAAYAAAAGAAEAAAAFAAAAAAAGAAIAAAAFAAEAAAAGAAMAAAAFAAIAAAAGAAQAAAAFAAMAAAAGAAUAAAAFAAQAAAAGAAYAAAAFAAUAAAAGAAcAAAAFAAYAAAAHAAEAAAAGAAAAAAAHAAIAAAAGAAEAAAAHAAMAAAAGAAIAAAAHAAQAAAAGAAMAAAAHAAUAAAAGAAQAAAAHAAYAAAAGAAUAAAAHAAcAAAAGAAYAAAAHAAgAAAAGAAcAAAAIAAEAAAAHAAAAAAAIAAIAAAAHAAEAAAAIAAMAAAAHAAIAAAAIAAQAAAAHAAMAAAAIAAUAAAAHAAQAAAAIAAYAAAAHAAUAAAAIAAcAAAAHAAYAAAAIAAgAAAAHAAcAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAEAAAAJAAMAAAAAAAIAAAAJAAQAAAAAAAMAAAAJAAUAAAAAAAQAAAAJAAYAAAAAAAUAAAAJAAcAAAAAAAYAAAAJAAgAAAAAAAcAAAA=")
 
-[node name="EnemySpawner" parent="Enemies" parent_id_path=PackedInt32Array(666185102) index="0" unique_id=1236140086 instance=ExtResource("2_mjj4x")]
+[node name="EnemySpawner" parent="Enemies" parent_id_path=PackedInt32Array(666185102) index="0" unique_id=1236140086 instance=ExtResource("2_baavu")]
 position = Vector2(77, 199)
 
-[node name="EnemySpawner2" parent="Enemies" parent_id_path=PackedInt32Array(666185102) index="1" unique_id=629280592 instance=ExtResource("2_mjj4x")]
+[node name="EnemySpawner2" parent="Enemies" parent_id_path=PackedInt32Array(666185102) index="1" unique_id=629280592 instance=ExtResource("2_baavu")]
 position = Vector2(176, 201)
 
-[node name="LootSpawner" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=684605972 instance=ExtResource("3_f7jne")]
+[node name="LootSpawner" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="0" unique_id=684605972 instance=ExtResource("3_8qlgx")]
 position = Vector2(288, 107)
 
-[node name="LootSpawner2" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="1" unique_id=107650798 instance=ExtResource("3_f7jne")]
+[node name="LootSpawner2" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="1" unique_id=107650798 instance=ExtResource("3_8qlgx")]
 position = Vector2(290, 223)
 
-[node name="LootSpawner3" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="2" unique_id=1472455794 instance=ExtResource("3_f7jne")]
+[node name="LootSpawner3" parent="Loot" parent_id_path=PackedInt32Array(783203284) index="2" unique_id=1472455794 instance=ExtResource("3_8qlgx")]
 position = Vector2(77, 204)
