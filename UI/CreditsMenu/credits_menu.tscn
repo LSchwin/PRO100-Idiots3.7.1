@@ -1,0 +1,606 @@
+[gd_scene format=3 uid="uid://bcx2qvw6vodtc"]
+
+[ext_resource type="PackedScene" uid="uid://dh4wl8csa02xg" path="res://UI/CreditsLine/credits_line.tscn" id="1_3wo3k"]
+[ext_resource type="Texture2D" uid="uid://l66enqliry7w" path="res://UI/CreditsMenu/icon_lschwin.png" id="2_0o4g0"]
+[ext_resource type="Texture2D" uid="uid://dymprvy1iobvg" path="res://UI/CreditsMenu/icon_soup.png" id="3_yn3u0"]
+[ext_resource type="Texture2D" uid="uid://c2sdy5hlc6vc3" path="res://UI/CreditsMenu/icon_catjug.png" id="4_wix80"]
+[ext_resource type="Texture2D" uid="uid://1b2lxfl11vjr" path="res://UI/CreditsMenu/icon_bnhrl.png" id="5_87nxd"]
+[ext_resource type="Texture2D" uid="uid://50llkpsaexx2" path="res://UI/CreditsMenu/icon_cell.png" id="6_3iqm3"]
+
+[sub_resource type="Animation" id="Animation_3borm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0),
+"update": 0,
+"values": [Vector2(12, 12)]
+}
+
+[sub_resource type="Animation" id="Animation_3iqm3"]
+resource_name = "hovered"
+length = 0.96666664
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666665, 0.3, 0.33333337, 0.36666667, 0.40000004, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666666, 0.70000005, 0.7333334, 0.7666667, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"update": 0,
+"values": [Vector2(12, 12), Vector2(13, 11), Vector2(11, 13), Vector2(10, 13), Vector2(14, 9), Vector2(9, 10), Vector2(10, 14), Vector2(13, 11), Vector2(12, 13), Vector2(10, 11), Vector2(14, 9), Vector2(9, 10), Vector2(10, 14), Vector2(13, 11), Vector2(11, 15), Vector2(10, 13), Vector2(14, 9), Vector2(9, 10), Vector2(10, 14), Vector2(13, 11), Vector2(11, 13), Vector2(10, 11), Vector2(14, 9), Vector2(9, 10), Vector2(10, 14), Vector2(13, 11), Vector2(11, 13), Vector2(10, 13), Vector2(14, 9), Vector2(13, 11), Vector2(12, 12)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vpd5i"]
+_data = {
+&"RESET": SubResource("Animation_3borm"),
+&"hovered": SubResource("Animation_3iqm3")
+}
+
+[sub_resource type="Animation" id="Animation_3wo3k"]
+resource_name = "hovered"
+length = 0.96666664
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666665, 0.3, 0.33333337, 0.36666667, 0.40000004, 0.43333334, 0.46666667, 0.5, 0.53333336, 0.56666666, 0.6, 0.6333333, 0.6666666, 0.70000005, 0.7333334, 0.7666667, 0.8, 0.8333333, 0.8666667, 0.9, 0.93333334, 0.96666664, 1),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"update": 0,
+"values": [Vector2(12, 12), Vector2(13, 11), Vector2(11, 13), Vector2(10, 13), Vector2(14, 9), Vector2(9, 10), Vector2(10, 14), Vector2(13, 11), Vector2(12, 13), Vector2(10, 11), Vector2(14, 9), Vector2(9, 10), Vector2(10, 14), Vector2(13, 11), Vector2(11, 15), Vector2(10, 13), Vector2(14, 9), Vector2(9, 10), Vector2(10, 14), Vector2(13, 11), Vector2(11, 13), Vector2(10, 11), Vector2(14, 9), Vector2(9, 10), Vector2(10, 14), Vector2(13, 11), Vector2(11, 13), Vector2(10, 13), Vector2(14, 9), Vector2(13, 11), Vector2(12, 12)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3borm"]
+_data = {
+&"hovered": SubResource("Animation_3wo3k")
+}
+
+[sub_resource type="Animation" id="Animation_wkwy8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 0,
+"values": [Vector2(12, 12)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_wpmcx"]
+resource_name = "hovered"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(12, 12), Vector2(5, 12), Vector2(12, 12), Vector2(17, 12), Vector2(12, 12)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [0.0, -0.1308996938995747, 0.0, 0.1308996938995747, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ux436"]
+_data = {
+&"RESET": SubResource("Animation_wkwy8"),
+&"hovered": SubResource("Animation_wpmcx")
+}
+
+[sub_resource type="Animation" id="Animation_vpd5i"]
+resource_name = "hovered"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333335, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(12, 12), Vector2(5, 12), Vector2(12, 12), Vector2(17, 12), Vector2(12, 12)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [0.0, -0.1308996938995747, 0.0, 0.1308996938995747, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wkwy8"]
+_data = {
+&"hovered": SubResource("Animation_vpd5i")
+}
+
+[sub_resource type="Animation" id="Animation_0o4g0"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(12, -0.25, 10, 0.13333334, -25.5),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_cwf2q"]
+resource_name = "hovered"
+length = 0.75
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(12, -0.25, 1000, 0.13333334, -25.5, -17.5, -0.2, 2, 0.2, 2, 12, -0.100000024, -23.5, 0.25, 0),
+"times": PackedFloat32Array(0, 0.36666667, 0.73333335)
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 3.1590459461097367, 6.283185307179586]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yn3u0"]
+_data = {
+&"RESET": SubResource("Animation_0o4g0"),
+&"hovered": SubResource("Animation_cwf2q")
+}
+
+[sub_resource type="Animation" id="Animation_ux436"]
+resource_name = "hovered"
+length = 0.75
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 3.1590459461097367, 6.283185307179586]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(12, -0.25, 0, 0.13333334, -25.5, -17.5, -0.2, 2, 0.2, 2, 12, -0.100000024, -23.5, 0.25, 0),
+"times": PackedFloat32Array(0, 0.36666667, 0.73333335)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:scale:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.7, -0.25, 0, 0.133, 0.05, 1, -0.2, 0, 0.5, 0, 0.7, -0.1, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.36666667, 0.73333335)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0o4g0"]
+_data = {
+&"hovered": SubResource("Animation_ux436")
+}
+
+[sub_resource type="Animation" id="Animation_wix80"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.5),
+"update": 0,
+"values": [Vector2(12, 12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:skew")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_q8abk"]
+resource_name = "hovered"
+length = 0.96666664
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(-2, -2, 0.5),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(0.5, 2, 2),
+"update": 0,
+"values": [Vector2(12, 12), Vector2(12, 7), Vector2(12, 12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:skew")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.2617993877991494, 0.0, 0.2617993877991494, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_87nxd"]
+_data = {
+&"RESET": SubResource("Animation_wix80"),
+&"hovered": SubResource("Animation_q8abk")
+}
+
+[sub_resource type="Animation" id="Animation_yn3u0"]
+resource_name = "hovered"
+length = 0.96666664
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(-2, -2, 0.5),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(-1, 1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(0.5, 2, 2),
+"update": 0,
+"values": [Vector2(12, 12), Vector2(12, 7), Vector2(12, 12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:skew")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.2617993877991494, 0.0, 0.2617993877991494, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wix80"]
+_data = {
+&"hovered": SubResource("Animation_yn3u0")
+}
+
+[sub_resource type="Animation" id="Animation_sx25d"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CreditsCatjug/Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(12, 12)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [10.197759]
+}
+
+[sub_resource type="Animation" id="Animation_u0h7y"]
+resource_name = "hovered"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.283185307179586]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.76666665, 1),
+"transitions": PackedFloat32Array(-2, -2, -2, -2),
+"update": 0,
+"values": [12.0, 8.0, 16.0, 12.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7a56r"]
+_data = {
+&"RESET": SubResource("Animation_sx25d"),
+&"hovered": SubResource("Animation_u0h7y")
+}
+
+[sub_resource type="Animation" id="Animation_87nxd"]
+resource_name = "hovered"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CreditsCatjug/Icon:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(12, 12)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3iqm3"]
+_data = {
+&"hovered": SubResource("Animation_87nxd")
+}
+
+[node name="CreditsMenu" type="Node2D" unique_id=1026345333]
+
+[node name="CreditsLSchwin" parent="." unique_id=1432803026 instance=ExtResource("1_3wo3k")]
+offset_left = 177.0
+offset_top = 112.0
+offset_right = 305.0
+offset_bottom = 136.0
+text = "LSchwin"
+
+[node name="Background" parent="CreditsLSchwin" index="0" unique_id=428066948]
+offset_right = 128.0
+
+[node name="Label" parent="CreditsLSchwin" index="1" unique_id=1229452719]
+offset_left = 24.0
+text = "LSchwin"
+
+[node name="Icon" parent="CreditsLSchwin" index="2" unique_id=2056268851]
+texture = ExtResource("2_0o4g0")
+
+[node name="AnimationPlayer" parent="CreditsLSchwin" index="3" unique_id=1396422933]
+libraries/ = SubResource("AnimationLibrary_vpd5i")
+libraries/LSchwin = SubResource("AnimationLibrary_3borm")
+
+[node name="CreditsSoup" parent="." unique_id=2142777346 instance=ExtResource("1_3wo3k")]
+offset_left = 177.0
+offset_top = 164.0
+offset_right = 305.0
+offset_bottom = 188.0
+text = "thiefofsoup"
+
+[node name="Background" parent="CreditsSoup" index="0" unique_id=428066948]
+offset_right = 128.0
+
+[node name="Label" parent="CreditsSoup" index="1" unique_id=1229452719]
+offset_left = 24.0
+text = "thiefofsoup"
+
+[node name="Icon" parent="CreditsSoup" index="2" unique_id=2056268851]
+texture = ExtResource("3_yn3u0")
+
+[node name="AnimationPlayer" parent="CreditsSoup" index="3" unique_id=1396422933]
+libraries/ = SubResource("AnimationLibrary_ux436")
+libraries/Soup = SubResource("AnimationLibrary_wkwy8")
+
+[node name="CreditsCatjug" parent="." unique_id=1447099779 instance=ExtResource("1_3wo3k")]
+offset_left = 177.0
+offset_top = 216.0
+offset_right = 305.0
+offset_bottom = 240.0
+text = "Eris (CatJug)"
+
+[node name="Background" parent="CreditsCatjug" index="0" unique_id=428066948]
+offset_right = 128.0
+
+[node name="Label" parent="CreditsCatjug" index="1" unique_id=1229452719]
+offset_left = 24.0
+text = "Eris (CatJug)"
+
+[node name="Icon" parent="CreditsCatjug" index="2" unique_id=2056268851]
+texture = ExtResource("4_wix80")
+
+[node name="AnimationPlayer" parent="CreditsCatjug" index="3" unique_id=1396422933]
+libraries/ = SubResource("AnimationLibrary_yn3u0")
+libraries/Catjug = SubResource("AnimationLibrary_0o4g0")
+
+[node name="CreditsBnhrl" parent="." unique_id=2014375154 instance=ExtResource("1_3wo3k")]
+offset_left = 177.0
+offset_top = 268.0
+offset_right = 305.0
+offset_bottom = 292.0
+text = "BNHRL"
+
+[node name="Background" parent="CreditsBnhrl" index="0" unique_id=428066948]
+offset_right = 128.0
+
+[node name="Label" parent="CreditsBnhrl" index="1" unique_id=1229452719]
+offset_left = 24.0
+text = "BNHRL"
+
+[node name="Icon" parent="CreditsBnhrl" index="2" unique_id=2056268851]
+texture = ExtResource("5_87nxd")
+
+[node name="AnimationPlayer" parent="CreditsBnhrl" index="3" unique_id=1396422933]
+libraries/ = SubResource("AnimationLibrary_87nxd")
+libraries/Bnhrl = SubResource("AnimationLibrary_wix80")
+
+[node name="CreditsCellulizer" parent="." unique_id=461937611 instance=ExtResource("1_3wo3k")]
+offset_left = 177.0
+offset_top = 320.0
+offset_right = 305.0
+offset_bottom = 344.0
+text = "Cellulizer"
+
+[node name="Background" parent="CreditsCellulizer" index="0" unique_id=428066948]
+offset_right = 128.0
+
+[node name="Label" parent="CreditsCellulizer" index="1" unique_id=1229452719]
+offset_left = 24.0
+text = "Cellulizer"
+
+[node name="Icon" parent="CreditsCellulizer" index="2" unique_id=2056268851]
+position = Vector2(10.197759, 12)
+texture = ExtResource("6_3iqm3")
+
+[node name="AnimationPlayer" parent="CreditsCellulizer" index="3" unique_id=1396422933]
+libraries/ = SubResource("AnimationLibrary_7a56r")
+libraries/Cellulizer = SubResource("AnimationLibrary_3iqm3")
+
+[editable path="CreditsLSchwin"]
+[editable path="CreditsSoup"]
+[editable path="CreditsCatjug"]
+[editable path="CreditsBnhrl"]
+[editable path="CreditsCellulizer"]

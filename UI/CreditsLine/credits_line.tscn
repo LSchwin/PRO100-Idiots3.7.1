@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dh4wl8csa02xg"]
+
+[ext_resource type="PackedScene" uid="uid://dps3y1we7nxv6" path="res://UI/UIButton/ui_button.tscn" id="1_38msr"]
+[ext_resource type="Script" uid="uid://dcuglomtruh10" path="res://UI/CreditsLine/credits_line.gd" id="2_ut1dx"]
+[ext_resource type="Texture2D" uid="uid://oi2aj7ijwyq8" path="res://UI/CreditsLine/icon_default.png" id="3_b0xcs"]
+
+[sub_resource type="Animation" id="Animation_ut1dx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Icon:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../CreditsCatjug/Icon:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(12, 11.780959)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Icon:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0),
+"update": 0,
+"values": [Vector2(12, 12)]
+}
+
+[sub_resource type="Animation" id="Animation_38msr"]
+resource_name = "hovered"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bwswd"]
+_data = {
+&"RESET": SubResource("Animation_ut1dx"),
+&"hovered": SubResource("Animation_38msr")
+}
+
+[node name="CreditsLine" unique_id=1432803026 instance=ExtResource("1_38msr")]
+offset_left = 32.0
+offset_right = -584.0
+script = ExtResource("2_ut1dx")
+text = "Person's Name"
+color_default = Color(0.2509804, 0.2509804, 0.2509804, 0)
+
+[node name="Background" parent="." index="0" unique_id=428066948]
+offset_right = 152.0
+color = Color(0.2509804, 0.2509804, 0.2509804, 0)
+
+[node name="Label" parent="." index="1" unique_id=1229452719]
+offset_right = 152.0
+text = "Person's Name"
+
+[node name="Icon" type="Sprite2D" parent="." index="2" unique_id=2056268851]
+position = Vector2(12, 12)
+texture = ExtResource("3_b0xcs")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3" unique_id=1396422933]
+libraries/ = SubResource("AnimationLibrary_bwswd")
+
+[connection signal="hovered" from="." to="." method="_process_hovered"]
+[connection signal="unhovered" from="." to="." method="_process_unhovered"]
