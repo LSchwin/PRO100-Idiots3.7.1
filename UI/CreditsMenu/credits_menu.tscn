@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://bcx2qvw6vodtc"]
 
 [ext_resource type="PackedScene" uid="uid://dh4wl8csa02xg" path="res://UI/CreditsLine/credits_line.tscn" id="1_3wo3k"]
+[ext_resource type="Script" uid="uid://cgws3vr4b1g68" path="res://UI/CreditsMenu/credits_menu.gd" id="1_wix80"]
+[ext_resource type="PackedScene" uid="uid://dps3y1we7nxv6" path="res://UI/UIButton/ui_button.tscn" id="1_yn3u0"]
 [ext_resource type="Texture2D" uid="uid://l66enqliry7w" path="res://UI/CreditsMenu/icon_lschwin.png" id="2_0o4g0"]
+[ext_resource type="Script" uid="uid://du7rbubtw0rx" path="res://UI/UIButtonSelection/ui_button_selection.gd" id="2_87nxd"]
 [ext_resource type="Texture2D" uid="uid://dymprvy1iobvg" path="res://UI/CreditsMenu/icon_soup.png" id="3_yn3u0"]
 [ext_resource type="Texture2D" uid="uid://c2sdy5hlc6vc3" path="res://UI/CreditsMenu/icon_catjug.png" id="4_wix80"]
 [ext_resource type="Texture2D" uid="uid://1b2lxfl11vjr" path="res://UI/CreditsMenu/icon_bnhrl.png" id="5_87nxd"]
@@ -492,19 +495,35 @@ _data = {
 }
 
 [node name="CreditsMenu" type="Node2D" unique_id=1026345333]
+script = ExtResource("1_wix80")
 
-[node name="CreditsLSchwin" parent="." unique_id=1432803026 instance=ExtResource("1_3wo3k")]
-offset_left = 177.0
-offset_top = 112.0
-offset_right = 305.0
-offset_bottom = 136.0
+[node name="Buttons" type="Node" parent="." unique_id=818048009 node_paths=PackedStringArray("buttons")]
+script = ExtResource("2_87nxd")
+buttons = [NodePath("../BtnMenu"), NodePath("../CreditsLSchwin"), NodePath("../CreditsSoup"), NodePath("../CreditsCatjug"), NodePath("../CreditsBnhrl"), NodePath("../CreditsCellulizer")]
+metadata/_custom_type_script = "uid://du7rbubtw0rx"
+
+[node name="BtnMenu" parent="." unique_id=1432803026 instance=ExtResource("1_yn3u0")]
+offset_left = 265.0
+offset_top = 55.0
+offset_right = 407.0
+offset_bottom = 79.0
+text = "Back to Main Menu"
+color_default = Color(0.25, 0.25, 0.25, 0)
+
+[node name="CreditsLSchwin" parent="." unique_id=462185356 instance=ExtResource("1_3wo3k")]
+offset_left = 267.0
+offset_top = 120.0
+offset_right = 407.0
+offset_bottom = 144.0
 text = "LSchwin"
+metadata/_edit_group_ = true
 
 [node name="Background" parent="CreditsLSchwin" index="0" unique_id=428066948]
-offset_right = 128.0
+offset_right = 140.0
 
 [node name="Label" parent="CreditsLSchwin" index="1" unique_id=1229452719]
 offset_left = 24.0
+offset_right = 164.0
 text = "LSchwin"
 
 [node name="Icon" parent="CreditsLSchwin" index="2" unique_id=2056268851]
@@ -515,17 +534,19 @@ libraries/ = SubResource("AnimationLibrary_vpd5i")
 libraries/LSchwin = SubResource("AnimationLibrary_3borm")
 
 [node name="CreditsSoup" parent="." unique_id=2142777346 instance=ExtResource("1_3wo3k")]
-offset_left = 177.0
-offset_top = 164.0
-offset_right = 305.0
-offset_bottom = 188.0
+offset_left = 267.0
+offset_top = 172.0
+offset_right = 407.0
+offset_bottom = 196.0
 text = "thiefofsoup"
+metadata/_edit_group_ = true
 
 [node name="Background" parent="CreditsSoup" index="0" unique_id=428066948]
-offset_right = 128.0
+offset_right = 140.0
 
 [node name="Label" parent="CreditsSoup" index="1" unique_id=1229452719]
 offset_left = 24.0
+offset_right = 164.0
 text = "thiefofsoup"
 
 [node name="Icon" parent="CreditsSoup" index="2" unique_id=2056268851]
@@ -536,20 +557,23 @@ libraries/ = SubResource("AnimationLibrary_ux436")
 libraries/Soup = SubResource("AnimationLibrary_wkwy8")
 
 [node name="CreditsCatjug" parent="." unique_id=1447099779 instance=ExtResource("1_3wo3k")]
-offset_left = 177.0
-offset_top = 216.0
-offset_right = 305.0
-offset_bottom = 240.0
+offset_left = 267.0
+offset_top = 224.0
+offset_right = 407.0
+offset_bottom = 248.0
 text = "Eris (CatJug)"
+metadata/_edit_group_ = true
 
 [node name="Background" parent="CreditsCatjug" index="0" unique_id=428066948]
-offset_right = 128.0
+offset_right = 140.0
 
 [node name="Label" parent="CreditsCatjug" index="1" unique_id=1229452719]
 offset_left = 24.0
+offset_right = 164.0
 text = "Eris (CatJug)"
 
 [node name="Icon" parent="CreditsCatjug" index="2" unique_id=2056268851]
+scale = Vector2(1, 0.7)
 texture = ExtResource("4_wix80")
 
 [node name="AnimationPlayer" parent="CreditsCatjug" index="3" unique_id=1396422933]
@@ -557,17 +581,20 @@ libraries/ = SubResource("AnimationLibrary_yn3u0")
 libraries/Catjug = SubResource("AnimationLibrary_0o4g0")
 
 [node name="CreditsBnhrl" parent="." unique_id=2014375154 instance=ExtResource("1_3wo3k")]
-offset_left = 177.0
-offset_top = 268.0
-offset_right = 305.0
-offset_bottom = 292.0
+offset_left = 267.0
+offset_top = 276.0
+offset_right = 407.0
+offset_bottom = 300.0
 text = "BNHRL"
+color_hover = Color(0.32441664, 0.255, 0.5, 1)
+metadata/_edit_group_ = true
 
 [node name="Background" parent="CreditsBnhrl" index="0" unique_id=428066948]
-offset_right = 128.0
+offset_right = 140.0
 
 [node name="Label" parent="CreditsBnhrl" index="1" unique_id=1229452719]
 offset_left = 24.0
+offset_right = 164.0
 text = "BNHRL"
 
 [node name="Icon" parent="CreditsBnhrl" index="2" unique_id=2056268851]
@@ -578,17 +605,19 @@ libraries/ = SubResource("AnimationLibrary_87nxd")
 libraries/Bnhrl = SubResource("AnimationLibrary_wix80")
 
 [node name="CreditsCellulizer" parent="." unique_id=461937611 instance=ExtResource("1_3wo3k")]
-offset_left = 177.0
-offset_top = 320.0
-offset_right = 305.0
-offset_bottom = 344.0
+offset_left = 267.0
+offset_top = 328.0
+offset_right = 407.0
+offset_bottom = 352.0
 text = "Cellulizer"
+metadata/_edit_group_ = true
 
 [node name="Background" parent="CreditsCellulizer" index="0" unique_id=428066948]
-offset_right = 128.0
+offset_right = 140.0
 
 [node name="Label" parent="CreditsCellulizer" index="1" unique_id=1229452719]
 offset_left = 24.0
+offset_right = 164.0
 text = "Cellulizer"
 
 [node name="Icon" parent="CreditsCellulizer" index="2" unique_id=2056268851]
@@ -598,6 +627,8 @@ texture = ExtResource("6_3iqm3")
 [node name="AnimationPlayer" parent="CreditsCellulizer" index="3" unique_id=1396422933]
 libraries/ = SubResource("AnimationLibrary_7a56r")
 libraries/Cellulizer = SubResource("AnimationLibrary_3iqm3")
+
+[connection signal="pressed" from="BtnMenu" to="." method="_on_btn_menu_pressed"]
 
 [editable path="CreditsLSchwin"]
 [editable path="CreditsSoup"]

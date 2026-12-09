@@ -28,7 +28,7 @@ rotation = 0.2617994
 color = Color(0.56078434, 0.4117647, 0.039215688, 0.2)
 polygon = PackedVector2Array(1080, 400, 1295.3601, 74.266754, 0, 0)
 script = ExtResource("2_iyy2y")
-others = [NodePath("../BackgroundSearchlight1"), NodePath("../BackgroundSearchlight2"), NodePath("../BackgroundSearchlight3")]
+others = [NodePath("../BackgroundSearchlight1"), NodePath("../BackgroundSearchlight2")]
 
 [node name="BackgroundSearchlight1" type="Polygon2D" parent="." unique_id=518406144]
 position = Vector2(-76.00001, -45.000004)
@@ -37,12 +37,6 @@ color = Color(0.56108564, 0.41140202, 0.03876, 0.5)
 polygon = PackedVector2Array(1080, 400, 1295.3601, 74.266754, 0, 0)
 
 [node name="BackgroundSearchlight2" type="Polygon2D" parent="." unique_id=1679285606]
-position = Vector2(-76.00001, -45.000004)
-rotation = 0.2617994
-color = Color(0.56108564, 0.41140202, 0.03876, 0.5)
-polygon = PackedVector2Array(1080, 400, 1295.3601, 74.266754, 0, 0)
-
-[node name="BackgroundSearchlight3" type="Polygon2D" parent="." unique_id=1487472279]
 position = Vector2(-76.00001, -45.000004)
 rotation = 0.2617994
 color = Color(0.56108564, 0.41140202, 0.03876, 0.5)

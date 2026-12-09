@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SceneResource" format=3 uid="uid://2g5dyyjagp0i"]
+
+[ext_resource type="PackedScene" uid="uid://bcx2qvw6vodtc" path="res://UI/CreditsMenu/credits_menu.tscn" id="1_k0rv7"]
+[ext_resource type="Script" uid="uid://cyjko2wchlffu" path="res://_Globals/Scenes/scene_resource.gd" id="2_nj13u"]
+
+[resource]
+script = ExtResource("2_nj13u")
+scene_name = "Credits"
+scene_packed = ExtResource("1_k0rv7")
+metadata/_custom_type_script = "uid://cyjko2wchlffu"
