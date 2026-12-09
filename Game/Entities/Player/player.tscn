@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://b7kyy0k4u5eyh" path="res://Game/Entities/Player/melee_attack.png" id="4_70t3k"]
 [ext_resource type="Texture2D" uid="uid://b3axqsggdfkp3" path="res://Game/Entities/Player/walk.png" id="4_5028t"]
 [ext_resource type="PackedScene" uid="uid://s2hxq7ymanu2" path="res://UI/PlayerLayer/player_layer.tscn" id="5_5028t"]
+[ext_resource type="AudioStream" uid="uid://6e1oc6oncih0" path="res://Assets/Sounds/player-damage.wav" id="7_yptuu"]
+[ext_resource type="AudioStream" uid="uid://be2pk71k0sga4" path="res://Assets/Sounds/slash2.wav" id="8_87dig"]
+[ext_resource type="AudioStream" uid="uid://nqj3yflg6thr" path="res://Assets/Sounds/slash1.wav" id="9_uai14"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_70t3k"]
 atlas = ExtResource("3_ulv0d")
@@ -187,7 +190,7 @@ DashTime = 0.2
 DashCooldown = 0.3
 AmntOfDashGhosts = 4
 knockbackMultiplier = 1.0
-knockbackLerpSpeed = 18.0
+knockbackLerpSpeed = 16.0
 Team = 1
 ITime = 0.5
 DeathFadeOutTime = 1.25
@@ -268,3 +271,14 @@ collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallDetect" index="0" unique_id=27740570]
 shape = SubResource("RectangleShape2D_70t3k")
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." index="11" unique_id=207106421]
+stream = ExtResource("7_yptuu")
+bus = &"SoundEffects"
+
+[node name="DashSound" type="AudioStreamPlayer2D" parent="." index="12" unique_id=988437905]
+stream = ExtResource("8_87dig")
+bus = &"SoundEffects"
+
+[node name="SlashSound" type="AudioStreamPlayer2D" parent="." index="13" unique_id=1752991981]
+stream = ExtResource("9_uai14")

@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bes04ve1kf7ca" path="res://Game/Entities/_Base/entity.tscn" id="1_vaxoj"]
 [ext_resource type="Script" uid="uid://btf5o8fxhguib" path="res://Game/Entities/Pickup/_Base/Pickup.cs" id="2_s0dwq"]
 [ext_resource type="PackedScene" uid="uid://df6y63o58t3df" path="res://Game/Interactable/_Base/interactable.tscn" id="3_bmuqh"]
+[ext_resource type="AudioStream" uid="uid://c8hykfppbnjwt" path="res://Assets/Sounds/chip-drop.wav" id="4_3kxay"]
+[ext_resource type="AudioStream" uid="uid://bea8n3nn56rme" path="res://Assets/Sounds/chip-drop2.wav" id="5_o5dvp"]
 
 [node name="Pickup" unique_id=1282068283 groups=["DoNotCollide_0"] instance=ExtResource("1_vaxoj")]
 collision_mask = 1
@@ -17,3 +19,9 @@ DeathFadeOutTime = 0.1
 
 [node name="Interactable" parent="." index="3" unique_id=1170872593 instance=ExtResource("3_bmuqh")]
 Text = "Pick up"
+
+[node name="ChipSound" type="AudioStreamPlayer2D" parent="." index="5" unique_id=419218239]
+stream = ExtResource("4_3kxay")
+
+[node name="ChipSound2" type="AudioStreamPlayer2D" parent="." index="6" unique_id=1085344829]
+stream = ExtResource("5_o5dvp")

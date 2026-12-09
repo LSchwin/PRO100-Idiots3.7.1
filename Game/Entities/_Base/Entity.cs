@@ -104,7 +104,10 @@ public partial class Entity : CharacterBody2D
     /// <returns>True if the entity dies due to taking damage, false otherwise</returns>
     public virtual bool TakeDamage(int damage)
     {
-        if (Dead) return false;
+        if (Dead)
+        {
+            return false;
+        }
 
         flash = 1.0f;
         if (canDamage)
@@ -145,6 +148,7 @@ public partial class Entity : CharacterBody2D
 
     protected void DropItems()
     {
+        GetNode<AudioStreamPlayer2D>("LootSound").Play();
         // Chips
         if (NumChips != 0) PopChips(CreateChips(NumChips), GlobalPosition);
         // Item drops

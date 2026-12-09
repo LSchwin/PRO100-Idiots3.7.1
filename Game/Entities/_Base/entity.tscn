@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dy7uycee5w25d" path="res://Game/Entities/_Base/Entity.cs" id="1_5l82k"]
 [ext_resource type="Shader" uid="uid://c1cxd6ojtn1o8" path="res://Assets/Shaders/entity.gdshader" id="2_423tj"]
+[ext_resource type="AudioStream" uid="uid://llta1xhok12u" path="res://Assets/Sounds/shake.wav" id="3_sxh73"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qi3tb"]
 shader = ExtResource("2_423tj")
@@ -19,3 +20,7 @@ instance_shader_parameters/flash = 0.0
 
 [node name="ITimer" type="Timer" parent="." unique_id=1603658337]
 one_shot = true
+
+[node name="LootSound" type="AudioStreamPlayer2D" parent="." unique_id=1600432123]
+stream = ExtResource("3_sxh73")
+bus = &"SoundEffects"

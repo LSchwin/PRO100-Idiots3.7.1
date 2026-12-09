@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://disrxwfw60pb0" path="res://_Globals/Selector/_Selector.gd" id="1_85dah"]
 [ext_resource type="Texture2D" uid="uid://bv8bdweb0ist" path="res://_Globals/Selector/selector.png" id="2_tdey0"]
+[ext_resource type="AudioStream" uid="uid://5rb8gkkfxvxb" path="res://Assets/Sounds/menublip.wav" id="3_r7hcp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tdey0"]
 atlas = ExtResource("2_tdey0")
@@ -61,3 +62,7 @@ script = ExtResource("1_85dah")
 sprite_frames = SubResource("SpriteFrames_tdey0")
 autoplay = "default"
 frame_progress = 0.39291322
+
+[node name="BlipSound" type="AudioStreamPlayer" parent="." unique_id=705724459]
+stream = ExtResource("3_r7hcp")
+bus = &"SoundEffects"

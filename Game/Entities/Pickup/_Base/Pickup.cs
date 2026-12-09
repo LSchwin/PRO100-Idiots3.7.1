@@ -23,9 +23,19 @@ public partial class Pickup : WorldObject
 
     public override void _Ready()
     {
+        Random rng = new Random();
         GetNode<Interactable>("Interactable").Hovered += InteractableHovered;
         GetNode<Interactable>("Interactable").Unhovered += InteractableUnhovered;
         GetNode<Interactable>("Interactable").Interacted += Interacted;
+
+        //if (rng.Next(0, 2) == 0)
+        //{
+        //    GetNode<AudioStreamPlayer2D>("ChipSound").Play();
+        //}
+        //else
+        //{
+        //    GetNode<AudioStreamPlayer2D>("ChipSound2").Play();
+        //}
 
         base._Ready();
     }

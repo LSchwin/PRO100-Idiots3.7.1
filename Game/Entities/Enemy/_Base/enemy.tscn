@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cl3by3qcv81ir" path="res://Game/Entities/_Character/character.tscn" id="1_tnwx4"]
 [ext_resource type="Script" uid="uid://cwjw7404pa3oo" path="res://Game/Entities/Enemy/_Base/Enemy.cs" id="2_g4m3r"]
 [ext_resource type="PackedScene" uid="uid://csp1t48um74k3" path="res://Game/DamageArea/damage_area.tscn" id="3_sglpg"]
+[ext_resource type="AudioStream" uid="uid://h0clqsj45m5s" path="res://Assets/Sounds/enemyhit.wav" id="4_2vy1j"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5l82k"]
 
@@ -84,6 +85,11 @@ offset_right = 76.0
 offset_bottom = -18.0
 text = "Velocity: (0, 0)"
 horizontal_alignment = 1
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." index="14" unique_id=1020287443]
+stream = ExtResource("4_2vy1j")
+volume_db = -4.0
+bus = &"SoundEffects"
 
 [connection signal="timeout" from="AttackWindup" to="." method="AttackAfterWindup"]
 [connection signal="timeout" from="IdleTimer" to="." method="IdleTimerTimedOut"]

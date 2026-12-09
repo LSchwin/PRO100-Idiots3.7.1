@@ -509,6 +509,7 @@ public partial class Player : Character
         SwingInst.GetNode<DamageArea>("DamageArea").KnockbackForce *= GameCS.Instance.InflictedKnockbackMult;
         GD.Print(SwingInst.GetNode<DamageArea>("DamageArea").KnockbackForce + " knockback");
         SwingInst.Attack(direction);
+        GetNode<AudioStreamPlayer2D>("SlashSound").Play();
 
         await DelaysCS.Wait(GameCS.Instance.AtkCooldown);
 		isAtking = false;
@@ -554,7 +555,8 @@ public partial class Player : Character
 	{
 		hurtbox.SetDeferred("monitoring", false);
 		canDash = false;
-		IsDashing = true;
+        GetNode<AudioStreamPlayer2D>("DashSound").Play();
+        IsDashing = true;
 		SpawnDashGhosts();
         await DelaysCS.Wait(DashTime);
         IsDashing = false;
@@ -623,6 +625,7 @@ public partial class Player : Character
                 canDamage = false;
                 GD.Print("now invincible");
             }
+            GetNode<AudioStreamPlayer2D>("HurtSound").Play();
             GameCS.Instance.Health -= damage;
             GD.Print($"ow ({GameCS.Instance.Health})");
 			EmitSignal(SignalName.GetHit);

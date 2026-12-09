@@ -45,6 +45,7 @@ func _process_selecting(delta: float) -> void:
 	if current != prev:
 		buttons[prev].unhover()
 		buttons[current].hover()
+		get_node("BlipSound").play()
 	elif not current_button.is_hovered:
 		current_button.hover()
 	

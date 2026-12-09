@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://qalfv67jdq2v" path="res://Game/Actions/_Base/_ProjectileAction/_Projectile/projectile.tscn" id="1_8lrdt"]
 [ext_resource type="PackedScene" uid="uid://vvqotoj4crx" path="res://Game/Actions/Explosion/explosion.tscn" id="1_u4gp8"]
 [ext_resource type="Script" uid="uid://c2tnjpvfkqehd" path="res://Game/Actions/Firework/FireworkProjectile.cs" id="1_wu63i"]
+[ext_resource type="AudioStream" uid="uid://mxieerlwlqoc" path="res://Assets/Sounds/firework.wav" id="4_yi4nw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yi4nw"]
 
@@ -29,3 +30,8 @@ color = Color(1, 0.27058825, 0, 1)
 
 [node name="Explosion" parent="." index="5" unique_id=1025920924 instance=ExtResource("1_u4gp8")]
 ExplosionSize = 50.0
+
+[node name="ExplosionSound" type="AudioStreamPlayer2D" parent="." index="6" unique_id=2012402165]
+stream = ExtResource("4_yi4nw")
+panning_strength = 1.5
+bus = &"SoundEffects"

@@ -189,4 +189,16 @@ public partial class Enemy : Character
         Velocity *= new Vector2(-1, 1);
         GD.Print($"After : {Velocity}");
     }
+
+    public override bool TakeDamage(int damage)
+    {
+        GetNode<AudioStreamPlayer2D>("HurtSound").Play();
+        return base.TakeDamage(damage);
+    }
+
+    public override void Die()
+    {
+        base.Die();
+    }
+
 }

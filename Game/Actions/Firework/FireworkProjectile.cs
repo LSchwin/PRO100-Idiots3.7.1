@@ -16,6 +16,7 @@ public partial class FireworkProjectile : Projectile
     }
     public override void Collide()
     {
+        if (CanMove) GetNode<AudioStreamPlayer2D>("ExplosionSound").Play();
         CanMove = false;
         explosion.Explode();
     }
