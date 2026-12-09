@@ -520,7 +520,7 @@ public partial class Player : Character
 		switch (direc)
 		{
 			case Direction.Down:
-                Velocity = new(Velocity.X, -500);
+                Velocity = new(Velocity.X, -650);
                 break;
 			case Direction.Right:
                 ApplyKnockback(new(-1, 0), 400.0f);
