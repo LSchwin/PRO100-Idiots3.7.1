@@ -7,7 +7,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_process_camera_shake(delta)
 	_process_following(delta)
-	_process_looking(delta)
+	#_process_looking(delta)
 
 
 #region Screenshake
