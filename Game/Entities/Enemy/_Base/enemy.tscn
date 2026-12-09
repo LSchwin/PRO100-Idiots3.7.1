@@ -16,6 +16,8 @@ IsSwarmable = false
 BaseSpawnWeight = 0
 SpawnWeight = 0
 StopWhenAttacking = false
+knockbackMultiplier = 1.0
+knockbackLerpSpeed = 16.0
 Team = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=1749627644]
@@ -46,11 +48,15 @@ one_shot = true
 [node name="IdleTimer" type="Timer" parent="." index="8" unique_id=1865020035]
 one_shot = true
 
-[node name="WallBumpArea" type="Area2D" parent="." index="9" unique_id=1062300991]
+[node name="WBA" type="Area2D" parent="." index="9" unique_id=1062300991]
+process_priority = -1
+process_physics_priority = -1
 collision_layer = 0
 collision_mask = 2
+collision_priority = 2048.0
+priority = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBumpArea" index="0" unique_id=1378477117]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WBA" index="0" unique_id=1378477117]
 
 [node name="StateText" type="RichTextLabel" parent="." index="10" unique_id=184660495]
 visible = false
@@ -81,3 +87,4 @@ horizontal_alignment = 1
 
 [connection signal="timeout" from="AttackWindup" to="." method="AttackAfterWindup"]
 [connection signal="timeout" from="IdleTimer" to="." method="IdleTimerTimedOut"]
+[connection signal="body_entered" from="WBA" to="." method="ProcessWallBounce"]

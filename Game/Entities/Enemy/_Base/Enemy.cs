@@ -8,7 +8,7 @@ public partial class Enemy : Character
     protected CollisionShape2D SightAreaShape;
     protected RayCast2D SightCast;
 
-    protected Area2D WallBumpArea;
+    protected Area2D WallBounceArea;
 
     private RichTextLabel stateText;
     private RichTextLabel hpText;
@@ -56,7 +56,7 @@ public partial class Enemy : Character
         {
             SightCast.TargetPosition = new Vector2(((CircleShape2D)SightAreaShape.Shape).Radius, 0);
         }
-        WallBumpArea = GetNode<Area2D>("WallBumpArea");
+        WallBounceArea = GetNode<Area2D>("WBA");
         IdleTimer = GetNode<Timer>("IdleTimer");
         AttackTimer = GetNode<Timer>("AttackTimer");
         AttackWindup = GetNode<Timer>("AttackWindup");
@@ -181,4 +181,12 @@ public partial class Enemy : Character
 
     }
 
+    protected void ProcessWallBounce(Node2D body)
+    {
+        if (body == this || body is Entity) return;
+        GD.Print(body.Name);
+        GD.Print($"Before : {Velocity}");
+        Velocity *= new Vector2(-1, 1);
+        GD.Print($"After : {Velocity}");
+    }
 }

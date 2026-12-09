@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SceneResource" format=3 uid="uid://dnbxbjbv74qiw"]
+
+[ext_resource type="PackedScene" uid="uid://vg6jj0lse5aa" path="res://Game/Levels/Rooms/TestingRooms/wallbounce_investigation_level.tscn" id="1_7km81"]
+[ext_resource type="Script" uid="uid://cyjko2wchlffu" path="res://_Globals/Scenes/scene_resource.gd" id="2_e5q0j"]
+
+[resource]
+script = ExtResource("2_e5q0j")
+scene_name = "Wallbounce Investigation Level"
+scene_packed = ExtResource("1_7km81")
+metadata/_custom_type_script = "uid://cyjko2wchlffu"

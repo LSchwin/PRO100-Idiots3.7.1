@@ -1,0 +1,16 @@
+[gd_scene format=4 uid="uid://vg6jj0lse5aa"]
+
+[ext_resource type="PackedScene" uid="uid://ll8isa8qur8o" path="res://Game/Levels/Rooms/Base/Room.tscn" id="1_w2xtg"]
+[ext_resource type="PackedScene" uid="uid://cnmt4w51oif4k" path="res://Game/Entities/Enemy/NifeNeal/nife_neal.tscn" id="2_1q2bi"]
+[ext_resource type="PackedScene" uid="uid://baojxacg276wf" path="res://Game/Entities/Player/player.tscn" id="3_4cnao"]
+
+[node name="MovementTestRoom" unique_id=604999735 instance=ExtResource("1_w2xtg")]
+
+[node name="TileMapLayer" parent="." index="0" unique_id=1219841189]
+tile_map_data = PackedByteArray("AAAKAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAADAAQAAAAAAAAAAAACAAQAAAAAAAAAAAALAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAALAAYAAAAAAAAAAAALAAUAAAAAAAAAAAA=")
+
+[node name="NifeNeal" parent="Enemies" parent_id_path=PackedInt32Array(666185102) index="0" unique_id=1282068283 instance=ExtResource("2_1q2bi")]
+position = Vector2(216, 204)
+
+[node name="Player" parent="." index="4" unique_id=776491187 instance=ExtResource("3_4cnao")]
+position = Vector2(143, 109)

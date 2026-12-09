@@ -145,6 +145,8 @@ sources/0 = SubResource("TileSetAtlasSource_f0s48")
 script = ExtResource("1_5q741")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1219841189]
+process_priority = -1
+process_physics_priority = -1
 tile_set = ExtResource("2_tyh5v")
 
 [node name="ConnectionTileMapLayer" type="TileMapLayer" parent="." unique_id=305960100]

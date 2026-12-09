@@ -28,14 +28,6 @@ public partial class Chamberlain : Enemy
         {
             case EEnemyState.Idle:
             case EEnemyState.Wander:
-                foreach (Node2D body in WallBumpArea.GetOverlappingBodies())
-                {
-                    if (body is TileMapLayer)
-                    {
-                        Velocity *= new Vector2(-1, 1);
-                        break;
-                    }
-                }
                 break;
             case EEnemyState.Chase:
                 if (target is null) break;

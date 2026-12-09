@@ -29,7 +29,7 @@ radius = 200.0
 size = Vector2(26, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vq56e"]
-size = Vector2(30, 44)
+size = Vector2(42, 24)
 
 [node name="Chamberlain" unique_id=1282068283 instance=ExtResource("1_ttnvc")]
 script = ExtResource("2_j46jg")
@@ -69,6 +69,6 @@ wait_time = 6.0
 [node name="AttackWindup" parent="." index="7" unique_id=539132553]
 wait_time = 0.75
 
-[node name="CollisionShape2D" parent="WallBumpArea" parent_id_path=PackedInt32Array(1062300991) index="0" unique_id=1378477117]
-visible = false
+[node name="CollisionShape2D" parent="WBA" parent_id_path=PackedInt32Array(1062300991) index="0" unique_id=1378477117]
+position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_vq56e")
