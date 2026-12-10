@@ -13,5 +13,5 @@ Name = "Firework"
 Description = "Throw a small firework that explodes on impact."
 Type = 2
 Texture = ExtResource("3_4v11s")
-BaseCooldown = 1.0
+BaseCooldown = 3.5
 metadata/_custom_type_script = "uid://qkw8vi0mpkh3"

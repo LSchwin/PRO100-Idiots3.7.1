@@ -4,7 +4,7 @@ using Direction = Action.Direction;
 
 public partial class Artillerist : Enemy
 {
-    private int speed = 145;
+    private int speed = 115;
 
     private int graceRange = 25;
     private int targetDistance = 200;

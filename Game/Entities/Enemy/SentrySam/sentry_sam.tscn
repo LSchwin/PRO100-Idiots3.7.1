@@ -99,5 +99,8 @@ shape = SubResource("RectangleShape2D_njtmq")
 [node name="AttackTimer" parent="." index="6" unique_id=1444643560]
 wait_time = 7.5
 
+[node name="AttackWindup" parent="." index="7" unique_id=539132553]
+wait_time = 1.5
+
 [node name="ITimer" parent="." index="13" unique_id=1603658337]
 wait_time = 0.25

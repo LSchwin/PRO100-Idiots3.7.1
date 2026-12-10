@@ -6,3 +6,6 @@
 [node name="FireworkAction" unique_id=1122220393 instance=ExtResource("1_0xkyy")]
 script = ExtResource("1_g267v")
 ProjectileUID = "uid://cb2lq8b6kqhjd"
+
+[node name="Cooldown" parent="." index="1" unique_id=1365135257]
+wait_time = 3.0

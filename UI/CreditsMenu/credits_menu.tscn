@@ -75,22 +75,10 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Icon:position")
+tracks/0/path = NodePath("Icon:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(-2),
-"update": 0,
-"values": [Vector2(12, 12)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Icon:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(-2),
 "update": 0,
@@ -103,22 +91,34 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Icon:position")
+tracks/0/path = NodePath("Icon:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.23333335, 0.5, 0.73333335, 1),
+"times": PackedFloat32Array(0, 0.23333333, 0.5, 0.73333335, 1),
 "transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
 "update": 0,
-"values": [Vector2(12, 12), Vector2(5, 12), Vector2(12, 12), Vector2(17, 12), Vector2(12, 12)]
+"values": [12.0, 5.0, 12.0, 17.0, 12.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Icon:rotation")
+tracks/1/path = NodePath("Icon:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.5, 0.73333335, 1),
+"transitions": PackedFloat32Array(0.5, 0.5, 0.5, 0.5, 0.5),
+"update": 0,
+"values": [12.0, 10.0, 12.0, 10.0, 12.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.23333333, 0.5, 0.73333335, 1),
 "transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
 "update": 0,
@@ -550,6 +550,7 @@ offset_right = 164.0
 text = "thiefofsoup"
 
 [node name="Icon" parent="CreditsSoup" index="2" unique_id=2056268851]
+position = Vector2(14.322106, 10.536892)
 texture = ExtResource("3_yn3u0")
 
 [node name="AnimationPlayer" parent="CreditsSoup" index="3" unique_id=1396422933]
