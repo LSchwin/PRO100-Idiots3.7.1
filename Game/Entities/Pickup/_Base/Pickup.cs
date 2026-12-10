@@ -65,6 +65,7 @@ public partial class Pickup : WorldObject
             {
                 GameCS.MoveToHand(Card);
             }
+            GameCS.Instance.Player.UpdatePassiveActions();
         }
 
         Die();

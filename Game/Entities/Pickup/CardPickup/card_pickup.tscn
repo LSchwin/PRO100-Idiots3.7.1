@@ -12,7 +12,6 @@ height = 38.0
 
 [node name="CardPickup0" unique_id=1282068283 instance=ExtResource("1_ii0j5")]
 PickupType = 2
-HealthChange = 0
 
 [node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=340982865]
 texture = ExtResource("2_p78ai")
