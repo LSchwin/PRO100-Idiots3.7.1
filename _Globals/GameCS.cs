@@ -256,10 +256,15 @@ public partial class GameCS : Node
 		Instance.Atk = Instance.BaseAtk;
 		Instance.AtkCooldown = Instance.BaseAtkCooldown;
 		Instance.TreasureCollected = false;
+		Instance.Money = 0;
 		foreach(CardResource card in GetHand())
 		{
-			RemoveFromHand(card);
-		}
+            Instance.deck.Add(card);
+            bool success = Instance.hand.Remove(card);
+            CalculateCardBonuses();
+            //GD.Print(success ? $"Removed {card.Name} from hand" : $"{card.Name} does not exist in hand");
+            Instance.Player.UpdatePassiveActions();
+        }
 		foreach(CardResource card in GetDeck())
 		{
 			RemoveFromDeck(card);
