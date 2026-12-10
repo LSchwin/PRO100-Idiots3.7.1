@@ -62,7 +62,7 @@ public partial class SentrySam : Enemy
                 {
                     AttackWindup.Start();
                     Velocity = new Vector2(0.0f, Velocity.Y);
-                    GD.Print("Windup started");
+                    //GD.Print("Windup started");
                     return;
                 }
                 else
