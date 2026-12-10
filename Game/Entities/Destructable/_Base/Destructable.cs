@@ -21,7 +21,7 @@ public partial class Destructable : WorldObject
             isDestroying = true;
             GetNode<AnimatedSprite2D>("Model/BulbSprite").Hide();
             particleSpawner.Emitting = true;
-            GD.Print("Die");
+            //GD.Print("Die");
             await ToSignal(particleSpawner, "finished");
             QueueFree();
         }

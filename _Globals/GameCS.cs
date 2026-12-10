@@ -92,7 +92,7 @@ public partial class GameCS : Node
 		}
 		foreach (var card in dict)
 		{
-			GD.Print(card);
+			//GD.Print(card);
 		}
 		return dict;
 	}
@@ -128,15 +128,17 @@ public partial class GameCS : Node
 	public static void AddToDeck(CardResource card)
 	{
 		Instance.deck.Add(card);
-		GD.Print($"Added {card.Name} to deck");
+		//GD.Print($"Added {card.Name} to deck");
+		Instance.Player.UpdatePassiveActions();
 		CalculateCardBonuses();
-	}
+    }
 	public static bool RemoveFromDeck(CardResource card)
 	{
 		bool success = Instance.deck.Remove(card);
 		CalculateCardBonuses();
-		GD.Print(success ? $"Removed {card.Name} from deck" : $"{card.Name} does not exist in deck");
-		return success;
+        Instance.Player.UpdatePassiveActions();
+        //GD.Print(success ? $"Removed {card.Name} from deck" : $"{card.Name} does not exist in deck");
+        return success;
 	}
 
 	[Signal]
@@ -149,9 +151,10 @@ public partial class GameCS : Node
 		Instance.hand.Add(card);
 		bool success = Instance.deck.Remove(card);
 		CalculateCardBonuses();
-		GD.Print($"Added {card.Name} to hand from deck");
+		//GD.Print($"Added {card.Name} to hand from deck");
 		Instance.EmitSignal(SignalName.CardMovedToHand, card);
-		return success;
+        Instance.Player.UpdatePassiveActions();
+        return success;
 	}
 
 	public static bool RemoveFromHand(CardResource card)
@@ -160,15 +163,16 @@ public partial class GameCS : Node
 		if (!Instance.hand.Contains(card)) return false;
 		if (card.OnCooldown)
 		{
-			GD.Print($"{card.Name} is on cooldown, cannot remove from hand");
+			//GD.Print($"{card.Name} is on cooldown, cannot remove from hand");
 			return false;
 		}
 
 		Instance.deck.Add(card);
 		bool success = Instance.hand.Remove(card);
 		CalculateCardBonuses();
-		GD.Print(success ? $"Removed {card.Name} from hand" : $"{card.Name} does not exist in hand");
-		return success;
+        //GD.Print(success ? $"Removed {card.Name} from hand" : $"{card.Name} does not exist in hand");
+        Instance.Player.UpdatePassiveActions();
+        return success;
 	}
 
 	public static bool RotateFromHand(CardResource card)
@@ -237,12 +241,12 @@ public partial class GameCS : Node
 		Instance.TakenKnockbackMult = takenKnockback;
 		Instance.InflictedKnockbackMult = inflictedKnockback;
 
-		GD.Print($"attack:{Instance.Atk}" +
-			$"\nhealth:{Instance.Health}/{Instance.MaxHealth}" +
-			$"\natk cooldown:{Instance.AtkCooldown}" +
-			$"\nknockback taken:{Instance.TakenKnockbackMult}" +
-			$"\nknockback dealt:{Instance.InflictedKnockbackMult}" +
-			$"\ncard cooldown mod:{Instance.CardCooldownMod}");
+		//GD.Print($"attack:{Instance.Atk}" +
+		//	$"\nhealth:{Instance.Health}/{Instance.MaxHealth}" +
+		//	$"\natk cooldown:{Instance.AtkCooldown}" +
+		//	$"\nknockback taken:{Instance.TakenKnockbackMult}" +
+		//	$"\nknockback dealt:{Instance.InflictedKnockbackMult}" +
+		//	$"\ncard cooldown mod:{Instance.CardCooldownMod}");
 	}
 
 	public static void ResetStats()

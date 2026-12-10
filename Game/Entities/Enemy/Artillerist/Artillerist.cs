@@ -90,7 +90,7 @@ public partial class Artillerist : Enemy
                 if (AttackWindup.WaitTime >= 0.05f)
                 {
                     AttackWindup.Start();
-                    GD.Print("Windup started");
+                    //GD.Print("Windup started");
                     return;
                 }
                 else

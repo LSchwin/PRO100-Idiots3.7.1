@@ -56,7 +56,6 @@ public partial class Chamberlain : Enemy
                 {
                     AttackWindup.Start();
                     Velocity = new Vector2(0.0f, Velocity.Y);
-                    GD.Print("Windup started");
                     return;
                 }
                 else

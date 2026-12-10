@@ -514,7 +514,7 @@ public partial class Player : Character
 		
 
         SwingInst.GetNode<DamageArea>("DamageArea").KnockbackForce *= GameCS.Instance.InflictedKnockbackMult;
-        GD.Print(SwingInst.GetNode<DamageArea>("DamageArea").KnockbackForce + " knockback");
+        //GD.Print(SwingInst.GetNode<DamageArea>("DamageArea").KnockbackForce + " knockback");
         SwingInst.Attack(direction);
         GetNode<AudioStreamPlayer2D>("SlashSound").Play();
 
@@ -630,11 +630,11 @@ public partial class Player : Character
             {
                 iTimer.Start();
                 canDamage = false;
-                GD.Print("now invincible");
+                //GD.Print("now invincible");
             }
             GetNode<AudioStreamPlayer2D>("HurtSound").Play();
             GameCS.Instance.Health -= damage;
-            GD.Print($"ow ({GameCS.Instance.Health})");
+            //GD.Print($"ow ({GameCS.Instance.Health})");
 			EmitSignal(SignalName.GetHit);
 			WorldCameraCS.AddShake();
 			flash = 1.0f;
@@ -655,7 +655,11 @@ public partial class Player : Character
 	{
 		foreach(Node2D action in GetNode<Node2D>("PassiveActions").GetChildren())
 		{
-			action.QueueFree();
+			if(action is PassiveAction)
+			{
+				PassiveAction pAction = (PassiveAction)action;
+				pAction.Despawn();
+			}
 		}
 
 		foreach(PackedScene action in GameCS.Instance.passiveActions)

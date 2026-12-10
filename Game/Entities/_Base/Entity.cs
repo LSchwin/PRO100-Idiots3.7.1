@@ -116,10 +116,10 @@ public partial class Entity : CharacterBody2D
             {
                 iTimer.Start();
                 canDamage = false;
-                GD.Print("now invincible");
+                //GD.Print("now invincible");
             }
             Health -= damage;
-            GD.Print($"I need healing!!!!!!!! ({Health})");
+            //GD.Print($"I need healing!!!!!!!! ({Health})");
         }
         return Health == 0;
     }
@@ -127,7 +127,7 @@ public partial class Entity : CharacterBody2D
     public virtual void MakeNotInvincible()
     {
         canDamage = true;
-        GD.Print("i-frames ran out");
+        //GD.Print("i-frames ran out");
     }
 
     public bool Dead { get; private set; } = false;
@@ -228,7 +228,7 @@ public partial class Entity : CharacterBody2D
         Node scene = (Engine.GetMainLoop() is SceneTree) ? ((SceneTree)Engine.GetMainLoop()).CurrentScene : null;
         if (scene is null)
         {
-            GD.PrintErr("The scene is not real.\nWhat");
+            //GD.PrintErr("The scene is not real.\nWhat");
             return;
         }
 

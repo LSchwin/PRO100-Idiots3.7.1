@@ -73,7 +73,7 @@ public partial class BullRushAction : Action
     {
         if (canCollide)
         {
-            GD.Print("collide");
+            //GD.Print("collide");
             canCollide = false;
             charging = false;
             explosion.Explode();

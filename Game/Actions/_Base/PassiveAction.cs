@@ -26,7 +26,6 @@ public partial class PassiveAction : Node2D
 
     public virtual void SetOwner(Entity owner)
     {
-        GD.Print("stuff");
         if (owner is Player)
         {
             playerOwner = (Player)owner;
@@ -37,5 +36,9 @@ public partial class PassiveAction : Node2D
         {
             entityOwner = owner;
         }
+    }
+    public virtual void Despawn()
+    {
+        QueueFree();
     }
 }

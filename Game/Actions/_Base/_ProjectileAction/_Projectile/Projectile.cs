@@ -37,7 +37,7 @@ public partial class Projectile : CharacterBody2D
         {
             GetNode<Explosion>("Explosion").team = this.Team;
         }
-        GD.Print(Team);
+        //GD.Print(Team);
     }
 
     public override void _PhysicsProcess(double delta)

@@ -7,6 +7,7 @@ public partial class ExplosiveDash : PassiveAction
     public int ExplosionDamage = 5;
     private PackedScene explosionScene;
     private PackedScene explosionSprite;
+
     public override void SetOwner(Entity owner)
     {
         base.SetOwner(owner);
@@ -33,5 +34,11 @@ public partial class ExplosiveDash : PassiveAction
         explosionInst.AddChild(spriteInst);
         explosionInst.SetDamage(ExplosionDamage);
         explosionInst.Explode();
+    }
+
+    public override void Despawn()
+    {
+        playerOwner.DashGhostSpawn -= StartAction;
+        base.Despawn();
     }
 }

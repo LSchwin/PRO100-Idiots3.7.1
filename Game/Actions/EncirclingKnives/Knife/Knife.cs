@@ -19,14 +19,14 @@ public partial class Knife : Character
             {
                 iTimer.Start();
                 canDamage = false;
-                GD.Print("now invincible");
+                //GD.Print("now invincible");
             }
             Health -= 1;
             if (sprite.Frame + 2 < (sprite.Vframes * sprite.Hframes))
             {
                 sprite.Frame += 2;
             }
-            GD.Print($"I need healing!!!!!!!! ({Health})");
+            //GD.Print($"I need healing!!!!!!!! ({Health})");
         }
         return Health == 0;
     }

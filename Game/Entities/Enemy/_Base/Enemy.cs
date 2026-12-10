@@ -172,7 +172,7 @@ public partial class Enemy : Character
     protected void TransitionToState(EEnemyState state)
     {
         if (state == State) return;
-        GD.Print($"{Name} successfully transitioned to state {state}!");
+        //GD.Print($"{Name} successfully transitioned to state {state}!");
         State = state;
     }
 
@@ -184,10 +184,10 @@ public partial class Enemy : Character
     protected void ProcessWallBounce(Node2D body)
     {
         if (body == this || body is Entity) return;
-        GD.Print(body.Name);
-        GD.Print($"Before : {Velocity}");
+        //GD.Print(body.Name);
+        //GD.Print($"Before : {Velocity}");
         Velocity *= new Vector2(-1, 1);
-        GD.Print($"After : {Velocity}");
+        //GD.Print($"After : {Velocity}");
     }
 
     public override bool TakeDamage(int damage)

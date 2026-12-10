@@ -133,7 +133,7 @@ public partial class Action : Node2D
 
     protected virtual void ChargeUpFinish()
     {
-        GD.Print("charge up finish");
+        //GD.Print("charge up finish");
         lifespan.Start();
         chargingUp = false;
     }

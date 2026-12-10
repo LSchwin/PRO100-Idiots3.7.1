@@ -22,7 +22,7 @@ public partial class SelectorCS : Node
         foreach (string name in buttonNames)
         {
             buttons.Add(buttonsOwner.GetNode(name));
-            GD.Print(buttonsOwner.GetNode(name));
+            //GD.Print(buttonsOwner.GetNode(name));
         }
         SetButtons(buttons, vertical);
     }
