@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://chtovilix43h6"]
+
+[ext_resource type="Texture2D" uid="uid://07wvyr6tjyr2" path="res://Game/Actions/ExplosiveDash/ExplosionSprite.png" id="1_kxues"]
+
+[node name="ExplosionSprite" type="Sprite2D" unique_id=2070652791]
+top_level = true
+texture = ExtResource("1_kxues")

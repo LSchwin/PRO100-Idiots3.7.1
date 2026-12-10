@@ -3,35 +3,49 @@
 [ext_resource type="PackedScene" uid="uid://qalfv67jdq2v" path="res://Game/Actions/_Base/_ProjectileAction/_Projectile/projectile.tscn" id="1_8lrdt"]
 [ext_resource type="PackedScene" uid="uid://vvqotoj4crx" path="res://Game/Actions/Explosion/explosion.tscn" id="1_u4gp8"]
 [ext_resource type="Script" uid="uid://c2tnjpvfkqehd" path="res://Game/Actions/Firework/FireworkProjectile.cs" id="1_wu63i"]
+[ext_resource type="Texture2D" uid="uid://cfjxi3mm0hx32" path="res://Game/Actions/Firework/FireworkProjectile.png" id="3_xfejh"]
 [ext_resource type="AudioStream" uid="uid://mxieerlwlqoc" path="res://Assets/Sounds/firework.wav" id="4_yi4nw"]
+[ext_resource type="Texture2D" uid="uid://byk008o4gcyfk" path="res://Game/Actions/Firework/Explosion.png" id="6_u0lhj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_15btt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xfejh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yi4nw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ce5bi"]
-size = Vector2(14, 14)
+size = Vector2(14, 5)
 
 [node name="FireworkProjectile" unique_id=1603718596 instance=ExtResource("1_8lrdt")]
 script = ExtResource("1_wu63i")
 damage = 5
 MoveSpeed = 650
 
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1250045358]
+sprite_frames = SubResource("SpriteFrames_15btt")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" parent_id_path=PackedInt32Array(1713322864) index="0" unique_id=2142193134]
 shape = SubResource("RectangleShape2D_yi4nw")
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=1972887306]
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_ce5bi")
 
-[node name="ColorRect" type="ColorRect" parent="." index="4" unique_id=500101556]
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-color = Color(1, 0.27058825, 0, 1)
-
-[node name="Explosion" parent="." index="5" unique_id=1025920924 instance=ExtResource("1_u4gp8")]
+[node name="Explosion" parent="." index="4" unique_id=1025920924 instance=ExtResource("1_u4gp8")]
 ExplosionSize = 50.0
 
-[node name="ExplosionSound" type="AudioStreamPlayer2D" parent="." index="6" unique_id=2012402165]
+[node name="ExplosionSound" type="AudioStreamPlayer2D" parent="." index="5" unique_id=2012402165]
 stream = ExtResource("4_yi4nw")
 panning_strength = 1.5
 bus = &"SoundEffects"
+
+[node name="ExplosionSprite" type="Sprite2D" parent="." index="6" unique_id=694135127]
+visible = false
+texture = ExtResource("6_u0lhj")
