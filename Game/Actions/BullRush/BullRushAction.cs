@@ -10,6 +10,7 @@ public partial class BullRushAction : Action
     private Player playerOwner;
     private Explosion explosion;
     private Area2D collideDetect;
+    private Sprite2D explosionSprite;
     private bool canCollide = true;
     [Export]
     public int ExplosionDamage;
@@ -21,6 +22,7 @@ public partial class BullRushAction : Action
         explosion = GetNode<Explosion>("Explosion");
         explosion.team = ETeam.Player;
         collideDetect = GetNode<Area2D>("CollideDetect");
+        explosionSprite = GetNode<Sprite2D>("BullRushExplosion");
         explosion.SetDamage(ExplosionDamage);
         // Animation
         AnimatedSprite2D sprite = GetNode<AnimatedSprite2D>("Sprite");
@@ -77,6 +79,7 @@ public partial class BullRushAction : Action
             canCollide = false;
             charging = false;
             explosion.Explode();
+            explosionSprite.Visible = true;
             playerOwner.CanMove = false;
             playerOwner.IsDashing = false;
             await DelaysCS.Wait(0.5f);
