@@ -73,9 +73,9 @@ buttons = [NodePath("BtnStart"), NodePath("BtnReset"), NodePath("BtnBackToMenu")
 
 [node name="BtnStart" parent="Buttons" unique_id=1432803026 instance=ExtResource("1_x5yf0")]
 custom_minimum_size = Vector2(90, 24)
-offset_left = 166.0
+offset_left = 142.0
 offset_top = 190.0
-offset_right = -507.5
+offset_right = -531.5
 offset_bottom = -218.0
 scale = Vector2(2, 2)
 text = "Invade Manor"
@@ -95,9 +95,9 @@ horizontal_alignment = 0
 
 [node name="BtnReset" parent="Buttons" unique_id=1808450487 instance=ExtResource("1_x5yf0")]
 custom_minimum_size = Vector2(110, 24)
-offset_left = 196.0
+offset_left = 172.0
 offset_top = 238.0
-offset_right = -456.5
+offset_right = -480.5
 offset_bottom = -170.0
 scale = Vector2(2, 2)
 text = "Reset Your Run"
@@ -116,9 +116,9 @@ text = "Reset Your Run"
 horizontal_alignment = 0
 
 [node name="BtnBackToMenu" parent="Buttons" unique_id=633236648 instance=ExtResource("1_x5yf0")]
-offset_left = 231.0
+offset_left = 207.0
 offset_top = 286.0
-offset_right = -402.5
+offset_right = -426.5
 offset_bottom = -122.0
 scale = Vector2(2, 2)
 text = "Back to Main Menu"
@@ -137,7 +137,7 @@ text = "Back to Main Menu"
 horizontal_alignment = 0
 
 [node name="Diamond" type="Sprite2D" parent="." unique_id=766057334]
-position = Vector2(590.00006, 228.99998)
+position = Vector2(552.00006, 207.00002)
 rotation = 0.2617994
 scale = Vector2(2, 2)
 texture = ExtResource("6_gtpno")
@@ -162,7 +162,7 @@ script = ExtResource("7_6ty8v")
 dist = 16
 
 [node name="FindThis" type="Sprite2D" parent="Diamond" unique_id=2145894784]
-position = Vector2(11.084015, 17.217941)
+position = Vector2(35.60302, 11.165731)
 rotation = -0.2617994
 scale = Vector2(0.50000006, 0.50000006)
 texture = ExtResource("6_wfkio")

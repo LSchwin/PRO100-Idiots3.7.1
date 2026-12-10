@@ -552,13 +552,12 @@ interact={
 "location": 0,
 "echo": false,
 "script": null
-), Object(InputEventJoypadButton,
+), Object(InputEventJoypadMotion,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": -1,
-"button_index": 11,
-"pressure": 0.0,
-"pressed": false,
+"axis": 4,
+"axis_value": 1.0,
 "script": null
 )]
 }

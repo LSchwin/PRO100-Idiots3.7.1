@@ -51,25 +51,22 @@ radius = 15.0
 [node name="DiamondPickup" unique_id=1282068283 instance=ExtResource("1_6atjv")]
 script = ExtResource("2_rfvnc")
 
-[node name="Model" parent="." index="0" unique_id=794789529]
-instance_shader_parameters/dissolve = 0.0
-
-[node name="Sprite" type="Sprite2D" parent="Model" index="0" unique_id=440810909]
+[node name="Sprite" type="Sprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="0" unique_id=440810909]
 texture = ExtResource("2_bs6h0")
 
-[node name="SpriteGlint0" type="AnimatedSprite2D" parent="Model" index="1" unique_id=815560289]
+[node name="SpriteGlint0" type="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="1" unique_id=815560289]
 sprite_frames = SubResource("SpriteFrames_rfvnc")
 autoplay = "default"
 script = ExtResource("4_08tpu")
 dist = 16
 
-[node name="SpriteGlint1" type="AnimatedSprite2D" parent="Model" index="2" unique_id=1739227827]
+[node name="SpriteGlint1" type="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="2" unique_id=1739227827]
 sprite_frames = SubResource("SpriteFrames_rfvnc")
 autoplay = "default"
 script = ExtResource("4_08tpu")
 dist = 16
 
-[node name="SpriteGlint2" type="AnimatedSprite2D" parent="Model" index="3" unique_id=1027755904]
+[node name="SpriteGlint2" type="AnimatedSprite2D" parent="Model" parent_id_path=PackedInt32Array(794789529) index="3" unique_id=1027755904]
 sprite_frames = SubResource("SpriteFrames_rfvnc")
 autoplay = "default"
 script = ExtResource("4_08tpu")
@@ -85,6 +82,18 @@ Text = "[rainbow]Steal"
 [node name="Collision" type="CollisionShape2D" parent="Interactable" index="1" unique_id=786391091]
 position = Vector2(0, 13)
 shape = SubResource("CircleShape2D_08tpu")
+
+[node name="NeedLabel" type="RichTextLabel" parent="." index="7" unique_id=131955489]
+visible = false
+z_index = 1
+offset_left = -63.0
+offset_top = -61.0
+offset_right = 68.0
+offset_bottom = -2.0
+text = "Need a card to leave behind!"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="animation_finished" from="Model/SpriteGlint0" to="Model/SpriteGlint0" method="_on_animation_finished"]
 [connection signal="animation_finished" from="Model/SpriteGlint1" to="Model/SpriteGlint1" method="_on_animation_finished"]
