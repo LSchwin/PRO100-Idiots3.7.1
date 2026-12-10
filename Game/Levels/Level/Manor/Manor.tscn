@@ -11,14 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://cka8ne8pui051" path="res://Game/Levels/Rooms/Level1/room_loop.tscn" id="7_in6mj"]
 [ext_resource type="PackedScene" uid="uid://bmku6b5tptm11" path="res://Game/Levels/Rooms/Level1/room_shop.tscn" id="7_mj8o5"]
 [ext_resource type="PackedScene" uid="uid://cwroc0ayxnr3n" path="res://Game/Levels/Rooms/Level1/room_manor_normal_window.tscn" id="8_prhiw"]
-[ext_resource type="PackedScene" uid="uid://cmr7obaxcatw4" path="res://Game/Entities/Pickup/CardPickup/card_pickup.tscn" id="12_kup6m"]
-[ext_resource type="Resource" uid="uid://csw812i0ufjnr" path="res://Game/Cards/Actives/BullRush.tres" id="13_o0dwp"]
-[ext_resource type="Resource" uid="uid://kxen5jasll2d" path="res://Game/Cards/Actives/Firework.tres" id="14_eprt0"]
-[ext_resource type="Resource" uid="uid://d2napystf7hie" path="res://Game/Cards/Actives/MagicBow.tres" id="15_i3jj6"]
-[ext_resource type="Resource" uid="uid://r3fpqxgdni51" path="res://Game/Cards/Passives/Briars.tres" id="16_oec7v"]
-[ext_resource type="Resource" uid="uid://b20akkabfe0ti" path="res://Game/Cards/Passives/encircling_knives.tres" id="17_s3t70"]
-[ext_resource type="Resource" uid="uid://dmi0p4x8cwk3c" path="res://Game/Cards/Passives/RapidFire.tres" id="18_3lkdj"]
-[ext_resource type="Resource" uid="uid://my4mu18ximcp" path="res://Game/Cards/Passives/Stonewall.tres" id="19_sx1sb"]
 
 [node name="Level" unique_id=1729542830 instance=ExtResource("1_44mnb")]
 AvailableRooms = Dictionary[int, Array]({
@@ -33,31 +25,3 @@ CardLootCost = 1
 CardChance = 15
 HealChance = 35
 ChipChance = 50
-
-[node name="CardPickup0" parent="." index="0" unique_id=1282068283 instance=ExtResource("12_kup6m")]
-position = Vector2(273, 242)
-Card = ExtResource("13_o0dwp")
-
-[node name="CardPickup1" parent="." index="1" unique_id=132288543 instance=ExtResource("12_kup6m")]
-position = Vector2(273, 242)
-Card = ExtResource("14_eprt0")
-
-[node name="CardPickup2" parent="." index="2" unique_id=2030732061 instance=ExtResource("12_kup6m")]
-position = Vector2(273, 242)
-Card = ExtResource("15_i3jj6")
-
-[node name="CardPickup3" parent="." index="3" unique_id=1892900409 instance=ExtResource("12_kup6m")]
-position = Vector2(273, 242)
-Card = ExtResource("16_oec7v")
-
-[node name="CardPickup4" parent="." index="4" unique_id=1642141045 instance=ExtResource("12_kup6m")]
-position = Vector2(273, 242)
-Card = ExtResource("17_s3t70")
-
-[node name="CardPickup5" parent="." index="5" unique_id=1872813886 instance=ExtResource("12_kup6m")]
-position = Vector2(273, 242)
-Card = ExtResource("18_3lkdj")
-
-[node name="CardPickup6" parent="." index="6" unique_id=108473267 instance=ExtResource("12_kup6m")]
-position = Vector2(273, 242)
-Card = ExtResource("19_sx1sb")
